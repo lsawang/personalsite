@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content &amp; Marketing | Lisa Wang</title>
+<meta name="description" content="Social content, campaigns, and what the numbers said: EKHO Dance, a personal TikTok series, and Foundverse.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='10' fill='%23B8322F'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23FFF4EC' font-family='serif'%3E%E4%B8%BD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/enhance.css">
+<script src="/assets/enhance.js" defer></script>
+<script src="/assets/perf.js" defer></script>
+<style>
+  :root { --ink:#12314A; --body:#3F5A70; --muted:#8A97A3; --line:#E9E9E6; --bg:#FCFCFB; --card:#FFFFFF; --blue:#2C6FB5; --gold:#B7834A; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Mulish',sans-serif; font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  img { max-width:100%; }
+  .seal { display:inline-grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; width:34px; height:34px; padding:3px; background:#B8322F; border-radius:5px; color:#FFF4EC; transform:rotate(-4deg); box-shadow:inset 0 0 0 1.5px #FFF4EC55, 0 2px 6px -2px #B8322F88; flex:none; font-family:'Songti SC','STSong','Noto Serif SC','Source Han Serif SC',serif; font-weight:700; }
+  .seal i { font-style:normal; font-size:12px; line-height:1; display:flex; align-items:center; justify-content:center; }
+  .seal i:nth-child(1) { grid-column:2; grid-row:1; } .seal i:nth-child(2) { grid-column:2; grid-row:2; } .seal i:nth-child(3) { grid-column:1; grid-row:1 / span 2; font-size:16px; }
+  .seal-lg { width:44px; height:44px; } .seal-lg i { font-size:16px; } .seal-lg i:nth-child(3) { font-size:20px; }
+
+  .eb { font-family:'Mulish',sans-serif !important; font-style:normal !important; font-size:12px !important; letter-spacing:.18em !important; text-transform:uppercase; font-weight:700 !important; color:#8A97A3 !important; display:flex; align-items:baseline; gap:7px; }
+  .eb span { margin-right:-.18em; }
+  .eb em { font-family:'Newsreader',serif; font-style:italic; font-size:20px; letter-spacing:0; text-transform:none; font-weight:500; color:#B7834A; }
+  h1[style*="Newsreader"], h2[style*="Newsreader"] { letter-spacing:-0.022em !important; }
+  .lead { flex:1 1 40px; min-width:24px; align-self:center; border-bottom:1px dotted #12314A40; margin:0 4px 0 8px; }
+  .ridge { max-width:1100px; margin:0 auto; padding:0 clamp(20px,5vw,64px); height:40px; }
+  .ridge svg { width:100%; height:100%; display:block; overflow:visible; }
+  .ridge path { fill:none; stroke:#12314A; stroke-opacity:.16; stroke-width:1; vector-effect:non-scaling-stroke; stroke-linejoin:round; }
+  .ridge path.r2 { stroke-opacity:.08; }
+
+  .eb { margin:0 0 14px; }
+  h1, h2, h3, h4 { font-family:'Newsreader',serif; font-weight:600; letter-spacing:-0.012em; margin:0; color:var(--ink); }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 clamp(20px,5vw,64px); }
+
+  /* nav: same floating pill as the home page */
+  .nav { position:sticky; top:12px; z-index:50; padding:0 clamp(16px,4vw,40px); }
+  .nav-in { max-width:820px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:10px 14px 10px 18px; border-radius:100px; background:rgba(252,252,251,0.78); backdrop-filter:blur(18px) saturate(180%); -webkit-backdrop-filter:blur(18px) saturate(180%); border:1px solid rgba(18,49,74,0.10); box-shadow:0 10px 30px -14px rgba(18,49,74,0.34); }
+  .brand { display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--blue); font-size:16px; }
+  .links { display:flex; gap:clamp(16px,3vw,28px); }
+  .links a { text-decoration:none; color:#7C8894; font-size:16px; transition:color .2s ease; }
+  .links a:hover, .links a[aria-current] { color:var(--ink); }
+
+  /* hero */
+  .hero { padding-top:clamp(48px,7vw,80px); padding-bottom:clamp(32px,4vw,48px); }
+  .back { display:inline-flex; gap:6px; font-size:16px; color:var(--muted); text-decoration:none; margin-bottom:24px; }
+  .back:hover { color:var(--ink); }
+  .hero h1 { font-size:clamp(32px,5vw,48px); line-height:1.1; max-width:20ch; margin-bottom:16px; }
+  .lead { font-size:20px; line-height:1.5; color:var(--body); max-width:46ch; margin:0 0 32px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; }
+  .stat .v { font-family:'Newsreader',serif; font-size:32px; font-weight:600; line-height:1; margin:0 0 8px; font-variant-numeric:tabular-nums; }
+  .stat .l { font-size:16px; color:var(--body); margin:0; line-height:1.35; }
+  .jump { display:flex; flex-wrap:wrap; gap:8px; margin-top:24px; }
+  .jump a { display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border-radius:999px; border:1px solid var(--line); background:var(--card); text-decoration:none; font-size:16px; color:var(--ink); transition:border-color .2s ease, transform .3s cubic-bezier(.22,1,.36,1); }
+  .jump a:hover { border-color:var(--ink); transform:translateY(-1px); }
+  .jump img { width:20px; height:20px; border-radius:5px; object-fit:cover; }
+
+
+  .ridge { max-width:1100px; margin:0 auto; padding:0 clamp(20px,5vw,64px); height:40px; }
+  .ridge svg { width:100%; height:100%; display:block; overflow:visible; }
+  .ridge path { fill:none; stroke:#12314A; stroke-opacity:.16; stroke-width:1; vector-effect:non-scaling-stroke; stroke-linejoin:round; }
+  .ridge path.r2 { stroke-opacity:.08; }
+
+  /* project blocks */
+  .proj { padding-top:clamp(48px,6vw,72px); padding-bottom:clamp(48px,6vw,72px); scroll-margin-top:90px; }
+  .phead { display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px; margin-bottom:12px; }
+  .phead img { width:48px; height:48px; border-radius:12px; object-fit:cover; flex:none; box-shadow:0 0 0 1px #12314A14; }
+  .phead .tk { width:48px; height:48px; border-radius:12px; background:#12314A; color:#fff; display:grid; place-items:center; font-weight:800; font-size:16px; }
+  .phead h2 { font-size:clamp(32px,4vw,48px); line-height:1.05; }
+  .role { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .role span { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:6px 12px; border-radius:999px; background:#EEF3F7; color:var(--ink); }
+  .role span.alt { background:transparent; border:1px solid var(--line); color:var(--muted); }
+  .summary { font-size:20px; line-height:1.5; color:var(--body); max-width:52ch; margin:0 0 28px; }
+  .mini { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin-bottom:32px; }
+  .mini .stat { padding:16px 20px; }
+  .mini .v { font-size:32px; }
+
+  .label { font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:0 0 12px; }
+  .insights { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin-bottom:40px; }
+  .ins { display:flex; gap:14px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; }
+  .ins .n { flex:none; width:32px; height:32px; border-radius:50%; display:grid; place-items:center; background:#FBF3E8; color:var(--gold); font-family:'Newsreader',serif; font-style:italic; font-size:20px; }
+  .ins b { display:block; font-size:16px; color:var(--ink); margin-bottom:4px; line-height:1.35; }
+  .ins p { margin:0; font-size:16px; line-height:1.55; color:var(--body); }
+
+  .gal2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:12px; }
+  .gal4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:40px; }
+  .shot { margin:0; border:1.5px solid #E4E6E2; border-radius:14px; overflow:hidden; background:#fff; }
+  .shot img { display:block; width:100%; height:auto; }
+  .gal4 .shot img { aspect-ratio:9/16; object-fit:cover; }
+
+  .clips { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:16px; margin-bottom:24px; }
+  .clip { text-decoration:none; display:flex; flex-direction:column; gap:4px; }
+  .cv { position:relative; display:block; border-radius:14px; overflow:hidden; aspect-ratio:9/14; background:#EEF2F5; box-shadow:0 0 0 1px #12314A14; }
+  .cv img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s cubic-bezier(.22,1,.36,1); }
+  .cv i { position:absolute; right:10px; bottom:10px; width:32px; height:32px; border-radius:50%; background:#FFFFFFE6; color:var(--ink); display:grid; place-items:center; font-style:normal; font-size:12px; transition:transform .3s cubic-bezier(.22,1,.36,1); }
+  .clip:hover .cv img { transform:scale(1.04); }
+  .clip:hover .cv i { transform:scale(1.1); }
+  .clip b { font-size:16px; margin-top:8px; line-height:1.3; }
+  .clip small { font-size:12px; color:var(--muted); font-weight:600; }
+
+  details.nums { border:1px solid var(--line); border-radius:16px; background:var(--card); margin-bottom:16px; }
+  details.nums summary { cursor:pointer; list-style:none; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; font-weight:700; font-size:16px; }
+  details.nums summary::-webkit-details-marker { display:none; }
+  details.nums summary::after { content:'+'; font-size:24px; font-weight:400; color:var(--muted); transition:transform .3s ease; }
+  details.nums[open] summary::after { transform:rotate(45deg); }
+  .tbl { overflow-x:auto; padding:0 20px 20px; }
+  table { width:100%; border-collapse:collapse; font-size:16px; min-width:560px; }
+  th { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:700; text-align:right; padding:8px; border-bottom:1px solid var(--line); }
+  td { text-align:right; padding:12px 8px; border-bottom:1px solid #F0F3F5; color:var(--body); font-variant-numeric:tabular-nums; }
+  th.l, td.l { text-align:left; }
+  td.l b { display:block; color:var(--ink); font-weight:600; }
+  td.l small { font-size:12px; color:var(--muted); }
+  tr:last-child td { border-bottom:none; }
+
+  .cal { display:block; margin:0 0 32px; border:1.5px solid #E4E6E2; border-radius:14px; overflow:hidden; background:#fff; }
+  .cal img { display:block; width:100%; height:auto; }
+  .cal figcaption { display:flex; justify-content:space-between; padding:12px 16px; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .ideas { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(260px,300px); gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 2px 16px; scrollbar-width:thin; }
+  .idea { scroll-snap-align:start; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; }
+  .idea .kick { font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin:0 0 8px; }
+  .idea h4 { font-size:20px; line-height:1.25; margin-bottom:12px; }
+  .idea ul { margin:0; padding-left:18px; color:var(--body); font-size:16px; line-height:1.5; }
+  .idea li + li { margin-top:6px; }
+  .hint { font-size:12px; color:var(--muted); font-weight:600; margin:0; }
+
+  /* footer: same ski bar as the home page */
+  footer { background:radial-gradient(120% 70% at 50% 0%, #1E3A4F 0%, #10222F 60%); padding:clamp(210px,20vw,250px) clamp(20px,5vw,64px) 32px; position:relative; overflow:hidden; margin-top:clamp(48px,6vw,80px); }
+  .foot-sky { position:absolute; top:0; left:0; right:0; height:clamp(170px,17vw,220px); pointer-events:none; z-index:1; }
+  .foot-ridge { position:absolute; inset:auto 0 0 0; width:100%; height:100%; display:block; }
+  .foot-cable { position:absolute; left:-2%; right:-2%; top:38%; height:1px; background:linear-gradient(90deg, transparent, #EAF5FB40 15%, #EAF5FB40 85%, transparent); transform:rotate(-2.2deg); transform-origin:0 50%; }
+  .foot-gondola { position:absolute; top:calc(38% - 2px); left:0; width:22px; animation:gondolaRide 60s linear infinite; }
+  .foot-gondola::before { content:''; display:block; width:1px; height:10px; margin:0 auto; background:#EAF5FB66; }
+  .foot-gondola i { display:block; width:22px; height:15px; border-radius:4px 4px 6px 6px; background:#22435A; box-shadow:inset 0 0 0 1px #EAF5FB40; position:relative; }
+  .foot-gondola i::after { content:''; position:absolute; left:4px; right:4px; top:4px; height:5px; border-radius:1.5px; background:#F2C38A; box-shadow:0 0 10px 2px #F2A65A55; }
+  @keyframes gondolaRide { from { transform:translate(-40px, 2px); } to { transform:translate(calc(100vw + 40px), -52px); } }
+  .foot-glow { position:absolute; left:50%; bottom:-40px; width:60%; height:120px; transform:translateX(-50%); background:radial-gradient(50% 50% at 50% 50%, #F2A65A26, transparent 70%); filter:blur(6px); }
+  .bar-sign { margin:0 0 22px; font-family:'Newsreader',serif; font-style:italic; font-size:24px; color:#F2C38A; letter-spacing:.01em; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; }
+  .bar-sign span { font-style:normal; font-size:12px; letter-spacing:.24em; text-transform:uppercase; color:#EAF5FB99; font-family:'Mulish',sans-serif; font-weight:700; }
+  .bar-sign em { font-style:normal; font-family:'Mulish',sans-serif; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:#EAF5FB55; font-weight:700; }
+  .bar-menu { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; min-width:210px; }
+  .bar-menu a { display:flex; align-items:baseline; gap:8px; text-decoration:none; color:#EAF5FBCC; font-size:16px; transition:color .25s ease; }
+  .bar-menu i { flex:1; border-bottom:1px dotted #EAF5FB40; transform:translateY(-3px); }
+  .bar-menu b { font-family:'Newsreader',serif; font-style:italic; font-weight:500; color:#F2C38A; }
+  .bar-menu a:hover { color:#FFFFFF; } .bar-menu a:hover b { color:#FFD9A8; }
+
+  .fgrid { display:grid; grid-template-columns:minmax(280px,1fr) auto auto; gap:40px clamp(64px,9vw,96px); align-items:start; padding-bottom:clamp(32px,5vw,48px); }
+  .fnav { display:flex; flex-direction:column; gap:12px; }
+  .fnav a { font-size:16px; color:#EAF5FBCC; text-decoration:none; transition:color .2s ease; }
+  .fnav a:hover { color:#F2A65A; }
+  .fh { font-size:12px; color:#EAF5FB66; margin:0 0 16px; font-weight:600; }
+
+  @media (max-width:760px) {
+    .links { gap:14px; } .links a { font-size:16px; }
+    .brand span:last-child { display:none; }
+    .gal4 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .fgrid { grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } * { transition:none !important; animation:none !important; } }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <div class="nav-in">
+    <a class="brand" href="/"><span class="seal" aria-hidden="true"><i>丽</i><i>莎</i><i>王</i></span><span>Lisa Wang</span></a>
+    <div class="links">
+      <a href="/#work">Work</a>
+      <a href="/#about">About</a>
+      <a href="/#pinboard">Apr&egrave;s</a>
+      <a href="/assets/lisa-wang-resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section class="hero wrap">
+    <a class="back" href="/">&larr; Back to portfolio</a>
+    <p class="eb"><span>Content &amp;</span><em>Marketing</em></p>
+    <h1>Social Content, Campaigns, And What The Numbers Said</h1>
+    <p class="lead">Short-form video and campaign work for a dance team, my own TikTok, and a Tokyo startup. Here&rsquo;s what I made, and what it taught me about what people stop for.</p>
+    <div class="stats">
+      <div class="stat"><p class="v">212.2K</p><p class="l">views on our top TikTok</p></div>
+      <div class="stat"><p class="v">54.3K</p><p class="l">avg views per video, Boys II Planet series</p></div>
+      <div class="stat"><p class="v">22.3K</p><p class="l">likes on our highest-liked post</p></div>
+      <div class="stat"><p class="v">1,671</p><p class="l">saves on our most-saved post</p></div>
+    </div>
+    <div class="jump" aria-label="Jump to a project">
+      <a href="#ekho"><img src="/assets/content/logo-ekho.webp" alt="">EKHO Dance</a>
+      <a href="#tiktok"><span class="tk" style="width:20px;height:20px;border-radius:5px;background:#12314A;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;">T</span>Personal TikTok</a>
+      <a href="#foundverse"><img src="/assets/content/logo-foundverse.webp" alt="">Foundverse</a>
+    </div>
+  </section>
+
+  <div class="ridge" aria-hidden="true"><svg viewBox="0 0 1100 40" preserveAspectRatio="none"><path d="M0 34 L120 22 L210 28 L330 10 L420 24 L520 16 L640 4 L740 22 L860 14 L960 26 L1080 12 L1100 18"/><path class="r2" d="M0 38 L150 30 L280 34 L420 24 L560 32 L700 22 L840 30 L980 26 L1100 30"/></svg></div>
+
+  <section id="ekho" class="proj wrap">
+    <div class="phead"><img src="/assets/content/logo-ekho.webp" alt="EKHO logo"><h2>EKHO Dance</h2></div>
+    <div class="role"><span>Dance &amp; Social Media Director</span><span class="alt">Instagram &middot; TikTok</span></div>
+    <p class="summary">A UC Davis K-pop dance team known for covers, live performances, and collabs. I ran our feed: a consistent 3-grid, cover and performance stories, and recruitment reels.</p>
+    <div class="mini">
+      <div class="stat"><p class="v">212.2K</p><p class="l">views, &ldquo;Guess who our RUI is&rdquo;</p></div>
+      <div class="stat"><p class="v">1,671</p><p class="l">saves on that same post</p></div>
+      <div class="stat"><p class="v">4,249</p><p class="l">views on our Fall Audition reel</p></div>
+    </div>
+    <p class="label">What worked</p>
+    <div class="insights">
+      <div class="ins"><span class="n">1</span><div><b>Timing beats polish</b><p>Covers of popular groups, posted close to a song&rsquo;s release, stayed relevant and drew the most attention and engagement.</p></div></div>
+      <div class="ins"><span class="n">2</span><div><b>Consistency keeps you visible</b><p>Posting on a steady rhythm kept views and likes steady, and kept us from being shadowbanned.</p></div></div>
+      <div class="ins"><span class="n">3</span><div><b>Reels that recruit</b><p>Promotional reels brought in auditions for our Fall and Winter/Spring seasons.</p></div></div>
+    </div>
+    <p class="label">The feed</p>
+    <div class="gal2">
+      <figure class="shot"><img loading="lazy" decoding="async" src="/uploads/Screenshot 2026-09-11 at 6.25.15 PM.webp" alt="Three-post grid layout for the Fashion cover"></figure>
+      <figure class="shot"><img loading="lazy" decoding="async" src="/uploads/Screenshot 2026-09-11 at 6.25.41 PM.webp" alt="Three-post grid layout for the Thunder cover"></figure>
+    </div>
+    <div class="gal4">
+      <figure class="shot"><img loading="lazy" decoding="async" src="/uploads/IMG_4692.webp" alt="Cover story, February 9"></figure>
+      <figure class="shot"><img loading="lazy" decoding="async" src="/uploads/IMG_4693.webp" alt="Cover story, April 6"></figure>
+      <figure class="shot"><img loading="lazy" decoding="async" src="/uploads/IMG_4694.webp" alt="Cover story, April 17"></figure>
+      <figure class="shot"><img loading="lazy" decoding="async" src="/uploads/IMG_4706.webp" alt="Workshop story, October 20"></figure>
+    </div>
+    <p class="label">Top posts &middot; tap to watch</p>
+    <div class="clips"><a class="clip" href="https://www.tiktok.com/t/ZP83DYr9G/" target="_blank" rel="noopener noreferrer"><span class="cv"><img loading="lazy" decoding="async" src="/assets/content/ekho-clip-1.webp" alt="&ldquo;Guess who our RUI is&rdquo; cover"><i aria-hidden="true">&#9654;</i></span><b>&ldquo;Guess who our RUI is&rdquo;</b><small>212.2K views</small></a><a class="clip" href="https://www.tiktok.com/t/ZP83DD8rL/" target="_blank" rel="noopener noreferrer"><span class="cv"><img loading="lazy" decoding="async" src="/assets/content/ekho-clip-2.webp" alt="&ldquo;dear dance&rdquo; cover"><i aria-hidden="true">&#9654;</i></span><b>&ldquo;dear dance&rdquo;</b><small>72.5K views</small></a><a class="clip" href="https://www.instagram.com/reel/DRvlbyKiXV2/" target="_blank" rel="noopener noreferrer"><span class="cv"><img loading="lazy" decoding="async" src="/assets/content/ekho-clip-3.webp" alt="&ldquo;Gnarly&rdquo; cover cover"><i aria-hidden="true">&#9654;</i></span><b>&ldquo;Gnarly&rdquo; cover</b><small>4,530 views</small></a><a class="clip" href="https://www.instagram.com/reel/DaIe0AeJO6M/" target="_blank" rel="noopener noreferrer"><span class="cv"><img loading="lazy" decoding="async" src="/assets/content/ekho-clip-4.webp" alt="&ldquo;Fashion&rdquo; cover cover"><i aria-hidden="true">&#9654;</i></span><b>&ldquo;Fashion&rdquo; cover</b><small>2,464 views</small></a></div>
+    <details class="nums"><summary>See all the numbers</summary><div class="tbl"><table><thead><tr><th class=l>Video</th><th>Views</th><th>Likes</th><th>Comments</th><th>Saves</th><th>Shares</th></tr></thead><tbody><tr><td class="l"><b>&ldquo;Guess who our RUI is&rdquo;</b><small>TikTok · Nov 2025</small></td><td>212.2K</td><td>22.3K</td><td>178</td><td>1,671</td><td>157</td></tr><tr><td class="l"><b>&ldquo;dear dance&rdquo;</b><small>TikTok · Aug 2025</small></td><td>72.5K</td><td>4,132</td><td>21</td><td>165</td><td>53</td></tr><tr><td class="l"><b>&ldquo;Gnarly&rdquo; (KATSEYE cover)</b><small>Instagram</small></td><td>4,530</td><td>179</td><td>5</td><td>&mdash;</td><td>5</td></tr><tr><td class="l"><b>&ldquo;Fashion&rdquo; (CORTIS cover)</b><small>Instagram</small></td><td>2,464</td><td>260</td><td>&mdash;</td><td>&mdash;</td><td>21</td></tr></tbody></table></div><div class="tbl"><table><thead><tr><th class=l>Reel</th><th>Views</th><th>Likes</th><th>Comments</th><th>Saves</th><th>Shares</th><th>Reposts</th></tr></thead><tbody><tr><td class="l"><b>Fall Audition 2024</b><small>Instagram</small></td><td>4,249</td><td>105</td><td>7</td><td>7</td><td>19</td><td>1</td></tr><tr><td class="l"><b>Winter Season 2026</b><small>Instagram</small></td><td>3,901</td><td>82</td><td>3</td><td>1</td><td>11</td><td>2</td></tr></tbody></table></div></details>
+  </section>
+
+  <div class="ridge" aria-hidden="true"><svg viewBox="0 0 1100 40" preserveAspectRatio="none"><path d="M0 34 L120 22 L210 28 L330 10 L420 24 L520 16 L640 4 L740 22 L860 14 L960 26 L1080 12 L1100 18"/><path class="r2" d="M0 38 L150 30 L280 34 L420 24 L560 32 L700 22 L840 30 L980 26 L1100 30"/></svg></div>
+
+  <section id="tiktok" class="proj wrap">
+    <div class="phead"><span class="tk">T</span><h2>Personal TikTok</h2></div>
+    <div class="role"><span>Content Creation</span><span class="alt">Boys II Planet &middot; ~9 videos</span></div>
+    <p class="summary">I posted alongside Boys II Planet while episodes aired weekly, so my account rode the show&rsquo;s audience and gained traction during that window.</p>
+    <div class="mini">
+      <div class="stat"><p class="v">171.5K</p><p class="l">views, &ldquo;Talent Ignored&rdquo;</p></div>
+      <div class="stat"><p class="v">54.3K</p><p class="l">average views per video</p></div>
+      <div class="stat"><p class="v">6,618</p><p class="l">average likes per video</p></div>
+    </div>
+    <p class="label">What worked</p>
+    <div class="insights">
+      <div class="ins"><span class="n">1</span><div><b>Debate drives comments</b><p>Contradicting opinions and debate-style hooks got more attention, comments, and shares.</p></div></div>
+      <div class="ins"><span class="n">2</span><div><b>Rankings get saved</b><p>Ranking and prediction videos had higher save rates than view rates: people kept them to come back to.</p></div></div>
+      <div class="ins"><span class="n">3</span><div><b>Ride the schedule</b><p>Posting on the show&rsquo;s weekly schedule kept me visible across the whole season, not just one viral spike.</p></div></div>
+    </div>
+    <p class="label">Top 3 &middot; tap to watch</p>
+    <div class="clips"><a class="clip" href="https://www.tiktok.com/t/ZP83DJ4Gw/" target="_blank" rel="noopener noreferrer"><span class="cv"><img loading="lazy" decoding="async" src="/assets/feed/img_4701.webp" alt="Talent Ignored cover"><i aria-hidden="true">&#9654;</i></span><b>Talent Ignored</b><small>171.5K views</small></a><a class="clip" href="https://www.tiktok.com/t/ZP83DUBHR/" target="_blank" rel="noopener noreferrer"><span class="cv"><img loading="lazy" decoding="async" src="/assets/feed/img_4699.webp" alt="Line Up Prediction cover"><i aria-hidden="true">&#9654;</i></span><b>Line Up Prediction</b><small>74.3K views</small></a><a class="clip" href="https://www.tiktok.com/t/ZP83DBoST/" target="_blank" rel="noopener noreferrer"><span class="cv"><img loading="lazy" decoding="async" src="/assets/feed/img_4700.webp" alt="His Range??? cover"><i aria-hidden="true">&#9654;</i></span><b>His Range???</b><small>43K views</small></a></div>
+    <details class="nums"><summary>See all the numbers</summary><div class="tbl"><table><thead><tr><th class=l>Video</th><th>Views</th><th>Likes</th><th>Comments</th><th>Saves</th><th>Shares</th></tr></thead><tbody><tr><td class="l"><b>Talent Ignored</b><small>TikTok</small></td><td>171.5K</td><td>21.5K</td><td>624</td><td>891</td><td>220</td></tr><tr><td class="l"><b>Line Up Prediction</b><small>TikTok</small></td><td>74.3K</td><td>8,190</td><td>328</td><td>410</td><td>97</td></tr><tr><td class="l"><b>His Range???</b><small>TikTok</small></td><td>43K</td><td>2,612</td><td>35</td><td>253</td><td>36</td></tr><tr><td class="l"><b>Average per video</b><small>~9 videos</small></td><td>~54.3K</td><td>~6,618</td><td>~206</td><td>~320</td><td>~79</td></tr></tbody></table></div></details>
+  </section>
+
+  <div class="ridge" aria-hidden="true"><svg viewBox="0 0 1100 40" preserveAspectRatio="none"><path d="M0 34 L120 22 L210 28 L330 10 L420 24 L520 16 L640 4 L740 22 L860 14 L960 26 L1080 12 L1100 18"/><path class="r2" d="M0 38 L150 30 L280 34 L420 24 L560 32 L700 22 L840 30 L980 26 L1100 30"/></svg></div>
+
+  <section id="foundverse" class="proj wrap">
+    <div class="phead"><img src="/assets/content/logo-foundverse.webp" alt="Foundverse logo"><h2>Foundverse</h2></div>
+    <div class="role"><span>Marketing &amp; UX/UI Intern</span><span class="alt">Campaign planning</span></div>
+    <p class="summary">A startup garage in Tokyo where 14 to 17 year olds spend 8 weeks learning to think like founders, building one real thing with AI. I planned the monthly content calendar and pitched short-form reels for reach.</p>
+    <div class="mini">
+      <div class="stat"><p class="v">8</p><p class="l">content concepts pitched for July</p></div>
+      <div class="stat"><p class="v">1</p><p class="l">monthly content calendar, planned end to end</p></div>
+    </div>
+    <p class="label">July content calendar</p>
+    <figure class="cal shot"><img loading="lazy" decoding="async" src="/assets/content-calendar.webp" alt="Foundverse July content calendar"><figcaption><span>July Content Calendar</span><span>Foundverse</span></figcaption></figure>
+    <p class="label">Concepts I pitched &middot; scroll &rarr;</p>
+    <div class="ideas" tabindex="0" aria-label="Content concepts"><article class="idea"><p class="kick">Video · 01</p><h4>Founder POV Post</h4><ul><li>Interview-style chat with Diana about her story with Foundverse</li><li>Why she started it, and her background</li><li>Her take on AI, and why she encourages teens to use it when schools push back</li></ul></article><article class="idea"><p class="kick">Video · 02</p><h4>Founder &ldquo;Pretend&rdquo; Street Interview</h4><ul><li>&ldquo;Bump into&rdquo; Diana on the street</li><li>&ldquo;What do you do for a living?&rdquo; &ldquo;What business are you making?&rdquo;</li><li>&ldquo;What is your goal with Foundverse?&rdquo;</li></ul></article><article class="idea"><p class="kick">Video · 03</p><h4>Teen Street Interviews</h4><ul><li>Which AI tools are you most familiar with?</li><li>Is AI more helpful or annoying right now?</li><li>Anything you wanted to build but didn&rsquo;t know where to start?</li><li>Close on the pitch: teens come build real stuff with AI, not lessons</li></ul></article><article class="idea"><p class="kick">Video · 04</p><h4>Informational / Philosophical Content</h4><ul><li>Diana on AI philosophy and adjacent topics</li></ul></article><article class="idea"><p class="kick">Video · 05</p><h4>Teen Builder Spotlight</h4><ul><li>Teens from Foundverse events showcase what they built</li><li>What did you build today? What are you most proud of?</li><li>What is one thing you learned today?</li></ul></article><article class="idea"><p class="kick">Video · 06</p><h4>Before &amp; After Proof</h4><ul><li>Teens before and after building their prototype</li><li>Before: scared, quiet, nervous</li><li>After: more confident, talkative, collaborative</li></ul></article><article class="idea"><p class="kick">Video · 07</p><h4>90 Lazy Minutes vs. 90 Minutes Creating</h4><ul><li>&ldquo;When your summers look like this&rdquo; transition into a Foundverse collaborative session</li><li>Other ideas: BTS footage, day in the life of an intern, spray paint on clothes/wall</li></ul></article><article class="idea"><p class="kick">Company posts</p><h4>Static &amp; Carousel Posts</h4><ul><li>Foundverse FAQ story/highlight: about, what you do at sessions, what you gain, how to join</li><li>3 things teens built this month, one slide per build</li><li>What we actually do in a session: infographic on the site&rsquo;s neon grid template</li><li>&ldquo;What AI did vs. what the teen decided&rdquo;: raw output next to the teen&rsquo;s edit</li></ul></article></div>
+    <p class="hint">Scroll sideways to see all 8 concepts.</p>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="foot-sky" aria-hidden="true">
+    <svg viewBox="0 0 1440 260" preserveAspectRatio="none" class="foot-ridge">
+      <defs>
+        <linearGradient id="rg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B4A60"/><stop offset="1" stop-color="#2B4A60" stop-opacity="0"/></linearGradient>
+        <linearGradient id="rg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D3A4E"/><stop offset="1" stop-color="#1D3A4E" stop-opacity="0"/></linearGradient>
+      </defs>
+      <path d="M0 150 L120 112 L210 128 L330 70 L420 104 L520 86 L640 40 L740 92 L860 74 L960 110 L1080 62 L1190 98 L1300 80 L1440 118 L1440 260 L0 260 Z" fill="url(#rg1)" opacity="0.75"/>
+      <path d="M0 200 L150 160 L280 182 L420 140 L560 176 L700 132 L840 168 L980 146 L1120 178 L1260 150 L1440 172 L1440 260 L0 260 Z" fill="url(#rg2)"/>
+    </svg>
+    <span class="foot-cable"></span>
+    <span class="foot-gondola"><i></i></span>
+    <span class="foot-glow"></span>
+  </div>
+  <div style="position:relative; z-index:2; max-width:1180px; margin:0 auto; padding:0 clamp(20px,5vw,64px) 8px;">
+    <div class="fgrid">
+      <div>
+        <p class="bar-sign"><span>Lisa&rsquo;s</span> Ski Bar <em>Est. San Francisco</em></p>
+        <h2 style="font-size:clamp(32px,4vw,48px); line-height:1.1; color:#EAF5FB; margin:0 0 24px; max-width:20ch; letter-spacing:-0.026em;">Last Chair Is At Four. Let&rsquo;s Ride Together.</h2>
+        <p style="font-size:16px; line-height:1.6; color:#A9D3E8; margin:0; max-width:38ch;">Let&rsquo;s talk Product Design, UX Research, and Marketing</p>
+      </div>
+      <div>
+        <p class="fh">Navigation</p>
+        <div class="fnav"><a href="/">Home</a><a href="/#work">Work</a><a href="/#about">About</a><a href="/#pinboard">Apr&egrave;s</a><a href="/assets/lisa-wang-resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></div>
+      </div>
+      <div>
+        <p class="fh">Apr&egrave;s Menu</p>
+        <ul class="bar-menu">
+          <li><a href="mailto:lsawang@ucdavis.edu"><span>Email</span><i></i><b>Say hi</b></a></li>
+          <li><a href="https://www.linkedin.com/in/lisa-wang100/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><i></i><b>Connect</b></a></li>
+          <li><a href="https://www.instagram.com/lxwxng/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><i></i><b>Follow</b></a></li>
+        </ul>
+      </div>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:12px 24px; justify-content:space-between; align-items:baseline; padding:20px 0 4px; border-top:1px solid #EAF5FB1F;">
+      <span style="font-size:12px; color:#EAF5FB55; font-weight:600;">&copy; 2026 Lisa Wang &middot; Catch you on the slopes</span>
+      <span style="display:inline-flex; align-items:center; gap:12px;"><span class="seal seal-lg" aria-hidden="true"><i>丽</i><i>莎</i><i>王</i></span><span style="font-size:12px; color:#EAF5FB88; font-style:italic;">Made with a medium iced salty caramel latte in Tokyo.</span></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

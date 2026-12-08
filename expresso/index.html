@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/support.js"></script>
+<link rel="stylesheet" href="/assets/enhance.css">
+<script src="/assets/enhance.js" defer></script>
+<script src="/assets/perf.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Mulish:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet"/>
+<style>
+  body { margin: 0; background: #FCFCFB; }
+  * { box-sizing: border-box; }
+  a { color: #5146D8; }
+  a:hover { color: #12314A; }
+  img, video, iframe { max-width: 100%; }
+  .mono { font-family:'Mulish',sans-serif; font-weight:700; }
+  h1, h2, h3, h4 { text-wrap: pretty; }
+  h1, h2 { font-family:'Newsreader',serif; font-weight:700; }
+  p, li, figcaption, blockquote { text-wrap: pretty; }
+  .cofig { position:relative; }
+  .cofig .co-ov { position:absolute; pointer-events:none; }
+  .cofig .co-c { position:absolute; display:flex; align-items:center; gap:8px; }
+  .cofig .co-c b { font-weight:600; font-size:14px; line-height:1.3; color:#12314A; }
+  .cofig .co-c s { flex:1 1 auto; min-width:14px; min-height:14px; background:#12314A; text-decoration:none; }
+  .cofig .co-c u { flex:none; width:10px; height:10px; border-radius:50%; box-shadow:0 0 0 3px #FFFFFF; }
+  .co-list { display:none; list-style:none; margin:12px 0 0; padding:0; flex-direction:column; gap:7px; }
+  .co-list li { display:flex; gap:8px; align-items:baseline; font-size:14px; line-height:1.45; color:#12314A; font-weight:600; }
+  .co-list li u { flex:none; width:8px; height:8px; border-radius:50%; transform:translateY(-1px); }
+  .co-pair { display:grid; justify-content:center; column-gap:40px; row-gap:24px; }
+  .co-wide { margin:0; }
+  .co-wide .co-cap { margin-top:78px !important; }
+  @media (max-width: 1100px) {
+    .co-pair { padding:0 !important; column-gap:16px !important; grid-template-columns:repeat(2,minmax(0,240px)) !important; }
+    .co-pair.co-one { grid-template-columns:minmax(0,280px) !important; }
+    .co-pair .co-ov, .co-wide .co-ov { display:none; }
+    .co-pair .co-list, .co-wide .co-list { display:flex; }
+    .co-wide { padding-top:0 !important; } .co-wide .co-tag { margin-bottom:10px !important; } .co-wide .co-cap { margin-top:12px !important; }
+  }
+
+  @media (max-width: 860px) {
+    [data-r="casenav"] { position: static !important; flex: 1 1 100% !important; min-width: 0 !important; padding-bottom: 0 !important; padding-right: clamp(20px,4.5vw,80px) !important; }
+    [data-r="casenav"] nav { display: none !important; }
+    [data-r="casenav"] > a { margin-bottom: 0 !important; }
+    main { padding-left: clamp(20px,4.5vw,64px) !important; }
+  }
+  @media (max-width: 640px) {
+    [data-r="split"] { grid-template-columns: 1fr !important; }
+    [data-r="split"] > * + * { border-left: 0 !important; border-top: 1px solid #E4E6E2 !important; padding-left: 0 !important; padding-top: 16px !important; }
+    [data-r="pair"] { grid-template-columns: 1fr !important; }
+  }
+  /* scene-hero */
+  .shero { position:relative; width:100%; aspect-ratio:4/3; border-radius:16px; overflow:hidden; isolation:isolate; box-shadow:0 1px 2px #12314A14, 0 30px 60px -34px #12314A59; margin-bottom:clamp(30px,4vw,44px); }
+  .shero > * { position:absolute; }
+  .shero .sl { inset:0; background-size:cover; background-position:center; background-repeat:no-repeat; }
+  .shero .scur { width:32px; height:32px; z-index:20; pointer-events:none; }
+  .shero .scur i { position:absolute; left:-13px; top:-13px; width:38px; height:38px; border-radius:50%; border:2.5px solid #FFFFFF; opacity:0; }
+  @keyframes shIn { from { opacity:0; } to { opacity:1; } }
+  @media (prefers-reduced-motion: reduce) { .shero * { animation:none !important; } }
+  @keyframes shexp0in { from { transform:translate3d(0%,34%,0) scale(0.92); } to { transform:translate3d(0%,0%,0) scale(1) rotate(0deg); } }
+  @keyframes shexp0loop { 0%,30% { transform:translate3d(0%,0%,0) scale(1) rotate(0deg); } 46%,82% { transform:translate3d(-3%,-5%,0) scale(1) rotate(0deg); } 100% { transform:translate3d(0%,0%,0) scale(1) rotate(0deg); } }
+  .shexp0 { animation: shIn 0.7s cubic-bezier(0.22,1,0.36,1) 0.15s both, shexp0in 1.1s cubic-bezier(0.22,1,0.36,1) 0.15s both, shexp0loop 8s cubic-bezier(0.65,0,0.35,1) 2.2s infinite; }
+  @keyframes shexp1in { from { transform:translate3d(20%,30%,0) scale(0.92); } to { transform:translate3d(0%,0%,0) scale(1) rotate(0deg); } }
+  @keyframes shexp1loop { 0%,30% { transform:translate3d(0%,0%,0) scale(1) rotate(0deg); } 46%,82% { transform:translate3d(4%,-3%,0) scale(1) rotate(0deg); } 100% { transform:translate3d(0%,0%,0) scale(1) rotate(0deg); } }
+  .shexp1 { animation: shIn 0.7s cubic-bezier(0.22,1,0.36,1) 0.27s both, shexp1in 1.1s cubic-bezier(0.22,1,0.36,1) 0.27s both, shexp1loop 8s cubic-bezier(0.65,0,0.35,1) 2.2s infinite; }
+  @keyframes shexp2in { from { transform:translate3d(-10%,40%,0) scale(0.92); } to { transform:translate3d(0%,0%,0) scale(1) rotate(0deg); } }
+  @keyframes shexp2loop { 0%,30% { transform:translate3d(0%,0%,0) scale(1) rotate(0deg); } 46%,82% { transform:translate3d(-10%,4%,0) scale(1) rotate(-3deg); } 100% { transform:translate3d(0%,0%,0) scale(1) rotate(0deg); } }
+  .shexp2 { animation: shIn 0.7s cubic-bezier(0.22,1,0.36,1) 0.39s both, shexp2in 1.1s cubic-bezier(0.22,1,0.36,1) 0.39s both, shexp2loop 8s cubic-bezier(0.65,0,0.35,1) 2.2s infinite; }
+  @keyframes shexp3in { from { transform:translate3d(0%,40%,0) scale(0.92); } to { transform:translate3d(0%,0%,0) scale(1) rotate(0deg); } }
+  @keyframes shexp3loop { 0%,30% { transform:translate3d(0%,0%,0) scale(1) rotate(0deg); } 46%,82% { transform:translate3d(6%,5%,0) scale(1.03) rotate(2deg); } 100% { transform:translate3d(0%,0%,0) scale(1) rotate(0deg); } }
+  .shexp3 { animation: shIn 0.7s cubic-bezier(0.22,1,0.36,1) 0.51s both, shexp3in 1.1s cubic-bezier(0.22,1,0.36,1) 0.51s both, shexp3loop 8s cubic-bezier(0.65,0,0.35,1) 2.2s infinite; }
+  @keyframes shexpcur { 0%,26% { left:84%; top:94%; opacity:0; } 34% { opacity:1; } 46%,80% { left:50%; top:84%; opacity:1; } 92%,100% { left:84%; top:94%; opacity:0; } }
+      @keyframes shexpcurtap { 0%,47% { transform:scale(0.4); opacity:0; } 48% { opacity:0.95; } 60%,100% { transform:scale(1.5); opacity:0; } }
+      .shexpcur { animation: shexpcur 8s cubic-bezier(0.65,0,0.35,1) 2.2s infinite both; }
+      .shexpcur i { animation: shexpcurtap 8s linear 2.2s infinite; }
+  /* /scene-hero */
+</style>
+</helmet>
+<div style="font-family:'Mulish',sans-serif; background:#FCFCFB; color:#12314A; min-height:100vh;">
+  <div style="display:flex; flex-wrap:wrap; max-width:1200px; margin:0 auto; padding:0 clamp(0px,2vw,24px); align-items:flex-start;">
+
+    <aside data-r="casenav" style="position:sticky; top:0; align-self:flex-start; flex:0 0 240px; min-width:150px; padding:clamp(28px,4vw,52px) 24px 40px clamp(20px,2.5vw,32px);">
+      <a href="/" style="display:block; font-size:14.5px; color:#9AA4AE; text-decoration:none; margin-bottom:34px;" style-hover="color:#12314A;">&larr; Home</a>
+      <div style="position:relative; padding-left:18px;">
+        <span style="position:absolute; left:0; top:4px; bottom:4px; width:2px; background:#E9E9E6;"></span>
+        <span data-progress="y" style="position:absolute; left:0; top:4px; bottom:4px; width:2px; background:#5146D8; transform-origin:50% 0; transform:scaleY(0); will-change:transform;"></span>
+        <nav style="display:flex; flex-direction:column; gap:11px;">
+        <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
+          <a href="{{ n.href }}" onClick="{{ n.onClick }}" style="{{ n.style }}" style-hover="color:#12314A;">{{ n.label }}</a>
+        </sc-for>
+      </nav>
+      </div>
+    </aside>
+
+    <main style="flex:1 1 min(100%, 520px); min-width:0; max-width:900px; padding:clamp(28px,4vw,52px) clamp(20px,2.4vw,24px) clamp(80px,10vw,130px) 0;">
+
+      <!-- HERO -->
+      <section id="hero" data-screen-label="00 Hero" style="scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(44px,5vw,60px);">
+        <p style="font-size:14px; font-weight:500; color:#6B7A88; margin:0 0 20px;">Case Study 03</p>
+        <h1 style="font-size:clamp(26px,3vw,36px); font-weight:600; letter-spacing:-0.012em; line-height:1.08; max-width:30ch; margin:0 0 18px;">Helping UC Davis students find their best-fit mentor and book their first coffee chat</h1>
+        <p style="font-family:'Newsreader',serif; font-weight:600; font-size:clamp(16.5px,1.5vw,18.5px); line-height:1.4; letter-spacing:-0.004em; margin:0 0 22px; max-width:48ch;">Expresso: a coffee chat platform made to support students in their professional growth through meaningful conversations.</p>
+        <div class="shero" role="img" aria-label="Expresso: the new About page and the mentor home page, with the major picker and the Sort by menu" style="background:#4C47A8 url(/assets/expresso/thumb-bg.webp) center/cover no-repeat;"><div class="shexp0" aria-hidden="true" style="left:4%; top:17%; width:61%; border-radius:18px; background:#FFF; padding-top:25px; overflow:hidden; z-index:1; box-shadow:0 26px 50px -24px rgba(18,20,60,0.5); will-change:transform;"><span style="position:absolute; top:9px; left:14px; display:flex; gap:7px;"><i style="width:9px; height:9px; border-radius:50%; background:#FF6159; display:block;"></i><i style="width:9px; height:9px; border-radius:50%; background:#FFBD2E; display:block;"></i><i style="width:9px; height:9px; border-radius:50%; background:#28C941; display:block;"></i></span><img src="/assets/expresso/about-hero.webp" alt="" decoding="async" style="display:block; width:100%; height:auto; aspect-ratio:1800/709; border-radius:0 0 18px 18px;" /></div><div class="shexp1" aria-hidden="true" style="left:48%; top:37%; width:49%; border-radius:18px; background:#FFF; padding-top:25px; overflow:hidden; z-index:2; box-shadow:0 26px 50px -24px rgba(18,20,60,0.5); will-change:transform;"><span style="position:absolute; top:9px; left:14px; display:flex; gap:7px;"><i style="width:9px; height:9px; border-radius:50%; background:#FF6159; display:block;"></i><i style="width:9px; height:9px; border-radius:50%; background:#FFBD2E; display:block;"></i><i style="width:9px; height:9px; border-radius:50%; background:#28C941; display:block;"></i></span><img src="/assets/expresso/home-top.webp" alt="" decoding="async" style="display:block; width:100%; height:auto; aspect-ratio:1800/690; border-radius:0 0 18px 18px;" /></div><div class="shexp2" aria-hidden="true" style="left:9%; top:52%; width:22%; border-radius:22px; background:#FFF; overflow:hidden; z-index:3; box-shadow:0 26px 50px -24px rgba(18,20,60,0.5); will-change:transform;"><img src="/assets/expresso/major-picker.webp" alt="" decoding="async" style="display:block; width:100%; height:auto; aspect-ratio:638/738; border-radius:22px;" /></div><div class="shexp3" aria-hidden="true" style="left:33%; top:57%; width:24%; border-radius:22px; background:#FFF; overflow:hidden; z-index:4; box-shadow:0 26px 50px -24px rgba(18,20,60,0.5); will-change:transform;"><img src="/assets/expresso/sort-dd.webp" alt="" decoding="async" style="display:block; width:100%; height:auto; aspect-ratio:581/585; border-radius:22px;" /></div><div class="scur shexpcur" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" width="32" height="32" style="display:block; filter:drop-shadow(0 3px 4px rgba(0,0,0,0.35));"><path d="M5 3 L5 19 L9.5 14.8 L12.6 21 L15.2 19.8 L12.2 13.7 L18.5 13.4 Z" fill="#FFFFFF" stroke="#12314A" stroke-width="1.4" stroke-linejoin="round"></path></svg></div></div>
+        <p style="font-size:16px; line-height:1.6; color:#3F5A70; margin:0 0 24px; max-width:68ch;">On a 7-person team, working closely with our PM, I act as the sole product designer for a coffee chat platform. <strong style="font-weight:600; color:#12314A;">I audited and user-tested the live site, designed the About page, and designed a sort-by feature, a tutorial modal, and company and major dropdown pickers.</strong></p>
+        <a href="https://expressodavis.org" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; background:#5146D8; color:#FFFFFF; padding:12px 18px; border:2px solid #5146D8; border-radius:6px; text-decoration:none; font-weight:600; font-size:14.5px; line-height:1; margin:0 0 clamp(28px,3.6vw,38px);">Visit Expresso <span aria-hidden="true">&#8599;</span></a>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:22px clamp(24px,4vw,44px); padding:22px 0; border-top:1px solid #E9E9E6; border-bottom:1px solid #E9E9E6; margin-bottom:clamp(30px,4vw,44px);">
+          <sc-for list="{{ details }}" as="d" hint-placeholder-count="4">
+            <div>
+              <p class="mono" style="font-size:13.5px; letter-spacing:0; color:#9AA4AE; margin:0 0 8px; font-weight:600;">{{ d.label }}</p>
+              <p style="font-size:14.5px; line-height:1.5; margin:0; font-weight:600;">{{ d.value }}</p>
+            </div>
+          </sc-for>
+        </div>
+
+        <!-- At a glance -->
+        <div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:clamp(20px,3vw,28px);">
+          <p class="mono" style="font-size:13px; letter-spacing:0.01em; color:#5146D8; margin:0 0 16px;">At a glance:</p>
+          <div data-r="split" style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px clamp(18px,2.6vw,28px);">
+            <sc-for list="{{ glance }}" as="g" hint-placeholder-count="3">
+              <div style="{{ g.style }}">
+                <p style="font-family:'Newsreader',serif; font-size:16.5px; font-weight:600; letter-spacing:-0.004em; margin:0 0 6px;">{{ g.title }}</p>
+                <p style="font-size:14.5px; line-height:1.6; color:#3F5A70; margin:0;">{{ g.body }}</p>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:16px clamp(18px,2.6vw,28px); border-top:1px solid #E9E9E6; margin-top:clamp(18px,2.6vw,24px); padding-top:clamp(18px,2.6vw,24px);">
+            <p class="mono" style="grid-column:1/-1; font-size:13px; letter-spacing:0.01em; color:#5146D8; margin:0;">In 1 quarter:</p>
+            <sc-for list="{{ stats }}" as="s" hint-placeholder-count="3">
+              <div>
+                <p style="font-size:24px; font-weight:800; letter-spacing:-0.01em; line-height:1; color:#5146D8; margin:0 0 8px;">{{ s.value }}</p>
+                <p style="font-size:14px; line-height:1.5; color:#3F5A70; margin:0;">{{ s.label }}</p>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROBLEM -->
+      <section id="problem" data-screen-label="01 Problem" ref="{{ rRefProblem }}" style="{{ rProblem }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(44px,5vw,60px);">
+        <p style="font-size:13px; font-weight:700; letter-spacing:0.01em; color:#5146D8; margin:0 0 12px;">Problem:</p>
+        <h2 style="font-size:clamp(20px,2vw,23px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 14px; max-width:44ch;">The site looked clean, but students still had trouble understanding it and finding the right mentor.</h2>
+        <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch; margin-bottom:clamp(20px,2.8vw,28px);">Before designing anything, I audited the live site and ran a usability test with a student. The About page was a big block of text, there was no way to sort the mentor list, and onboarding had some unnecessary, confusing steps.</p>
+        <figure class="co-wide" style="padding-top:0px;"><span class="co-tag" style="display:inline-block; padding:5px 11px; border-radius:999px; background:#F6E9E9; color:#8A3B3B; font-size:12px; font-weight:700; line-height:1; margin:0 0 76px;">Audit: live onboarding</span><div class="cofig"><div style="border:1.5px solid #E4E6E2; border-radius:12px; overflow:hidden; background:#FFFFFF; box-shadow:0 22px 44px -30px #12314A55;"><img loading="lazy" decoding="async" src="/assets/expresso/audit-onboarding.webp" alt="Live onboarding: a small form on the left and an oversized coffee cup illustration on the right" style="display:block; width:100%; height:auto; aspect-ratio:1365/712;" /></div><div class="co-ov" aria-hidden="true" style="inset:1.5px;"><div class="co-c" style="left:29%; transform:translateX(-50%); top:-64px; bottom:53%; flex-direction:column; align-items:center; gap:6px;"><b style="max-width:220px; text-align:center;">One Major field, with no room for a double major</b><s style="width:1.5px; min-width:0;"></s><u style="background:#B5483E;"></u></div><div class="co-c" style="left:62%; transform:translateX(-50%); top:92%; bottom:-64px; flex-direction:column-reverse; align-items:center; gap:6px;"><b style="max-width:220px; text-align:center;">The cup runs over the footer</b><s style="width:1.5px; min-width:0;"></s><u style="background:#B5483E;"></u></div><div class="co-c" style="right:calc(14% - 5px); top:-64px; bottom:48%; flex-direction:column; align-items:flex-end; gap:6px;"><b style="max-width:220px; text-align:right;">An oversized illustration instead of guidance</b><s style="width:1.5px; min-width:0;"></s><u style="background:#B5483E;"></u></div></div></div><div class="co-cap" style="margin:0;"></div><ul class="co-list"><li><u style="background:#B5483E;"></u>One Major field, with no room for a double major</li><li><u style="background:#B5483E;"></u>The cup runs over the footer</li><li><u style="background:#B5483E;"></u>An oversized illustration instead of guidance</li></ul></figure>
+        <blockquote style="margin:clamp(26px,3.4vw,36px) 0 0; padding:0;">
+          <p style="font-family:'Newsreader',serif; font-size:clamp(17.5px,1.7vw,20px); font-weight:600; letter-spacing:-0.004em; line-height:1.28; margin:0; max-width:42ch;">How might we help students <span style="color:#5146D8;">understand coffee chats and find the right mentor faster</span>, while making onboarding easier for both mentors and students?</p>
+        </blockquote>
+      </section>
+
+      <!-- SOLUTION -->
+      <section id="solution" data-screen-label="02 Solution" ref="{{ rRefSolution }}" style="{{ rSolution }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(44px,5vw,60px);">
+        <p style="font-size:13px; font-weight:700; letter-spacing:0.01em; color:#5146D8; margin:0 0 12px;">Solution:</p>
+        <h2 style="font-size:clamp(20px,2vw,23px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 14px; max-width:44ch;">Four focused changes, each tied to something students or mentors told me</h2>
+        <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch; margin-bottom:clamp(24px,3.2vw,34px);">Each change below came from the audit and from talking with students and mentors.</p>
+
+        <div style="display:flex; flex-direction:column; gap:clamp(44px,5.4vw,64px);">
+          <div>
+            <p style="font-size:15px; font-weight:700; color:#12314A; margin:0 0 6px;"><span class="mono" style="color:#5146D8; margin-right:8px;">01</span>A rebuilt About page</p>
+          <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch; margin-bottom:10px;">The old page explained Expresso in paragraphs, which put a lot of cognitive load on readers. The new one presents the same information in digestible pieces: it leads with a short pitch and clear CTAs, previews what booking looks like, and shows how a coffee chat works in four steps.</p>
+          <p style="display:inline-flex; gap:8px; align-items:baseline; font-size:13.5px; line-height:1.5; color:#3F3A8C; background:#EEEDFC; border:1px solid #D9D6F7; border-radius:10px; padding:8px 12px; margin:0 0 16px; max-width:68ch;"><strong style="font-weight:800; white-space:nowrap;">From research:</strong><span>Students skimmed past text-heavy sections and wanted to know how coffee chats work before reaching out. This page helps people understand Expresso without having to guess from the Home page.</span></p>
+            <div style="max-width:640px; margin:0 auto;">
+              <div style="position:relative; border:1.5px solid #E4E6E2; border-radius:12px; overflow:hidden; background:#FFFFFF; box-shadow:0 22px 44px -30px #12314A55; touch-action:pan-y; user-select:none;">
+                <img loading="lazy" decoding="async" src="/assets/expresso/about-new-cmp.webp" alt="After: the new About page with a pitch, Find a mentor button, booking preview cards, and How it works steps" style="display:block; width:100%; height:auto; aspect-ratio:1480/1005;" />
+                <img loading="lazy" decoding="async" src="/assets/expresso/about-old-cmp.webp" alt="Before: the old About page with a logo and tagline, a paragraph about Expresso, and How it works written as paragraphs" style="{{ cmpClip }}" />
+                <div aria-hidden="true" style="{{ cmpHandle }}">
+                  <span style="position:absolute; top:0; bottom:0; left:-1px; width:2px; background:#12314A;"></span>
+                  <span style="position:absolute; top:50%; left:-21px; width:42px; height:42px; margin-top:-21px; border-radius:50%; background:#12314A; color:#FFFFFF; font-size:15px; font-weight:800; line-height:42px; text-align:center; box-shadow:0 6px 16px -6px #12314A99;">&lsaquo;&rsaquo;</span>
+                </div>
+                <span aria-hidden="true" style="position:absolute; left:12px; bottom:12px; padding:5px 10px; border-radius:999px; background:#12314A; color:#FFFFFF; font-size:11px; font-weight:800; letter-spacing:0.06em; pointer-events:none;">BEFORE</span>
+                <span aria-hidden="true" style="position:absolute; right:12px; bottom:12px; padding:5px 10px; border-radius:999px; background:#5146D8; color:#FFFFFF; font-size:11px; font-weight:800; letter-spacing:0.06em; pointer-events:none;">AFTER</span>
+                <input type="range" min="0" max="100" step="1" value="{{ cmpPos }}" onChange="{{ onCmp }}" onInput="{{ onCmp }}" aria-label="Drag to compare the About page before and after" style="position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize;" />
+              </div>
+              <p class="mono" style="text-align:center; font-size:13px; letter-spacing:0; color:#9AA4AE; margin:12px 0 18px; font-weight:600;">Drag the handle to compare</p>
+              <div data-r="pair" style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px clamp(18px,3vw,36px);">
+                <div><p class="mono" style="font-size:13px; letter-spacing:0.04em; text-transform:uppercase; color:#B5483E; margin:0 0 10px; font-weight:800;">Before</p><ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;"><li style="font-size:15px; line-height:1.4; color:#12314A; font-weight:600;">Logo and tagline, then paragraphs</li><li style="font-size:15px; line-height:1.4; color:#12314A; font-weight:600;">No clear next steps</li><li style="font-size:15px; line-height:1.4; color:#12314A; font-weight:600;">Lots of cognitive load</li></ul></div>
+                <div><p class="mono" style="font-size:13px; letter-spacing:0.04em; text-transform:uppercase; color:#5146D8; margin:0 0 10px; font-weight:800;">After</p><ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;"><li style="font-size:15px; line-height:1.4; color:#12314A; font-weight:600;">A clear pitch with clear CTAs</li><li style="font-size:15px; line-height:1.4; color:#12314A; font-weight:600;">Cards preview what booking looks like</li><li style="font-size:15px; line-height:1.4; color:#12314A; font-weight:600;">How it works and FAQ, easier to digest</li></ul></div>
+              </div>
+            </div>
+            <div style="margin:clamp(20px,2.8vw,28px) 0 0;"><p class="mono" style="font-size:13px; letter-spacing:0.01em; color:#5146D8; margin:0 0 10px; font-weight:700;">What changed</p><div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:10px;"><div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:6px;"><span style="font-size:13px; line-height:1.35; color:#9AA4AE; text-decoration:line-through; text-decoration-color:#B5483E99;">Wall of text</span><span style="display:flex; align-items:flex-start; gap:8px; font-size:14.5px; line-height:1.35; font-weight:700; color:#12314A;"><i aria-hidden="true" style="flex:none; width:18px; height:18px; margin-top:1px; border-radius:50%; background:#5146D8; color:#FFF; font-style:normal; font-size:11px; line-height:18px; text-align:center;">&#10003;</i>Easier to skim</span></div><div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:6px;"><span style="font-size:13px; line-height:1.35; color:#9AA4AE; text-decoration:line-through; text-decoration-color:#B5483E99;">No next step</span><span style="display:flex; align-items:flex-start; gap:8px; font-size:14.5px; line-height:1.35; font-weight:700; color:#12314A;"><i aria-hidden="true" style="flex:none; width:18px; height:18px; margin-top:1px; border-radius:50%; background:#5146D8; color:#FFF; font-style:normal; font-size:11px; line-height:18px; text-align:center;">&#10003;</i>Clear next step to book</span></div><div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:6px;"><span style="font-size:13px; line-height:1.35; color:#9AA4AE; text-decoration:line-through; text-decoration-color:#B5483E99;">Every FAQ open</span><span style="display:flex; align-items:flex-start; gap:8px; font-size:14.5px; line-height:1.35; font-weight:700; color:#12314A;"><i aria-hidden="true" style="flex:none; width:18px; height:18px; margin-top:1px; border-radius:50%; background:#5146D8; color:#FFF; font-style:normal; font-size:11px; line-height:18px; text-align:center;">&#10003;</i>Less to read at once</span></div></div></div>
+          </div>
+          <div>
+            <p style="font-size:15px; font-weight:700; color:#12314A; margin:0 0 6px;"><span class="mono" style="color:#5146D8; margin-right:8px;">02</span>Sort the mentor list</p>
+          <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch; margin-bottom:10px;">A Sort by control above the mentor grid, with three options that each explain themselves in one line.</p>
+          <p style="display:inline-flex; gap:8px; align-items:baseline; font-size:13.5px; line-height:1.5; color:#3F3A8C; background:#EEEDFC; border:1px solid #D9D6F7; border-radius:10px; padding:8px 12px; margin:0 0 16px; max-width:68ch;"><strong style="font-weight:800; white-space:nowrap;">From research:</strong><span>Students wanted to find a relevant mentor without scrolling through every profile.</span></p>
+            <div class="co-pair co-one" style="grid-template-columns:300px; padding:0 172px;"><figure style="margin:0;"><div class="cofig"><div style="border:1.5px solid #E4E6E2; border-radius:14px; overflow:hidden; background:#FFFFFF; box-shadow:0 20px 40px -28px #12314A55;"><img loading="lazy" decoding="async" src="/assets/expresso/sort-dd.webp" alt="Sort by dropdown open: Alphabetical, Newest, and Recommended" style="display:block; width:100%; height:auto; aspect-ratio:581/585;" /></div><div class="co-ov" aria-hidden="true" style="inset:1.5px;"><div class="co-c" style="top:8%; transform:translateY(-50%); left:99%; right:-172px; flex-direction:row-reverse;"><b style="flex:0 0 150px; text-align:left;">Opens from Sort by</b><s style="height:1.5px; min-height:0;"></s><u style="background:#5146D8;"></u></div><div class="co-c" style="top:30%; transform:translateY(-50%); left:90%; right:-172px; flex-direction:row-reverse;"><b style="flex:0 0 150px; text-align:left;">A check shows the active sort</b><s style="height:1.5px; min-height:0;"></s><u style="background:#5146D8;"></u></div><div class="co-c" style="top:60%; transform:translateY(-50%); left:-172px; right:98%;"><b style="flex:0 0 150px; text-align:right;">Each option explains itself</b><s style="height:1.5px; min-height:0;"></s><u style="background:#5146D8;"></u></div><div class="co-c" style="top:83%; transform:translateY(-50%); left:-172px; right:94%;"><b style="flex:0 0 150px; text-align:right;">Recommended gets the filled icon</b><s style="height:1.5px; min-height:0;"></s><u style="background:#5146D8;"></u></div></div></div><figcaption class="mono" style="text-align:center; font-size:13px; letter-spacing:0; color:#9AA4AE; margin:14px 0 0; font-weight:600;">Live on expressodavis.org</figcaption><ul class="co-list"><li><u style="background:#5146D8;"></u>Opens from Sort by</li><li><u style="background:#5146D8;"></u>A check shows the active sort</li><li><u style="background:#5146D8;"></u>Each option explains itself</li><li><u style="background:#5146D8;"></u>Recommended gets the filled icon</li></ul></figure></div>
+            <div style="margin:clamp(20px,2.8vw,28px) 0 0;"><p class="mono" style="font-size:13px; letter-spacing:0.01em; color:#5146D8; margin:0 0 10px; font-weight:700;">What changed</p><div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:10px;"><div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:6px;"><span style="font-size:13px; line-height:1.35; color:#9AA4AE; text-decoration:line-through; text-decoration-color:#B5483E99;">Scroll every profile</span><span style="display:flex; align-items:flex-start; gap:8px; font-size:14.5px; line-height:1.35; font-weight:700; color:#12314A;"><i aria-hidden="true" style="flex:none; width:18px; height:18px; margin-top:1px; border-radius:50%; background:#5146D8; color:#FFF; font-style:normal; font-size:11px; line-height:18px; text-align:center;">&#10003;</i>Faster to find a mentor</span></div><div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:6px;"><span style="font-size:13px; line-height:1.35; color:#9AA4AE; text-decoration:line-through; text-decoration-color:#B5483E99;">No way to narrow</span><span style="display:flex; align-items:flex-start; gap:8px; font-size:14.5px; line-height:1.35; font-weight:700; color:#12314A;"><i aria-hidden="true" style="flex:none; width:18px; height:18px; margin-top:1px; border-radius:50%; background:#5146D8; color:#FFF; font-style:normal; font-size:11px; line-height:18px; text-align:center;">&#10003;</i>More relevant matches</span></div><div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:6px;"><span style="font-size:13px; line-height:1.35; color:#9AA4AE; text-decoration:line-through; text-decoration-color:#B5483E99;">Unclear options</span><span style="display:flex; align-items:flex-start; gap:8px; font-size:14.5px; line-height:1.35; font-weight:700; color:#12314A;"><i aria-hidden="true" style="flex:none; width:18px; height:18px; margin-top:1px; border-radius:50%; background:#5146D8; color:#FFF; font-style:normal; font-size:11px; line-height:18px; text-align:center;">&#10003;</i>No guesswork</span></div></div></div>
+          </div>
+          <div>
+            <p style="font-size:15px; font-weight:700; color:#12314A; margin:0 0 6px;"><span class="mono" style="color:#5146D8; margin-right:8px;">03</span>A first-time tutorial</p>
+          <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch; margin-bottom:10px;">A four-step modal for first-time students: what Expresso is, what a coffee chat is, what to do and avoid, and the rules.</p>
+          <p style="display:inline-flex; gap:8px; align-items:baseline; font-size:13.5px; line-height:1.5; color:#3F3A8C; background:#EEEDFC; border:1px solid #D9D6F7; border-radius:10px; padding:8px 12px; margin:0 0 16px; max-width:68ch;"><strong style="font-weight:800; white-space:nowrap;">From research:</strong><span>Reaching out to a mentor felt intimidating, and students weren&rsquo;t sure what a coffee chat involved.</span></p>
+            <div class="co-pair" style="grid-template-columns:repeat(2,250px); padding:0 160px;"><figure style="margin:0;"><div class="cofig"><div style="border:1.5px solid #E4E6E2; border-radius:14px; overflow:hidden; background:#FFFFFF; box-shadow:0 20px 40px -28px #12314A55;"><img loading="lazy" decoding="async" src="/assets/expresso/tut-coffee.webp" alt="Tutorial step 2: What is a coffee chat" style="display:block; width:100%; height:auto; aspect-ratio:674/737;" /></div><div class="co-ov" aria-hidden="true" style="inset:1.5px;"><div class="co-c" style="top:3.4%; transform:translateY(-50%); left:-160px; right:96%;"><b style="flex:0 0 138px; text-align:right;">Four short steps</b><s style="height:1.5px; min-height:0;"></s><u style="background:#5146D8;"></u></div><div class="co-c" style="top:70.5%; transform:translateY(-50%); left:-160px; right:96%;"><b style="flex:0 0 138px; text-align:right;">Reassurance: every mentor signed up to help</b><s style="height:1.5px; min-height:0;"></s><u style="background:#5146D8;"></u></div></div></div><figcaption class="mono" style="text-align:center; font-size:13px; letter-spacing:0; color:#9AA4AE; margin:14px 0 0; font-weight:600;">Step 2 of 4</figcaption><ul class="co-list"><li><u style="background:#5146D8;"></u>Four short steps</li><li><u style="background:#5146D8;"></u>Reassurance: every mentor signed up to help</li></ul></figure><figure style="margin:0;"><div class="cofig"><div style="border:1.5px solid #E4E6E2; border-radius:14px; overflow:hidden; background:#FFFFFF; box-shadow:0 20px 40px -28px #12314A55;"><img loading="lazy" decoding="async" src="/assets/expresso/tut-rules.webp" alt="Tutorial step 4: Rules and expectations" style="display:block; width:100%; height:auto; aspect-ratio:674/737;" /></div><div class="co-ov" aria-hidden="true" style="inset:1.5px;"><div class="co-c" style="top:63.2%; transform:translateY(-50%); left:96%; right:-160px; flex-direction:row-reverse;"><b style="flex:0 0 138px; text-align:left;">One rule: either side can leave after 5 minutes</b><s style="height:1.5px; min-height:0;"></s><u style="background:#5146D8;"></u></div><div class="co-c" style="top:94.5%; transform:translateY(-50%); left:92%; right:-160px; flex-direction:row-reverse;"><b style="flex:0 0 138px; text-align:left;">Back and Next, at your own pace</b><s style="height:1.5px; min-height:0;"></s><u style="background:#5146D8;"></u></div></div></div><figcaption class="mono" style="text-align:center; font-size:13px; letter-spacing:0; color:#9AA4AE; margin:14px 0 0; font-weight:600;">Step 4 of 4</figcaption><ul class="co-list"><li><u style="background:#5146D8;"></u>One rule: either side can leave after 5 minutes</li><li><u style="background:#5146D8;"></u>Back and Next, at your own pace</li></ul></figure></div>
+            <div style="margin:clamp(20px,2.8vw,28px) 0 0;"><p class="mono" style="font-size:13px; letter-spacing:0.01em; color:#5146D8; margin:0 0 10px; font-weight:700;">What changed</p><div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:10px;"><div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:6px;"><span style="font-size:13px; line-height:1.35; color:#9AA4AE; text-decoration:line-through; text-decoration-color:#B5483E99;">Unsure what a chat is</span><span style="display:flex; align-items:flex-start; gap:8px; font-size:14.5px; line-height:1.35; font-weight:700; color:#12314A;"><i aria-hidden="true" style="flex:none; width:18px; height:18px; margin-top:1px; border-radius:50%; background:#5146D8; color:#FFF; font-style:normal; font-size:11px; line-height:18px; text-align:center;">&#10003;</i>Clear what to expect</span></div><div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:6px;"><span style="font-size:13px; line-height:1.35; color:#9AA4AE; text-decoration:line-through; text-decoration-color:#B5483E99;">Unsure about the rules</span><span style="display:flex; align-items:flex-start; gap:8px; font-size:14.5px; line-height:1.35; font-weight:700; color:#12314A;"><i aria-hidden="true" style="flex:none; width:18px; height:18px; margin-top:1px; border-radius:50%; background:#5146D8; color:#FFF; font-style:normal; font-size:11px; line-height:18px; text-align:center;">&#10003;</i>Less intimidating to reach out</span></div><div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:6px;"><span style="font-size:13px; line-height:1.35; color:#9AA4AE; text-decoration:line-through; text-decoration-color:#B5483E99;">All-at-once info</span><span style="display:flex; align-items:flex-start; gap:8px; font-size:14.5px; line-height:1.35; font-weight:700; color:#12314A;"><i aria-hidden="true" style="flex:none; width:18px; height:18px; margin-top:1px; border-radius:50%; background:#5146D8; color:#FFF; font-style:normal; font-size:11px; line-height:18px; text-align:center;">&#10003;</i>Easier to follow</span></div></div></div>
+          </div>
+          <div>
+            <p style="font-size:15px; font-weight:700; color:#12314A; margin:0 0 6px;"><span class="mono" style="color:#5146D8; margin-right:8px;">04</span>Major and company pickers</p>
+          <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch; margin-bottom:10px;">Search-first pickers for majors, minors, and companies in mentor profiles. If a company isn&rsquo;t listed, mentors can add it, and we try to pull its logo for them.</p>
+          <p style="display:inline-flex; gap:8px; align-items:baseline; font-size:13.5px; line-height:1.5; color:#3F3A8C; background:#EEEDFC; border:1px solid #D9D6F7; border-radius:10px; padding:8px 12px; margin:0 0 16px; max-width:68ch;"><strong style="font-weight:800; white-space:nowrap;">From research:</strong><span>Mentors felt like they were copying their LinkedIn by hand, and uploading company logos one by one was tedious.</span></p>
+            <div style="display:flex; flex-direction:column; gap:clamp(30px,4vw,44px);"><div class="co-pair co-one" style="grid-template-columns:300px; padding:0 172px;"><figure style="margin:0;"><div class="cofig"><div style="border:1.5px solid #E4E6E2; border-radius:14px; overflow:hidden; background:#FFFFFF; box-shadow:0 20px 40px -28px #12314A55;"><img loading="lazy" decoding="async" src="/assets/expresso/major-picker.webp" alt="Major picker: Design selected as a chip, with a scrolling A to Z list of majors and short codes" style="display:block; width:100%; height:auto; aspect-ratio:638/738;" /></div><div class="co-ov" aria-hidden="true" style="inset:1.5px;"><div class="co-c" style="top:14.5%; transform:translateY(-50%); left:-172px; right:96%;"><b style="flex:0 0 150px; text-align:right;">Search first; picks become chips</b><s style="height:1.5px; min-height:0;"></s><u style="background:#5146D8;"></u></div><div class="co-c" style="top:40%; transform:translateY(-50%); left:-172px; right:92%;"><b style="flex:0 0 150px; text-align:right;">Short codes to scan faster</b><s style="height:1.5px; min-height:0;"></s><u style="background:#5146D8;"></u></div><div class="co-c" style="top:5%; transform:translateY(-50%); left:95%; right:-172px; flex-direction:row-reverse;"><b style="flex:0 0 150px; text-align:left;">Scrolls inside the field</b><s style="height:1.5px; min-height:0;"></s><u style="background:#5146D8;"></u></div><div class="co-c" style="top:34.5%; transform:translateY(-50%); left:87%; right:-172px; flex-direction:row-reverse;"><b style="flex:0 0 150px; text-align:left;">Grouped A to Z</b><s style="height:1.5px; min-height:0;"></s><u style="background:#5146D8;"></u></div></div></div><figcaption class="mono" style="text-align:center; font-size:13px; letter-spacing:0; color:#9AA4AE; margin:14px 0 0; font-weight:600;">Major picker</figcaption><ul class="co-list"><li><u style="background:#5146D8;"></u>Search first; picks become chips</li><li><u style="background:#5146D8;"></u>Short codes to scan faster</li><li><u style="background:#5146D8;"></u>Scrolls inside the field</li><li><u style="background:#5146D8;"></u>Grouped A to Z</li></ul></figure></div><figure class="co-wide" style="padding-top:70px;"><div class="cofig"><div style="border:1.5px solid #E4E6E2; border-radius:12px; overflow:hidden; background:#FFFFFF; box-shadow:0 22px 44px -30px #12314A55;"><img loading="lazy" decoding="async" src="/assets/expresso/picker.webp" alt="Company picker states: search, filtered results, add a company form, and logo upload" style="display:block; width:100%; height:auto; aspect-ratio:1800/1155;" /></div><div class="co-ov" aria-hidden="true" style="inset:1.5px;"><div class="co-c" style="left:calc(21% - 5px); top:-64px; bottom:67%; flex-direction:column; align-items:flex-start; gap:6px;"><b style="max-width:220px; text-align:left;">Errors say exactly what to do</b><s style="width:1.5px; min-width:0;"></s><u style="background:#5146D8;"></u></div><div class="co-c" style="left:61.5%; transform:translateX(-50%); top:-64px; bottom:76.5%; flex-direction:column; align-items:center; gap:6px;"><b style="max-width:220px; text-align:center;">Results filter as you type</b><s style="width:1.5px; min-width:0;"></s><u style="background:#5146D8;"></u></div><div class="co-c" style="left:62.5%; transform:translateX(-50%); top:63%; bottom:-64px; flex-direction:column-reverse; align-items:center; gap:6px;"><b style="max-width:220px; text-align:center;">Optional logo upload, or we fetch it</b><s style="width:1.5px; min-width:0;"></s><u style="background:#5146D8;"></u></div></div></div><p class="mono co-cap" style="font-size:13px; letter-spacing:0; color:#9AA4AE; margin:12px 0 0; font-weight:600;">Company picker: every state, for handoff</p><ul class="co-list"><li><u style="background:#5146D8;"></u>Errors say exactly what to do</li><li><u style="background:#5146D8;"></u>Results filter as you type</li><li><u style="background:#5146D8;"></u>Optional logo upload, or we fetch it</li></ul></figure></div>
+            <div style="margin:clamp(20px,2.8vw,28px) 0 0;"><p class="mono" style="font-size:13px; letter-spacing:0.01em; color:#5146D8; margin:0 0 10px; font-weight:700;">What changed</p><div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:10px;"><div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:6px;"><span style="font-size:13px; line-height:1.35; color:#9AA4AE; text-decoration:line-through; text-decoration-color:#B5483E99;">Typing everything by hand</span><span style="display:flex; align-items:flex-start; gap:8px; font-size:14.5px; line-height:1.35; font-weight:700; color:#12314A;"><i aria-hidden="true" style="flex:none; width:18px; height:18px; margin-top:1px; border-radius:50%; background:#5146D8; color:#FFF; font-style:normal; font-size:11px; line-height:18px; text-align:center;">&#10003;</i>Easier to access with dropdowns</span></div><div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:6px;"><span style="font-size:13px; line-height:1.35; color:#9AA4AE; text-decoration:line-through; text-decoration-color:#B5483E99;">Tedious, confusing setup</span><span style="display:flex; align-items:flex-start; gap:8px; font-size:14.5px; line-height:1.35; font-weight:700; color:#12314A;"><i aria-hidden="true" style="flex:none; width:18px; height:18px; margin-top:1px; border-radius:50%; background:#5146D8; color:#FFF; font-style:normal; font-size:11px; line-height:18px; text-align:center;">&#10003;</i>More user-friendly</span></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESEARCH -->
+      <section id="research" data-screen-label="03 Research" ref="{{ rRefResearch }}" style="{{ rResearch }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(44px,5vw,60px);">
+        <p style="font-size:13px; font-weight:700; letter-spacing:0.01em; color:#5146D8; margin:0 0 12px;">Research:</p>
+        <h2 style="font-size:clamp(20px,2vw,23px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 14px; max-width:44ch;">Listening to both sides of the coffee chat</h2>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin:0 0 16px;">
+          <sc-for list="{{ researchStats }}" as="r" hint-placeholder-count="3">
+            <div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:18px 20px;">
+              <p style="font-size:24px; font-weight:800; letter-spacing:-0.01em; line-height:1; color:#5146D8; margin:0 0 6px;">{{ r.value }}</p>
+              <p style="font-size:14px; line-height:1.45; color:#3F5A70; margin:0;">{{ r.label }}</p>
+            </div>
+          </sc-for>
+        </div>
+        <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch; margin-bottom:clamp(22px,3vw,30px);">I ran a usability test with a newcomer on the live site and talked with three mentors as they went through profile setup. Here&rsquo;s what I found:</p>
+
+        <div data-r="pair" style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(16px,2.4vw,26px); margin:0 0 clamp(26px,3.4vw,36px);">
+          <sc-for list="{{ findingGroups }}" as="fg" hint-placeholder-count="2">
+            <div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:20px 22px;">
+              <p class="mono" style="font-size:13px; letter-spacing:0; color:#5146D8; margin:0 0 12px; font-weight:700;">{{ fg.who }}</p>
+              <ul style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:8px;">
+                <sc-for list="{{ fg.items }}" as="it" hint-placeholder-count="4"><li style="font-size:14.5px; line-height:1.55; color:#3F5A70;">{{ it }}</li></sc-for>
+              </ul>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin:0 0 clamp(26px,3.4vw,36px);">
+          <sc-for list="{{ quotes }}" as="q" hint-placeholder-count="2">
+            <figure style="margin:0; background:#EEEDFC; border:1px solid #D9D6F7; border-radius:12px; padding:18px 20px;">
+              <blockquote style="margin:0 0 10px; padding:0;"><p style="font-family:'Newsreader',serif; font-size:16.5px; font-weight:500; line-height:1.45; color:#12314A; margin:0;">&ldquo;{{ q.text }}&rdquo;</p></blockquote>
+              <figcaption style="font-size:13px; color:#5C6B8A; margin:0;">{{ q.who }}</figcaption>
+            </figure>
+          </sc-for>
+        </div>
+
+        <div style="border-left:3px solid #5146D8; padding:4px 0 4px 18px;">
+          <p class="mono" style="font-size:13.5px; letter-spacing:0; color:#9AA4AE; margin:0 0 6px; font-weight:600;">How I designed post-research</p>
+          <p style="font-size:15px; line-height:1.6; color:#12314A; margin:0; max-width:64ch; font-weight:600;">Students needed to understand coffee chats and narrow the mentor list faster. Mentors needed to describe themselves by picking, not typing.</p>
+        </div>
+      </section>
+
+      <!-- DESIGN DECISIONS -->
+      <section id="decisions" data-screen-label="04 Design Decisions" ref="{{ rRefDecisions }}" style="{{ rDecisions }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(44px,5vw,60px);">
+        <p style="font-size:13px; font-weight:700; letter-spacing:0.01em; color:#5146D8; margin:0 0 12px;">Design decisions:</p>
+        <h2 style="font-size:clamp(20px,2vw,23px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 14px; max-width:44ch;">Designing every state, so engineers didn&rsquo;t have to guess</h2>
+        <div style="display:flex; flex-direction:column; gap:clamp(34px,4.4vw,48px);">
+          <div>
+            <p style="font-family:'Newsreader',serif; font-size:17px; font-weight:600; letter-spacing:-0.004em; margin:0 0 8px; color:#12314A;">Options I considered: what should the About page lead with?</p>
+            <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch;">How much should it say, and should it open with our mission or with how Expresso works? I went through three versions before handoff.</p>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;">
+              <div style="background:#FFFFFF; border:1.5px solid #E4E6E2;  border-radius:16px; padding:14px; display:flex; flex-direction:column; gap:12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><span class="mono" style="font-size:12px; font-weight:700; color:#12314A;">V1 &middot; Lead with the pitch</span><span style="font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; background:#EFEFF3; color:#6B7A88; white-space:nowrap;">Dropped</span></div>
+                <div style="background:#F4F3EF; border-radius:10px; height:340px; padding:12px; display:flex; justify-content:center; align-items:flex-start; overflow:hidden;"><img loading="lazy" decoding="async" src="/assets/expresso/about-v1.webp" alt="Version 1 of the About page: a pitch with no how-it-works steps" style="display:block; max-width:100%; max-height:100%; width:auto; height:auto; border-radius:4px; box-shadow:0 1px 0 #0000000F, 0 10px 24px -14px #12314A66;" /></div>
+                <p style="font-size:15px; line-height:1.55; color:#3F5A70; margin:0;">Short, but it explained why to use Expresso without showing how. The hero&rsquo;s How it works button had no section to point to.</p>
+              </div>
+              <div style="background:#FFFFFF; border:1.5px solid #E4E6E2;  border-radius:16px; padding:14px; display:flex; flex-direction:column; gap:12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><span class="mono" style="font-size:12px; font-weight:700; color:#12314A;">V2 &middot; Tell the whole story</span><span style="font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; background:#EFEFF3; color:#6B7A88; white-space:nowrap;">Dropped</span></div>
+                <div style="background:#F4F3EF; border-radius:10px; height:340px; padding:12px; display:flex; justify-content:center; align-items:flex-start; overflow:hidden;"><img loading="lazy" decoding="async" src="/assets/expresso/about-v2.webp" alt="Version 2 of the About page: mission, comparison, three steps, student and mentor sections, and FAQ" style="display:block; max-width:100%; max-height:100%; width:auto; height:auto; border-radius:4px; box-shadow:0 1px 0 #0000000F, 0 10px 24px -14px #12314A66;" /></div>
+                <p style="font-size:15px; line-height:1.55; color:#3F5A70; margin:0;">Mission, an old-way vs. with-Expresso comparison, three steps, student and mentor sections, and FAQ. A new student scrolled past two sections of pitch before learning how to book.</p>
+              </div>
+              <div style="background:#FFFFFF; border:1.5px solid #5146D8; box-shadow:0 0 0 1.5px #5146D8; border-radius:16px; padding:14px; display:flex; flex-direction:column; gap:12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><span class="mono" style="font-size:12px; font-weight:700; color:#12314A;">V3 &middot; Lead with how it works</span><span style="font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; background:#5146D8; color:#FFFFFF; white-space:nowrap;">Chosen &middot; Live</span></div>
+                <div style="background:#F4F3EF; border-radius:10px; height:340px; padding:12px; display:flex; justify-content:center; align-items:flex-start; overflow:hidden;"><img loading="lazy" decoding="async" src="/assets/expresso/about-v3.webp" alt="Version 3, the final About page: four how-it-works steps right after the hero, then FAQ, mentors, and contact" style="display:block; max-width:100%; max-height:100%; width:auto; height:auto; border-radius:4px; box-shadow:0 1px 0 #0000000F, 0 10px 24px -14px #12314A66;" /></div>
+                <p style="font-size:15px; line-height:1.55; color:#3F5A70; margin:0;">Four steps right after the hero, then FAQ, mentors, and contact.</p>
+              </div>
+            </div>
+            <p style="font-size:15px; line-height:1.6; color:#12314A; margin:16px 0 0; max-width:68ch;"><strong style="font-weight:700;">Why V3:</strong> students who are nervous about coffee chats need to know what will happen more than they need our mission, so I added a Research step to help them feel prepared. Our PM suggested moving How it works to the FAQ or footer; I kept it near the top because the steps are what get a student to book.</p>
+            <div style="margin:16px 0 0; max-width:68ch; background:#FFFFFF; border:1.5px dashed #D9D6CF; border-radius:12px; padding:14px 18px;">
+              <p class="mono" style="font-size:12px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#9AA4AE; margin:0 0 6px;">Tradeoff</p>
+              <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0;">Another product designer pointed out that one How it works image showed a prep feature Expresso doesn&rsquo;t have. Building it was out of scope for an About page, so I swapped in a real mentor profile and rewrote the copy. The cost: Expresso doesn&rsquo;t help students prepare inside the app yet, so they jot down questions on their own.</p>
+            </div>
+          </div>
+          <div>
+            <p style="font-family:'Newsreader',serif; font-size:17px; font-weight:600; letter-spacing:-0.004em; margin:0 0 8px; color:#12314A;">Sort-by feature, worked out with engineering</p>
+            <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch;">I worked with our engineers and PM on the sort-by feature. <strong style="font-weight:600; color:#12314A;">Alphabetical</strong> is the default sort, <strong style="font-weight:600; color:#12314A;">Newest</strong> shows newly added mentors, and <strong style="font-weight:600; color:#12314A;">Recommended</strong> shows mentors based on a student&rsquo;s interests and major. I designed the closed, open, hover, and selected states of each option, and kept up a back-and-forth with engineering so nothing was unclear, listening to their suggestions along the way.</p>
+            <figure style="margin:0;">
+              <div style="border:1.5px solid #E4E6E2; border-radius:12px; overflow:hidden; background:#CFCFCF;">
+                <img loading="lazy" decoding="async" src="/assets/expresso/sort-states.webp" alt="Sort by component sheet: closed and open control, and default, hover, and selected rows for each option" style="display:block; width:100%; height:auto; aspect-ratio:1600/1133;" />
+              </div>
+              <figcaption class="mono" style="font-size:13px; letter-spacing:0; color:#9AA4AE; margin:12px 0 0; font-weight:600;">Sort by: every state for handoff (click to enlarge)</figcaption>
+            </figure>
+            <div style="margin:clamp(20px,2.8vw,28px) 0 0;"><p class="mono" style="font-size:13px; letter-spacing:0.01em; color:#5146D8; margin:0 0 10px; font-weight:700;">What changed</p><div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:10px;"><div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:6px;"><span style="font-size:13px; line-height:1.35; color:#9AA4AE; text-decoration:line-through; text-decoration-color:#B5483E99;">Engineers guessing</span><span style="display:flex; align-items:flex-start; gap:8px; font-size:14.5px; line-height:1.35; font-weight:700; color:#12314A;"><i aria-hidden="true" style="flex:none; width:18px; height:18px; margin-top:1px; border-radius:50%; background:#5146D8; color:#FFF; font-style:normal; font-size:11px; line-height:18px; text-align:center;">&#10003;</i>Smoother handoff</span></div><div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:6px;"><span style="font-size:13px; line-height:1.35; color:#9AA4AE; text-decoration:line-through; text-decoration-color:#B5483E99;">Not yet live</span><span style="display:flex; align-items:flex-start; gap:8px; font-size:14.5px; line-height:1.35; font-weight:700; color:#12314A;"><i aria-hidden="true" style="flex:none; width:18px; height:18px; margin-top:1px; border-radius:50%; background:#5146D8; color:#FFF; font-style:normal; font-size:11px; line-height:18px; text-align:center;">&#10003;</i>Shipped to real users</span></div></div></div>
+          </div>
+          <div>
+            <p style="font-family:'Newsreader',serif; font-size:17px; font-weight:600; letter-spacing:-0.004em; margin:0 0 8px; color:#12314A;">Letting students know it exists</p>
+            <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch;">A new control is easy to miss, so the Expresso mascot points it out with a &ldquo;Try our new sorting feature!&rdquo; bubble, the same playful voice as the rest of the brand.</p>
+            <p style="font-size:14px; line-height:1.55; color:#5C7285; margin:0; max-width:68ch;">You can see it in the cover image at the top of this page.</p>
+            <div style="margin:clamp(20px,2.8vw,28px) 0 0;"><p class="mono" style="font-size:13px; letter-spacing:0.01em; color:#5146D8; margin:0 0 10px; font-weight:700;">What changed</p><div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:10px;"><div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:6px;"><span style="font-size:13px; line-height:1.35; color:#9AA4AE; text-decoration:line-through; text-decoration-color:#B5483E99;">Easy to miss</span><span style="display:flex; align-items:flex-start; gap:8px; font-size:14.5px; line-height:1.35; font-weight:700; color:#12314A;"><i aria-hidden="true" style="flex:none; width:18px; height:18px; margin-top:1px; border-radius:50%; background:#5146D8; color:#FFF; font-style:normal; font-size:11px; line-height:18px; text-align:center;">&#10003;</i>Easier to discover</span></div></div></div>
+          </div>
+          <div>
+            <p style="font-family:'Newsreader',serif; font-size:17px; font-weight:600; letter-spacing:-0.004em; margin:0 0 8px; color:#12314A;">Dropdown pickers that never leave a mentor stuck</p>
+            <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch;">Every picker state leads to a next step: a filtered match, an &ldquo;Add it and upload a logo&rdquo; option, or an error that says exactly what needs to be done. The logo is optional, and adding the company&rsquo;s website lets us try to fetch the logo automatically, as one of our mentors requested.</p>
+            <div style="margin:clamp(20px,2.8vw,28px) 0 0;"><p class="mono" style="font-size:13px; letter-spacing:0.01em; color:#5146D8; margin:0 0 10px; font-weight:700;">What changed</p><div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:10px;"><div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:6px;"><span style="font-size:13px; line-height:1.35; color:#9AA4AE; text-decoration:line-through; text-decoration-color:#B5483E99;">Dead ends</span><span style="display:flex; align-items:flex-start; gap:8px; font-size:14.5px; line-height:1.35; font-weight:700; color:#12314A;"><i aria-hidden="true" style="flex:none; width:18px; height:18px; margin-top:1px; border-radius:50%; background:#5146D8; color:#FFF; font-style:normal; font-size:11px; line-height:18px; text-align:center;">&#10003;</i>Mentors never get stuck</span></div><div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:6px;"><span style="font-size:13px; line-height:1.35; color:#9AA4AE; text-decoration:line-through; text-decoration-color:#B5483E99;">Manual logo upload</span><span style="display:flex; align-items:flex-start; gap:8px; font-size:14.5px; line-height:1.35; font-weight:700; color:#12314A;"><i aria-hidden="true" style="flex:none; width:18px; height:18px; margin-top:1px; border-radius:50%; background:#5146D8; color:#FFF; font-style:normal; font-size:11px; line-height:18px; text-align:center;">&#10003;</i>Less tedious setup</span></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REFLECTION -->
+      <section id="reflection" data-screen-label="05 Reflection" ref="{{ rRefReflection }}" style="{{ rReflection }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(44px,5vw,60px);">
+        <p style="font-size:13px; font-weight:700; letter-spacing:0.01em; color:#5146D8; margin:0 0 12px;">Reflection:</p>
+        <h2 style="font-size:clamp(20px,2vw,23px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 14px; max-width:44ch;">What I learned, and what&rsquo;s next</h2>
+        <div style="display:flex; flex-direction:column; border-top:1px solid #E9E9E6; margin-bottom:clamp(24px,3vw,32px);">
+          <sc-for list="{{ takeaways }}" as="t" hint-placeholder-count="3">
+            <div style="display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 18px; padding:18px 0; border-bottom:1px solid #E9E9E6;">
+              <span class="mono" style="font-size:12px; letter-spacing:0.1em; color:#5146D8; padding-top:5px;">{{ t.n }}</span>
+              <div>
+                <p style="font-family:'Newsreader',serif; font-size:16.5px; font-weight:600; letter-spacing:-0.004em; margin:0 0 6px;">{{ t.title }}</p>
+                <p style="font-size:14.5px; line-height:1.6; color:#3F5A70; margin:0; max-width:68ch;">{{ t.body }}</p>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <p class="mono" style="font-size:13.5px; letter-spacing:0; color:#9AA4AE; margin:0 0 10px; font-weight:600;">Next steps</p>
+        <ul style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6px;">
+          <sc-for list="{{ nextSteps }}" as="x" hint-placeholder-count="4"><li style="font-size:14.5px; line-height:1.55; color:#3F5A70;">{{ x }}</li></sc-for>
+        </ul>
+      </section>
+
+      <div style="max-width:860px; padding-top:clamp(22px,3vw,32px); border-top:1px solid #E9E9E6; display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+        <a href="/" style="background:#12314A; color:#F4FAFD; padding:14px 22px; border:2px solid #12314A; border-radius:6px; text-decoration:none; font-weight:600; font-size:14.5px; line-height:1; white-space:nowrap; display:inline-flex; align-items:center;">&larr; Back to portfolio</a>
+        <a href="/sift" style="background:#5146D8; color:#FFFFFF; padding:14px 22px; border:2px solid #5146D8; border-radius:6px; text-decoration:none; font-weight:600; font-size:14.5px; line-height:1; white-space:nowrap; display:inline-flex; align-items:center;">Next case study &rarr;</a>
+        <a href="mailto:lsawang@ucdavis.edu" style="border:2px solid #12314A; color:#12314A; padding:14px 22px; border-radius:6px; text-decoration:none; font-weight:600; font-size:14.5px; line-height:1; white-space:nowrap; display:inline-flex; align-items:center;">Get in touch</a>
+      </div>
+
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { active: 'problem', revealed: {}, tabs: {}, cmp: 50 };
+
+  _revealRefs = {};
+  _revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const key = entry.target.dataset.revealKey;
+        this.setState((s) => ({ revealed: { ...s.revealed, [key]: true } }));
+        this._revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  revealStyle(key) {
+    const on = this.state.revealed[key];
+    return 'opacity:' + (on ? 1 : 0) + '; transform:' + (on ? 'translateY(0)' : 'translateY(14px)') + '; transition:opacity 0.45s cubic-bezier(0.2,0.7,0.2,1), transform 0.5s cubic-bezier(0.2,0.7,0.2,1);';
+  }
+
+  setRevealRef(key) {
+    return (el) => {
+      if (el && this._revealObserver && !this._revealRefs[key]) {
+        this._revealRefs[key] = el;
+        el.dataset.revealKey = key;
+        this._revealObserver.observe(el);
+      }
+    };
+  }
+
+  getRail() {
+    return [['problem', 'Problem'], ['solution', 'Solution'], ['research', 'Research'], ['decisions', 'Design Decisions'], ['reflection', 'Reflection']];
+  }
+
+  componentDidMount() {
+    this.ids = this.getRail().map(([id]) => id);
+    this._tick = () => {
+      this._raf = 0;
+      let cur = null;
+      for (const id of this.ids) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const r = el.getBoundingClientRect();
+        if (r.top <= 120 && r.bottom > 120) { cur = id; break; }
+        if (r.top <= 120 && r.bottom > 0) cur = id;
+      }
+      if (!cur) cur = this.ids[0];
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      if (!this._progEls) this._progEls = [...document.querySelectorAll('[data-progress]')];
+      if (p !== this._lastP) {
+        this._lastP = p;
+        this._progEls.forEach((el) => { el.style.transform = 'scaleY(' + p + ')'; });
+      }
+      if (cur !== this.state.active) this.setState({ active: cur });
+    };
+    this.onScroll = () => { if (!this._raf) this._raf = requestAnimationFrame(this._tick); };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onScroll);
+    window.addEventListener('load', this.onScroll);
+    this.settleTimers = [300, 800, 1500, 3000].map(ms => setTimeout(this.onScroll, ms));
+    if (window.ResizeObserver) { this.ro = new ResizeObserver(() => this.onScroll()); this.ro.observe(document.body); }
+    this.onScroll();
+  }
+
+  componentWillUnmount() {
+    if (this._revealObserver) this._revealObserver.disconnect();
+    if (this._raf) cancelAnimationFrame(this._raf);
+    (this.settleTimers || []).forEach(clearTimeout);
+    if (this.ro) this.ro.disconnect();
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('resize', this.onScroll);
+    window.removeEventListener('load', this.onScroll);
+  }
+
+  jumpToSection(e, id) {
+    if (e && e.preventDefault) e.preventDefault();
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 24, behavior: 'smooth' });
+  }
+
+  renderVals() {
+    const divider = 'border-left:1px solid #E4E6E2; padding-left:clamp(18px,2.6vw,28px);';
+    const RED = '#B5483E', ACC = '#5146D8', BEFORE = { tagBg: '#F6E9E9', tagFg: '#8A3B3B', pinBg: '#B5483E' }, AFTER = { tagBg: '#EEEDFC', tagFg: '#3F3A8C', pinBg: '#5146D8' };
+    return {
+      rProblem: this.revealStyle('problem'), rRefProblem: this.setRevealRef('problem'),
+      rSolution: this.revealStyle('solution'), rRefSolution: this.setRevealRef('solution'),
+      rResearch: this.revealStyle('research'), rRefResearch: this.setRevealRef('research'),
+      rDecisions: this.revealStyle('decisions'), rRefDecisions: this.setRevealRef('decisions'),
+      rReflection: this.revealStyle('reflection'), rRefReflection: this.setRevealRef('reflection'),
+      cmpPos: this.state.cmp,
+      onCmp: (e) => { const v = Number(e.target.value); if (v !== this.state.cmp) this.setState({ cmp: v }); },
+      cmpClip: 'position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; clip-path:inset(0 ' + (100 - this.state.cmp) + '% 0 0);',
+      cmpHandle: 'position:absolute; top:0; bottom:0; left:' + this.state.cmp + '%; pointer-events:none;',
+      nav: this.getRail().map(([id, label]) => ({
+        href: '#' + id, label,
+        onClick: (e) => this.jumpToSection(e, id),
+        style: { fontSize: '14px', textDecoration: 'none', transition: 'color 0.2s ease', color: this.state.active === id ? '#12314A' : '#7C8894', fontWeight: this.state.active === id ? 600 : 400 },
+      })),
+      details: [
+        { label: 'My Role', value: 'Product Designer' },
+        { label: 'Timeline', value: 'Oct 2026 \u2013 Present' },
+        { label: 'Team', value: '1 PM, 1 TPM, 1 PMM, 2 SWEs, 1 Product Designer, 1 Marketing Designer' },
+        { label: 'Tools', value: 'Figma, Notion' },
+      ],
+      glance: [
+        { title: 'The problem', body: 'Students couldn\u2019t quickly tell how coffee chats work or narrow down mentors, and mentors found profile setup tedious and confusing.' },
+        { title: 'What I did', body: 'Audited and user-tested the live site, then designed the About page, sort-by, a first-time tutorial, and dropdown pickers for onboarding.' },
+        { title: 'Where it stands', body: 'Sort-by and the About page are live on expressodavis.org. The tutorial and pickers are designed and handed off to engineering.' },
+      ].map((g, i) => ({ ...g, style: i ? divider : '' })),
+      stats: [
+        { value: '4', label: 'features designed, from audit to handoff' },
+        { value: '4', label: 'research sessions: 1 student test and 3 mentors' },
+        { value: '1', label: 'new page designed for the live site' },
+        { value: '3', label: 'features designed and implemented for a better user experience' },
+      ],
+      auditFigs: [
+        { ...BEFORE, tag: 'Audit \u00b7 live onboarding', src: '/assets/expresso/audit-onboarding.webp', ratio: '1365/712', alt: 'Live onboarding screen: a small form on the left and a very large coffee cup illustration on the right',
+          pins: [{ n: '1', x: '30.5%', y: '46%' }, { n: '2', x: '68%', y: '30%' }, { n: '3', x: '55.5%', y: '90.5%' }],
+          notes: [{ n: '1', text: 'One Major field, with no clear room for a double major.' }, { n: '2', text: 'An oversized illustration fills the space instead of guiding the student.' }, { n: '3', text: 'The cup overlaps the footer.' }] },
+      ],
+      aboutPair: [
+        { ...BEFORE, tag: 'Before', src: '/assets/expresso/about-before.webp', ratio: '632/1238', alt: 'Old About page: logo and mascot, then long paragraphs for How it works, FAQ, and contact',
+          pins: [{ n: '1', x: '45%', y: '13.5%' }, { n: '2', x: '93%', y: '42%' }, { n: '3', x: '93%', y: '60%' }, { n: '4', x: '93%', y: '90%' }],
+          notes: [{ n: '1', text: 'No clear next step after the tagline.' }, { n: '2', text: 'How it works as one block of text.' }, { n: '3', text: 'Every FAQ answer open at once.' }, { n: '4', text: 'Mentor recruiting and contact crammed into one footer list.' }] },
+        { ...AFTER, tag: 'After', src: '/assets/expresso/about-after.webp', ratio: '760/1306', alt: 'New About page: hero with a Find a mentor button, four illustrated steps, FAQ accordion, mentor band, and contact chips',
+          pins: [{ n: '1', x: '24%', y: '23.7%' }, { n: '2', x: '28%', y: '30.6%' }, { n: '3', x: '34.5%', y: '56%' }, { n: '4', x: '36%', y: '69.8%' }, { n: '5', x: '71%', y: '91.3%' }],
+          notes: [{ n: '1', text: 'A short pitch and a Find a mentor button up top.' }, { n: '2', text: 'How it works as four illustrated steps: discover, book, research, connect.' }, { n: '3', text: 'FAQ as an accordion, so answers stay one tap away.' }, { n: '4', text: 'Mentor recruiting gets its own band.' }, { n: '5', text: 'Contact options as one-tap chips.' }] },
+      ],
+      sortFigs: [
+        { ...AFTER, tag: 'Live on expressodavis.org', src: '/assets/expresso/sort-live.webp', ratio: '593/593', alt: 'Sort by dropdown open, showing Alphabetical, Newest, and Recommended',
+          pins: [{ n: '1', x: '92%', y: '55%' }, { n: '2', x: '81%', y: '30%' }, { n: '3', x: '6%', y: '74%' }],
+          notes: [{ n: '1', text: 'Each option explains itself in one line.' }, { n: '2', text: 'A check shows which sort is on.' }, { n: '3', text: 'Recommended gets the filled icon: the sort we most want students to try.' }] },
+      ],
+      sortOptions: [
+        { name: 'Alphabetical (default)', body: 'A to Z by first name. Predictable, so students can find someone they already know.' },
+        { name: 'Newest', body: 'Mentors who most recently joined Expresso, so new mentors get seen.' },
+        { name: 'Recommended', body: 'Matched to the student\u2019s career interests and major.' },
+      ],
+      tutFigs: [
+        { ...AFTER, tag: 'Step 2 of 4', src: '/assets/expresso/tut-coffee.webp', ratio: '674/737', alt: 'Tutorial step: What is a coffee chat, with a reassurance note',
+          pins: [{ n: '1', x: '50%', y: '3.4%' }, { n: '2', x: '95.5%', y: '70.5%' }],
+          notes: [{ n: '1', text: 'A progress bar shows four short steps.' }, { n: '2', text: 'A reassurance note: every mentor signed up to help.' }] },
+        { ...AFTER, tag: 'Step 4 of 4', src: '/assets/expresso/tut-rules.webp', ratio: '674/737', alt: 'Tutorial step: Rules and expectations, with the five-minute rule',
+          pins: [{ n: '1', x: '11%', y: '63.2%' }, { n: '2', x: '50%', y: '94.5%' }],
+          notes: [{ n: '1', text: 'The one rule to remember: either side can leave after 5 minutes.' }, { n: '2', text: 'Back and Next on every step, at the student\u2019s pace.' }] },
+      ],
+      pickerFigs: [
+        { ...AFTER, tag: 'Component states', src: '/assets/expresso/picker.webp', ratio: '1800/1155', alt: 'Company picker states: search, filtered results, add a company form, and logo upload',
+          pins: [{ n: '1', x: '61.5%', y: '23.5%' }, { n: '2', x: '61.5%', y: '29%' }, { n: '3', x: '21%', y: '33.3%' }, { n: '4', x: '62.5%', y: '63%' }, { n: '5', x: '61%', y: '73.7%' }, { n: '6', x: '85%', y: '52%' }],
+          notes: [{ n: '1', text: 'Results filter as you type, with the match in bold.' }, { n: '2', text: 'Not listed? Add it right from the dropdown.' }, { n: '3', text: 'Errors say exactly what to do next.' }, { n: '4', text: 'Logo upload is optional.' }, { n: '5', text: 'We try to pull the logo from the company\u2019s website.' }, { n: '6', text: 'Upload progress, then Replace or remove.' }] },
+      ],
+      researchStats: [
+        { value: '1', label: 'student usability test' },
+        { value: '3', label: 'mentor onboarding sessions' },
+        { value: '1', label: 'design audit' },
+      ],
+      findingGroups: [
+        { who: 'Newcomer findings', items: [
+          'Read Expresso as a coffee chat site straight away, and enjoyed the hover effect and company logos.',
+          'Skimmed past the details below a mentor\u2019s bio; these should have been more prominent.',
+          'Needed a better way to declare a double major, and a manual option for the profile photo instead of the one from their email.',
+          'Wanted to know how to contact a mentor with no current availability, and would have liked options beyond tech.',
+        ] },
+        { who: 'Mentor findings', items: [
+          'Setting up a profile felt like copying and pasting from LinkedIn.',
+          'Changing availability for a specific week was hard.',
+          'Wanted dropdowns for companies, experiences, majors, and minors.',
+          'Uploading every company logo by hand was tedious.',
+        ] },
+      ],
+      quotes: [
+        { text: 'Why is it so left justified?', who: 'Mentor, during onboarding' },
+        { text: 'I wish they had a database of common company logos. It\u2019s annoying to have to download the company logo and upload it.', who: 'Mentor, during onboarding' },
+      ],
+      takeaways: [
+        { n: '01', title: 'Audit before designing.', body: 'Walking through the live site page by page made it clear where the real pain points were, so I could design for them.' },
+        { n: '02', title: 'Design for both sides of the chat.', body: 'Students and mentors want different things from the same product. The pickers came from the mentors; the tutorial came from the students.' },
+        { n: '03', title: 'Define every state.', body: 'Knowing from the start what the closed, open, hover, selected, empty, and error states looked like made the handoff to engineering much easier.' },
+      ],
+      nextSteps: [
+        'Design a calendar component workflow.',
+        'Give students a way to contact mentors beyond their open slots.',
+        'Redesign the onboarding process for an easier flow.',
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

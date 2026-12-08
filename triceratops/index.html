@@ -6,16 +6,16 @@
 <script src="/support.js"></script>
 <link rel="stylesheet" href="/assets/enhance.css">
 <script src="/assets/enhance.js" defer></script>
+<script src="/assets/perf.js" defer></script>
 <link rel="stylesheet" href="/assets/proto.css">
 <script src="/assets/proto.js" defer></script>
 </head>
 <body>
 <x-dc>
 <helmet>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Mulish:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet"/>
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png"/>
-<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Mulish:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet"/>
 <style>
   body { margin: 0; background: #FCFCFB; }
   * { box-sizing: border-box; }
@@ -24,7 +24,7 @@
   img, video, iframe { max-width: 100%; }
   .mono { font-family:'Mulish',sans-serif; font-weight:700; }
   h1, h2, h3, h4 { text-wrap: pretty; }
-  h1, h2 { font-family:'Playfair Display',serif; font-weight:700; }
+  h1, h2 { font-family:'Newsreader',serif; font-weight:700; }
   p, li, figcaption, blockquote { text-wrap: pretty; }
   @media (max-width: 860px) {
     [data-r="casenav"] { position: static !important; flex: 1 1 100% !important; min-width: 0 !important; padding-bottom: 0 !important; padding-right: clamp(20px,4.5vw,80px) !important; }
@@ -35,6 +35,68 @@
   @media (max-width: 560px) {
     [data-r="split"] { grid-template-columns: 1fr !important; }
     [data-r="split"] > * + * { border-left: 0 !important; border-top: 1px solid #E4E6E2 !important; padding-left: 0 !important; padding-top: 16px !important; }
+  }
+  /* scene-hero */
+  .shero { position:relative; width:100%; aspect-ratio:4/3; border-radius:16px; overflow:hidden; isolation:isolate; box-shadow:0 1px 2px #12314A14, 0 30px 60px -34px #12314A59; margin-bottom:clamp(30px,4vw,44px); }
+  .shero > * { position:absolute; }
+  .shero .sl { inset:0; background-size:cover; background-position:center; background-repeat:no-repeat; }
+  .shero .scur { width:32px; height:32px; z-index:20; pointer-events:none; }
+  .shero .scur i { position:absolute; left:-13px; top:-13px; width:38px; height:38px; border-radius:50%; border:2.5px solid #FFFFFF; opacity:0; }
+  @keyframes shIn { from { opacity:0; } to { opacity:1; } }
+  @media (prefers-reduced-motion: reduce) { .shero * { animation:none !important; } }
+  @keyframes shtri0in { from { opacity:0; transform:translate3d(0,7%,0) scale(0.94); } to { opacity:1; transform:none; } }
+  @keyframes shtri0loop { 0%,30% { transform:none; } 46%,82% { transform:translate3d(0,-0.9%,0) scale(1.015); } 100% { transform:none; } }
+  .shtri0 { animation: shtri0in 1.1s cubic-bezier(0.22,1,0.36,1) 0.15s both, shtri0loop 8s cubic-bezier(0.65,0,0.35,1) 2.2s infinite; filter:drop-shadow(0 14px 22px rgba(0,0,0,0.2)); will-change:transform; }
+  @keyframes shtri1in { from { opacity:0; transform:translate3d(0,7%,0) scale(0.94); } to { opacity:1; transform:none; } }
+  @keyframes shtri1loop { 0%,30% { transform:none; } 46%,82% { transform:translate3d(0,-1.8%,0) scale(1.025); } 100% { transform:none; } }
+  .shtri1 { animation: shtri1in 1.1s cubic-bezier(0.22,1,0.36,1) 0.25s both, shtri1loop 8s cubic-bezier(0.65,0,0.35,1) 2.2s infinite; filter:drop-shadow(0 14px 22px rgba(0,0,0,0.2)); will-change:transform; }
+  @keyframes shtri2in { from { opacity:0; transform:translate3d(0,7%,0) scale(0.94); } to { opacity:1; transform:none; } }
+  @keyframes shtri2loop { 0%,30% { transform:none; } 46%,82% { transform:translate3d(0,-2.7%,0) scale(1.035); } 100% { transform:none; } }
+  .shtri2 { animation: shtri2in 1.1s cubic-bezier(0.22,1,0.36,1) 0.35s both, shtri2loop 8s cubic-bezier(0.65,0,0.35,1) 2.2s infinite; filter:drop-shadow(0 14px 22px rgba(0,0,0,0.2)); will-change:transform; }
+  @keyframes shtri3in { from { opacity:0; transform:translate3d(0,7%,0) scale(0.94); } to { opacity:1; transform:none; } }
+  @keyframes shtri3loop { 0%,30% { transform:none; } 46%,82% { transform:translate3d(0,-3.6%,0) scale(1.045); } 100% { transform:none; } }
+  .shtri3 { animation: shtri3in 1.1s cubic-bezier(0.22,1,0.36,1) 0.45s both, shtri3loop 8s cubic-bezier(0.65,0,0.35,1) 2.2s infinite; filter:drop-shadow(0 14px 22px rgba(0,0,0,0.2)); will-change:transform; }
+  @keyframes shtri4in { from { opacity:0; transform:translate3d(0,7%,0) scale(0.94); } to { opacity:1; transform:none; } }
+  @keyframes shtri4loop { 0%,30% { transform:none; } 46%,82% { transform:translate3d(0,-4.5%,0) scale(1.055); } 100% { transform:none; } }
+  .shtri4 { animation: shtri4in 1.1s cubic-bezier(0.22,1,0.36,1) 0.55s both, shtri4loop 8s cubic-bezier(0.65,0,0.35,1) 2.2s infinite; filter:drop-shadow(0 14px 22px rgba(0,0,0,0.2)); will-change:transform; }
+  @keyframes shtricur { 0%,26% { left:84%; top:92%; opacity:0; } 34% { opacity:1; } 46%,80% { left:63%; top:38%; opacity:1; } 92%,100% { left:84%; top:92%; opacity:0; } }
+      @keyframes shtricurtap { 0%,47% { transform:scale(0.4); opacity:0; } 48% { opacity:0.95; } 60%,100% { transform:scale(1.5); opacity:0; } }
+      .shtricur { animation: shtricur 8s cubic-bezier(0.65,0,0.35,1) 2.2s infinite both; }
+      .shtricur i { animation: shtricurtap 8s linear 2.2s infinite; }
+  /* /scene-hero */
+  /* co-css */
+  .cofig { position:relative; }
+  .cofig .co-ov { position:absolute; pointer-events:none; }
+  .cofig .co-c { position:absolute; display:flex; align-items:center; gap:8px; }
+  .cofig .co-c b { font-weight:600; font-size:14px; line-height:1.3; color:#12314A; }
+  .cofig .co-c s { flex:1 1 auto; min-width:14px; min-height:14px; background:#12314A; text-decoration:none; }
+  .cofig .co-c u { flex:none; width:10px; height:10px; border-radius:50%; box-shadow:0 0 0 3px #FFFFFF; }
+  .co-list { display:none; list-style:none; margin:12px 0 0; padding:0; flex-direction:column; gap:7px; }
+  .co-list li { display:flex; gap:8px; align-items:baseline; font-size:14px; line-height:1.45; color:#12314A; font-weight:600; }
+  .co-list li u { flex:none; width:8px; height:8px; border-radius:50%; transform:translateY(-1px); }
+  .co-pair { display:grid; justify-content:center; column-gap:40px; row-gap:24px; }
+  .co-wide { margin:0; }
+  .co-wide .co-cap { margin-top:78px !important; }
+  @media (max-width: 1100px) {
+    .co-pair { padding:0 !important; column-gap:16px !important; grid-template-columns:repeat(2,minmax(0,240px)) !important; }
+    .co-pair.co-one { grid-template-columns:minmax(0,280px) !important; }
+    .co-pair .co-ov, .co-wide .co-ov { display:none; }
+    .co-pair .co-list, .co-wide .co-list { display:flex; }
+    .co-wide { padding-top:0 !important; } .co-wide .co-tag { margin-bottom:10px !important; } .co-wide .co-cap { margin-top:12px !important; }
+  }
+  .cmpbox { position:relative; overflow:hidden; background:#FFFFFF; touch-action:pan-y; user-select:none; }
+  .cmpbox input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; }
+  .cmpbox .pill { position:absolute; bottom:12px; padding:5px 10px; border-radius:999px; color:#FFFFFF; font-size:11px; font-weight:800; letter-spacing:0.06em; pointer-events:none; }
+  .cmpside p { margin:0 0 12px; font-size:13px; letter-spacing:0.04em; text-transform:uppercase; font-weight:800; }
+  .cmpside ul { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; }
+  .cmpside li { font-size:15px; line-height:1.4; color:#12314A; font-weight:600; }
+  .cmpphone { display:grid; grid-template-columns:minmax(0,1fr) 226px minmax(0,1fr); gap:clamp(16px,2.6vw,32px); align-items:center; }
+  .cmpwide .cmplists { display:grid; grid-template-columns:1fr 1fr; gap:18px 32px; max-width:640px; margin:18px auto 0; }
+  @media (max-width: 720px) {
+    .cmpphone { grid-template-columns:1fr; justify-items:center; }
+    .cmpphone > .cmpbox { width:226px; order:-1; }
+    .cmpphone .cmpside { text-align:left !important; width:100%; max-width:320px; }
+    .cmpwide .cmplists { grid-template-columns:1fr; }
   }
 </style>
 </helmet>
@@ -58,12 +120,10 @@
 
       <!-- HERO -->
       <section id="hero" data-screen-label="00 Hero" style="scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(44px,5vw,60px);">
-        <p style="font-size:14px; font-weight:500; color:#6B7A88; margin:0 0 20px;">Case Study 01</p>
+        <p style="font-size:14px; font-weight:500; color:#6B7A88; margin:0 0 20px;">Case Study 02</p>
         <h1 style="font-size:clamp(26px,3vw,36px); font-weight:600; letter-spacing:-0.012em; line-height:1.08; max-width:30ch; margin:0 0 18px;">Turning a club&rsquo;s scattered Discord rules into one scannable web page</h1>
-        <p style="font-family:'Playfair Display',serif; font-weight:600; font-size:clamp(16.5px,1.5vw,18.5px); line-height:1.4; letter-spacing:-0.004em; margin:0 0 22px; max-width:48ch;">Triceratops: UX research and Rules page design for a UC Davis club&rsquo;s first website.</p>
-        <div style="width:100%; max-width:1000px; border:1.5px solid #E4E6E2; border-radius:12px; overflow:hidden; background:#EFEFEC; box-shadow:0 22px 44px -26px #12314A44; margin-bottom:clamp(30px,4vw,44px);">
-          <img src="/assets/tri-hero-graphic.webp" alt="Triceratops website shown across desktop and mobile screens" style="display:block; width:100%; height:auto; aspect-ratio:1426/896; object-fit:cover; background:#EFEFEC;" />
-        </div>
+        <p style="font-family:'Newsreader',serif; font-weight:600; font-size:clamp(16.5px,1.5vw,18.5px); line-height:1.4; letter-spacing:-0.004em; margin:0 0 22px; max-width:48ch;">Triceratops: UX research and Rules page design for a UC Davis club&rsquo;s first website.</p>
+        <div class="shero" role="img" aria-label="Triceratops website shown across desktop and mobile screens" style="background:#F9CDD1;"><div class="sl" aria-hidden="true" style="background-image:url(/assets/tri-plate.webp);"></div><div class="sl shtri0" aria-hidden="true" style="background-image:url(/assets/tri-layer0.webp);"></div><div class="sl shtri1" aria-hidden="true" style="background-image:url(/assets/tri-layer1.webp);"></div><div class="sl shtri2" aria-hidden="true" style="background-image:url(/assets/tri-layer2.webp);"></div><div class="sl shtri3" aria-hidden="true" style="background-image:url(/assets/tri-layer3.webp);"></div><div class="sl shtri4" aria-hidden="true" style="background-image:url(/assets/tri-layer4.webp);"></div><div class="scur shtricur" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" width="32" height="32" style="display:block; filter:drop-shadow(0 3px 4px rgba(0,0,0,0.35));"><path d="M5 3 L5 19 L9.5 14.8 L12.6 21 L15.2 19.8 L12.2 13.7 L18.5 13.4 Z" fill="#FFFFFF" stroke="#12314A" stroke-width="1.4" stroke-linejoin="round"></path></svg></div></div>
 
         <p style="font-size:16px; line-height:1.6; color:#3F5A70; margin:0 0 24px; max-width:68ch;">Triceratops is a UC Davis club that crochets dinosaurs and hides them across campus for students to find. It ran entirely on Discord and Instagram, so newcomers had no clear way in. My team of 6 designed and built the club&rsquo;s first public website, and <strong style="font-weight:600; color:#12314A;">I owned the Rules page from research through code</strong>.</p>
         <a href="https://davistriceratops.com/rules" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; background:#2F6B4A; color:#F1F7F1; padding:12px 18px; border:2px solid #2F6B4A; border-radius:6px; text-decoration:none; font-weight:600; font-size:14.5px; line-height:1; margin:0 0 clamp(28px,3.6vw,38px);">View the live Rules page <span aria-hidden="true">↗</span></a>
@@ -83,7 +143,7 @@
           <div data-r="split" style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px clamp(18px,2.6vw,28px);">
             <sc-for list="{{ glance }}" as="g" hint-placeholder-count="3">
               <div style="{{ g.style }}">
-                <p style="font-family:'Playfair Display',serif; font-size:16.5px; font-weight:600; letter-spacing:-0.004em; margin:0 0 6px;">{{ g.title }}</p>
+                <p style="font-family:'Newsreader',serif; font-size:16.5px; font-weight:600; letter-spacing:-0.004em; margin:0 0 6px;">{{ g.title }}</p>
                 <p style="font-size:14.5px; line-height:1.6; color:#3F5A70; margin:0;">{{ g.body }}</p>
               </div>
             </sc-for>
@@ -104,25 +164,31 @@
       <section id="problem" data-screen-label="01 Problem" ref="{{ rRefProblem }}" style="{{ rProblem }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(44px,5vw,60px);">
         <p style="font-size:13px; font-weight:700; letter-spacing:0.01em; color:#2F6B4A; margin:0 0 12px;">Problem:</p>
         <h2 style="font-size:clamp(20px,2vw,23px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 14px; max-width:40ch;">Finding information about Triceratops was complex.</h2>
-        <figure style="margin:0 0 clamp(22px,3vw,30px); max-width:820px;">
-          <div style="border:1.5px solid #E4E6E2; border-radius:12px; overflow:hidden; background:#1E1F22;">
-            <img loading="lazy" decoding="async" src="/assets/tri-discord-rules.webp" alt="The club's rules channel in Discord" style="display:block; width:100%; height:auto;" />
-          </div>
-          <figcaption class="mono" style="font-size:13.5px; letter-spacing:0; color:#9AA4AE; margin:12px 0 0; font-weight:400;">Before: the rules and general information only lived in Discord</figcaption>
-        </figure>
-        <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch;">The rules were scattered across Discord channels. The steps after claiming a dino weren&rsquo;t written down anywhere, and nothing explained how to get from Instagram into the Discord. Newcomers also arrived with <strong style="font-weight:600; color:#12314A;">three common misconceptions</strong>:</p>
+        <div style="margin:0 0 clamp(22px,3vw,30px);"><figure class="co-wide" style="padding-top:0px;"><span class="co-tag" style="display:inline-block; padding:5px 11px; border-radius:999px; background:#F6E9E9; color:#8A3B3B; font-size:12px; font-weight:700; line-height:1; margin:0 0 76px;">Before: the club’s #rules channel in Discord</span><div class="cofig"><div style="border:1.5px solid #E4E6E2; border-radius:12px; overflow:hidden; background:#FFFFFF; box-shadow:0 22px 44px -30px #12314A55;"><img loading="lazy" decoding="async" src="/assets/tri-discord-rules.webp" alt="The club’s rules channel in Discord" style="display:block; width:100%; height:auto; aspect-ratio:2000/1435;" /></div><div class="co-ov" aria-hidden="true" style="inset:1.5px;"><div class="co-c" style="left:calc(13% - 5px); top:-64px; bottom:55.7%; flex-direction:column; align-items:flex-start; gap:6px;"><b style="max-width:220px; text-align:left;">Info split across #general-info, #rules, and announcements</b><s style="width:1.5px; min-width:0;"></s><u style="background:#B5483E;"></u></div><div class="co-c" style="left:52%; transform:translateX(-50%); top:-64px; bottom:52%; flex-direction:column; align-items:center; gap:6px;"><b style="max-width:220px; text-align:center;">A paragraph of policy before the first rule</b><s style="width:1.5px; min-width:0;"></s><u style="background:#B5483E;"></u></div><div class="co-c" style="left:62%; transform:translateX(-50%); top:75%; bottom:-64px; flex-direction:column-reverse; align-items:center; gap:6px;"><b style="max-width:220px; text-align:center;">One long numbered list, section after section</b><s style="width:1.5px; min-width:0;"></s><u style="background:#B5483E;"></u></div></div></div><div class="co-cap" style="margin:0;"></div><ul class="co-list"><li><u style="background:#B5483E;"></u>Info split across #general-info, #rules, and announcements</li><li><u style="background:#B5483E;"></u>A paragraph of policy before the first rule</li><li><u style="background:#B5483E;"></u>One long numbered list, section after section</li></ul></figure></div>
+        <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch;">The steps after claiming a dino weren&rsquo;t written down anywhere, and nothing explained how to get from Instagram into the Discord. Newcomers also arrived with <strong style="font-weight:600; color:#12314A;">three common misconceptions</strong>:</p>
         <div style="display:flex; flex-wrap:wrap; gap:10px; margin:0 0 clamp(28px,3.6vw,40px);">
           <sc-for list="{{ myths }}" as="m" hint-placeholder-count="3">
             <span style="font-size:13.5px; font-weight:600; color:#1F5238; background:#E8F3EC; border:1px solid #BFD3C6; border-radius:999px; padding:7px 14px;">{{ m }}</span>
           </sc-for>
         </div>
         <blockquote style="margin:0; padding:0;">
-          <p style="font-family:'Playfair Display',serif; font-size:clamp(17.5px,1.7vw,20px); font-weight:600; letter-spacing:-0.004em; line-height:1.28; margin:0; max-width:40ch;">How might I condense the rules from an entire Discord server into <span style="color:#2F6B4A;">one page a newcomer can scan in under a minute?</span></p>
+          <p style="font-family:'Newsreader',serif; font-size:clamp(17.5px,1.7vw,20px); font-weight:600; letter-spacing:-0.004em; line-height:1.28; margin:0; max-width:40ch;">How might I condense the rules from an entire Discord server into <span style="color:#2F6B4A;">one page a newcomer can scan in under a minute?</span></p>
         </blockquote>
       </section>
 
+      <!-- SOLUTION -->
+      <section id="solution" data-screen-label="02 Solution" ref="{{ rRefSolution }}" style="{{ rSolution }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(44px,5vw,60px);">
+        <p style="font-size:13px; font-weight:700; letter-spacing:0.01em; color:#2F6B4A; margin:0 0 12px;">Solution:</p>
+        <h2 style="font-size:clamp(20px,2vw,23px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 14px; max-width:44ch;">One page that answers a newcomer&rsquo;s questions in the order they have them</h2>
+        <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 clamp(20px,2.8vw,28px); max-width:68ch;">Conduct rules, hunt rules, flash sales, post-claim steps, then an FAQ that hands off to #rules-help. Each part answers one question.</p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:clamp(30px,4vw,44px) clamp(18px,2.6vw,28px); align-items:start; margin:0 0 clamp(30px,4vw,42px);"><div><p style="font-size:15px; font-weight:700; color:#12314A; margin:0 0 84px;">Conduct at a glance</p><figure class="co-wide" style="padding-top:0px;"><div class="cofig"><div style="border:1.5px solid #E4E6E2; border-radius:12px; overflow:hidden; background:#FFFFFF; box-shadow:0 22px 44px -30px #12314A55;"><img loading="lazy" decoding="async" src="/assets/tri-feat/feat-conduct.webp" alt="General Rules split into Always and Never boxes" style="display:block; width:100%; height:auto; aspect-ratio:1200/633;" /></div><div class="co-ov" aria-hidden="true" style="inset:1.5px;"><div class="co-c" style="left:27%; transform:translateX(-50%); top:-64px; bottom:64%; flex-direction:column; align-items:center; gap:6px;"><b style="max-width:220px; text-align:center;">Always: green, bold key phrase first</b><s style="width:1.5px; min-width:0;"></s><u style="background:#2F6B4A;"></u></div><div class="co-c" style="left:73%; transform:translateX(-50%); top:-64px; bottom:64%; flex-direction:column; align-items:center; gap:6px;"><b style="max-width:220px; text-align:center;">Never: pink, set apart</b><s style="width:1.5px; min-width:0;"></s><u style="background:#2F6B4A;"></u></div></div></div><div class="co-cap" style="margin:0;"></div><ul class="co-list"><li><u style="background:#2F6B4A;"></u>Always: green, bold key phrase first</li><li><u style="background:#2F6B4A;"></u>Never: pink, set apart</li></ul></figure></div><div><p style="font-size:15px; font-weight:700; color:#12314A; margin:0 0 84px;">Limits, finally written down</p><figure class="co-wide" style="padding-top:0px;"><div class="cofig"><div style="border:1.5px solid #E4E6E2; border-radius:12px; overflow:hidden; background:#FFFFFF; box-shadow:0 22px 44px -30px #12314A55;"><img loading="lazy" decoding="async" src="/assets/tri-feat/feat-limits.webp" alt="Dino claim limits as four chips, next to the flash sale rules" style="display:block; width:100%; height:auto; aspect-ratio:1200/483;" /></div><div class="co-ov" aria-hidden="true" style="inset:1.5px;"><div class="co-c" style="left:48%; transform:translateX(-50%); top:-64px; bottom:66%; flex-direction:column; align-items:center; gap:6px;"><b style="max-width:220px; text-align:center;">The claim limits members kept asking about</b><s style="width:1.5px; min-width:0;"></s><u style="background:#2F6B4A;"></u></div><div class="co-c" style="right:calc(6.5% - 5px); top:72%; bottom:-64px; flex-direction:column-reverse; align-items:flex-end; gap:6px;"><b style="max-width:220px; text-align:right;">A worked example of the yearly reset</b><s style="width:1.5px; min-width:0;"></s><u style="background:#2F6B4A;"></u></div></div></div><div class="co-cap" style="margin:0;"></div><ul class="co-list"><li><u style="background:#2F6B4A;"></u>The claim limits members kept asking about</li><li><u style="background:#2F6B4A;"></u>A worked example of the yearly reset</li></ul></figure></div><div><p style="font-size:15px; font-weight:700; color:#12314A; margin:0 0 12px;">What to do after a find</p><figure class="co-wide" style="padding-top:0px;"><div class="cofig"><div style="border:1.5px solid #E4E6E2; border-radius:12px; overflow:hidden; background:#FFFFFF; box-shadow:0 22px 44px -30px #12314A55;"><img loading="lazy" decoding="async" src="/assets/tri-feat/feat-claim.webp" alt="Claimed a dino? Three numbered next steps" style="display:block; width:100%; height:auto; aspect-ratio:1200/683;" /></div><div class="co-ov" aria-hidden="true" style="inset:1.5px;"><div class="co-c" style="left:calc(11.5% - 5px); top:61%; bottom:-64px; flex-direction:column-reverse; align-items:flex-start; gap:6px;"><b style="max-width:220px; text-align:left;">Three steps, each naming the exact channel</b><s style="width:1.5px; min-width:0;"></s><u style="background:#2F6B4A;"></u></div></div></div><div class="co-cap" style="margin:0;"></div><ul class="co-list"><li><u style="background:#2F6B4A;"></u>Three steps, each naming the exact channel</li></ul></figure></div><div><p style="font-size:15px; font-weight:700; color:#12314A; margin:0 0 84px;">Help without searching for it</p><figure class="co-wide" style="padding-top:0px;"><div class="cofig"><div style="border:1.5px solid #E4E6E2; border-radius:12px; overflow:hidden; background:#FFFFFF; box-shadow:0 22px 44px -30px #12314A55;"><img loading="lazy" decoding="async" src="/assets/tri-feat/feat-help.webp" alt="FAQ bubble and a call to ask in #rules-help" style="display:block; width:100%; height:auto; aspect-ratio:1200/633;" /></div><div class="co-ov" aria-hidden="true" style="inset:1.5px;"><div class="co-c" style="left:37%; transform:translateX(-50%); top:-64px; bottom:80%; flex-direction:column; align-items:center; gap:6px;"><b style="max-width:220px; text-align:center;">An FAQ for the edge cases</b><s style="width:1.5px; min-width:0;"></s><u style="background:#2F6B4A;"></u></div><div class="co-c" style="left:61%; transform:translateX(-50%); top:84%; bottom:-64px; flex-direction:column-reverse; align-items:center; gap:6px;"><b style="max-width:220px; text-align:center;">Anything else goes to #rules-help</b><s style="width:1.5px; min-width:0;"></s><u style="background:#2F6B4A;"></u></div></div></div><div class="co-cap" style="margin:0;"></div><ul class="co-list"><li><u style="background:#2F6B4A;"></u>An FAQ for the edge cases</li><li><u style="background:#2F6B4A;"></u>Anything else goes to #rules-help</li></ul></figure></div></div>
+        <p style="font-size:15px; font-weight:700; color:#12314A; margin:0 0 4px;">Try it</p>
+        <p style="font-size:14px; line-height:1.55; color:#5C7285; margin:0 0 14px;">The final Rules page on desktop and mobile. Scroll inside each screen.</p>
+        <div data-proto-mount="rules" style="min-height:360px;"></div>
+      </section>
+
       <!-- RESEARCH -->
-      <section id="research" data-screen-label="02 Research" ref="{{ rRefResearch }}" style="{{ rResearch }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(44px,5vw,60px);">
+      <section id="research" data-screen-label="03 Research" ref="{{ rRefResearch }}" style="{{ rResearch }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(44px,5vw,60px);">
         <p style="font-size:13px; font-weight:700; letter-spacing:0.01em; color:#2F6B4A; margin:0 0 12px;">Research:</p>
         <h2 style="font-size:clamp(20px,2vw,23px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 18px; max-width:44ch;">Understanding the club from three perspectives</h2>
         <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin:0 0 16px;">
@@ -133,7 +199,7 @@
             </div>
           </sc-for>
         </div>
-        <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 clamp(26px,3.4vw,36px); max-width:68ch;">My team surveyed 62 students and interviewed 15. I defined the three audience cohorts, interviewed potential members, and ran a SWOT analysis of competitors. I turned that research into two personas.</p>
+        <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 clamp(26px,3.4vw,36px); max-width:68ch;">Our team surveyed 62 students and interviewed 15. I defined the three audience cohorts, interviewed potential members, and ran a SWOT analysis of competitors. We turned what we heard into two personas.</p>
 
         <figure style="margin:0 0 16px;">
           <div style="border:1.5px solid #E4E6E2; border-radius:12px; overflow:hidden; background:#EDEDED;">
@@ -145,7 +211,7 @@
           <sc-for list="{{ personas }}" as="pe" hint-placeholder-count="2">
             <div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:20px 22px; border-top:4px solid {{ pe.accent }};">
               <span style="display:inline-block; padding:5px 11px; border-radius:999px; background:{{ pe.pillBg }}; color:{{ pe.pillFg }}; font-size:12px; font-weight:700; line-height:1; margin:0 0 12px;">{{ pe.tag }}</span>
-              <p style="font-family:'Playfair Display',serif; font-size:17px; font-weight:600; letter-spacing:-0.004em; margin:0 0 4px;">{{ pe.name }}</p>
+              <p style="font-family:'Newsreader',serif; font-size:17px; font-weight:600; letter-spacing:-0.004em; margin:0 0 4px;">{{ pe.name }}</p>
               <p style="font-size:13.5px; line-height:1.5; color:#6B7A88; margin:0 0 12px; font-weight:600;">{{ pe.meta }}</p>
               <blockquote style="margin:0 0 14px; padding:0 0 0 12px; border-left:3px solid #E4E6E2;"><p style="font-size:14.5px; line-height:1.55; color:#12314A; font-style:italic; margin:0;">&ldquo;{{ pe.quote }}&rdquo;</p></blockquote>
               <p class="mono" style="font-size:12.5px; letter-spacing:0; color:#9AA4AE; margin:0 0 6px; font-weight:600;">Needs from the site</p>
@@ -161,7 +227,7 @@
           <sc-for list="{{ rulesInsights }}" as="i" hint-placeholder-count="3">
             <div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:20px 22px;">
               <span class="mono" style="font-size:12px; letter-spacing:0.1em; color:#2F6B4A;">{{ i.n }}</span>
-              <p style="font-family:'Playfair Display',serif; font-size:16.5px; font-weight:600; letter-spacing:-0.004em; line-height:1.25; margin:8px 0 8px;">{{ i.title }}</p>
+              <p style="font-family:'Newsreader',serif; font-size:16.5px; font-weight:600; letter-spacing:-0.004em; line-height:1.25; margin:8px 0 8px;">{{ i.title }}</p>
               <p style="font-size:14px; line-height:1.6; color:#3F5A70; margin:0;">{{ i.body }}</p>
             </div>
           </sc-for>
@@ -179,7 +245,7 @@
 
         <div style="display:grid; gap:clamp(34px,4.4vw,48px);">
           <figure style="margin:0;">
-            <p style="font-family:'Playfair Display',serif; font-size:17px; font-weight:600; letter-spacing:-0.004em; margin:0 0 9px;">One map, two journeys</p>
+            <p style="font-family:'Newsreader',serif; font-size:17px; font-weight:600; letter-spacing:-0.004em; margin:0 0 9px;">One map, two journeys</p>
             <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 10px; max-width:68ch;">A newcomer should get the gist <strong style="font-weight:600; color:#12314A;">at a glance</strong>, then go deeper only if they want to. I mapped the page around two journeys:</p>
             <ul style="margin:0 0 12px; padding-left:20px; display:flex; flex-direction:column; gap:5px;">
               <li style="font-size:15px; line-height:1.6; color:#3F5A70;">Joining for the first time</li>
@@ -198,37 +264,8 @@
           </figure>
 
           <div>
-            <p style="font-family:'Playfair Display',serif; font-size:17px; font-weight:600; letter-spacing:-0.004em; margin:0 0 9px;">Taking a step back</p>
+            <p style="font-family:'Newsreader',serif; font-size:17px; font-weight:600; letter-spacing:-0.004em; margin:0 0 9px;">Taking a step back</p>
             <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0; max-width:68ch;">My first hi-fi leaned heavily on animation. Testers said the pop-ups and motion got in the way, so <strong style="font-weight:600; color:#12314A;">I cut motion back to hover states on clickable items only</strong>, which gave the page a calmer, more premium feel. <a href="#testing" style="color:#2F6B4A; font-weight:600;">See the before and after</a></p>
-          </div>
-        </div>
-      </section>
-
-      <!-- DESIGN SYSTEM -->
-      <section id="designsystem" data-screen-label="04 Design System" ref="{{ rRefDesignsystem }}" style="{{ rDesignsystem }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(44px,5vw,60px);">
-        <p style="font-size:13px; font-weight:700; letter-spacing:0.01em; color:#2F6B4A; margin:0 0 12px;">Design system:</p>
-        <h2 style="font-size:clamp(20px,2vw,23px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 6px; max-width:44ch;">A design system built from members&rsquo; own words</h2>
-        <p class="mono" style="font-size:13.5px; letter-spacing:0; color:#9AA4AE; margin:0 0 12px; font-weight:400;">Design system by Nathan Salas</p>
-        <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 22px; max-width:68ch;">In interviews, members described the club as <strong style="font-weight:600; color:#12314A;">colorful, whimsical, &ldquo;like a crayon box.&rdquo;</strong> That became the brief: warm and inviting, with rounded, soft shapes and no sharp edges. I matched the Rules page to this system once it was set.</p>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:clamp(24px,3.4vw,44px); border-top:1px solid #E9E9E6; padding-top:22px;">
-          <div>
-            <p class="mono" style="font-size:13.5px; letter-spacing:0; color:#9AA4AE; margin:0 0 18px; font-weight:600;">Color palette</p>
-            <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(78px,1fr)); gap:18px 14px;">
-              <sc-for list="{{ palette }}" as="c" hint-placeholder-count="10">
-                <div style="display:flex; flex-direction:column; align-items:flex-start; gap:8px;">
-                  <span style="width:44px; height:44px; border-radius:50%; background:{{ c.hex }}; box-shadow:inset 0 0 0 1px #12314A26; display:block;"></span>
-                  <span style="font-size:12.5px; font-weight:600; color:#12314A; line-height:1.25;">{{ c.name }}</span>
-                  <span class="mono" style="font-size:10px; letter-spacing:0.04em; color:#6B7A88;">{{ c.hex }}</span>
-                </div>
-              </sc-for>
-            </div>
-          </div>
-          <div>
-            <p class="mono" style="font-size:13.5px; letter-spacing:0; color:#9AA4AE; margin:0 0 18px; font-weight:600;">Typography</p>
-            <img loading="lazy" decoding="async" src="/assets/tri-pulang.png" alt="Pulang" style="display:block; height:40px; width:auto; margin:0 0 6px;" />
-            <p class="mono" style="font-size:13.5px; letter-spacing:0; color:#9AA4AE; margin:0 0 20px; font-weight:600;">Titles / headers</p>
-            <p style="font-family:'Mulish',sans-serif; font-size:21px; margin:0 0 6px; color:#12314A; font-weight:600; line-height:1;">Nunito</p>
-            <p class="mono" style="font-size:13.5px; letter-spacing:0; color:#9AA4AE; margin:0; font-weight:600;">Subtitles / body / buttons</p>
           </div>
         </div>
       </section>
@@ -240,36 +277,12 @@
         <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 clamp(24px,3.2vw,32px); max-width:68ch;">I ran two rounds of usability testing. The second round, on my first hi-fi, changed the most: the rules moved out of pop-ups and onto the page.</p>
 
         <div style="background:#F7F8F6; border:1.5px solid #E4E6E2; border-radius:14px; padding:clamp(16px,2.6vw,26px); margin:0 0 clamp(32px,4.2vw,46px);">
-          <p style="font-family:'Playfair Display',serif; font-size:17.5px; font-weight:600; letter-spacing:-0.004em; margin:0 0 4px;">Hi-fi V1 &rarr; V2: what changed after round 2</p>
-          <p style="font-size:14px; line-height:1.55; color:#5C7285; margin:0 0 clamp(18px,2.6vw,24px);">Numbers on each screen match the notes below it.</p>
-          <div style="display:flex; flex-direction:column; gap:clamp(26px,3.4vw,36px);">
-            <sc-for list="{{ compare }}" as="cmp" hint-placeholder-count="2">
-              <div>
-                <p style="font-size:15px; font-weight:700; color:#12314A; margin:0 0 12px;"><span class="mono" style="color:#2F6B4A; margin-right:8px;">{{ cmp.n }}</span>{{ cmp.title }}</p>
-                <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px clamp(16px,2.4vw,24px); align-items:start;">
-                  <sc-for list="{{ cmp.sides }}" as="side" hint-placeholder-count="2">
-                    <figure style="margin:0;">
-                      <span style="display:inline-block; padding:5px 11px; border-radius:999px; background:{{ side.tagBg }}; color:{{ side.tagFg }}; font-size:12px; font-weight:700; line-height:1; margin:0 0 10px;">{{ side.tag }}</span>
-                <div style="position:relative; border:1.5px solid #E4E6E2; border-radius:12px; overflow:hidden; background:#FFFFFF;">
-                  <img loading="lazy" decoding="async" src="{{ side.src }}" alt="{{ side.alt }}" style="display:block; width:100%; height:auto; aspect-ratio:1200/817;" />
-                  <sc-for list="{{ side.pins }}" as="pin" hint-placeholder-count="2">
-                    <span aria-hidden="true" style="position:absolute; left:{{ pin.x }}; top:{{ pin.y }}; transform:translate(-50%,-50%); width:26px; height:26px; border-radius:50%; background:{{ side.pinBg }}; color:#FFFFFF; font-size:13px; font-weight:800; line-height:26px; text-align:center; box-shadow:0 0 0 3px #FFFFFF, 0 6px 14px -4px #12314A88;">{{ pin.n }}</span>
-                  </sc-for>
-                </div>
-                      <ol style="list-style:none; margin:12px 0 0; padding:0; display:flex; flex-direction:column; gap:8px;">
-                        <sc-for list="{{ side.notes }}" as="nt" hint-placeholder-count="2">
-                          <li style="display:grid; grid-template-columns:22px 1fr; gap:10px; align-items:start; font-size:14px; line-height:1.5; color:#3F5A70;"><span style="width:22px; height:22px; border-radius:50%; background:{{ side.pinBg }}; color:#FFFFFF; font-size:12px; font-weight:800; line-height:22px; text-align:center;">{{ nt.n }}</span><span>{{ nt.text }}</span></li>
-                        </sc-for>
-                      </ol>
-                    </figure>
-                  </sc-for>
-                </div>
-              </div>
-            </sc-for>
-          </div>
+          <p style="font-family:'Newsreader',serif; font-size:17.5px; font-weight:600; letter-spacing:-0.004em; margin:0 0 4px;">Hi-fi V1 &rarr; V2: what changed after round 2</p>
+          <p style="font-size:14px; line-height:1.55; color:#5C7285; margin:0 0 clamp(18px,2.6vw,24px);">Two moments from round 2, before and after.</p>
+          <div style="display:flex; flex-direction:column; gap:clamp(34px,4.4vw,48px);"><div><p style="font-size:15px; font-weight:700; color:#12314A; margin:0 0 14px;"><span class="mono" style="color:#2F6B4A; margin-right:8px;">01</span>Getting into the rules</p><div class="cmpwide"><div style="max-width:640px; margin:0 auto;"><div class="cmpbox" style="border:1.5px solid #E4E6E2; border-radius:12px; box-shadow:0 22px 44px -30px #12314A55; "><img loading="lazy" decoding="async" src="/assets/compare/v2_top.webp" alt="Hi-fi V2: illustrated hero, then General Rules on the page" style="display:block; width:100%; height:auto; aspect-ratio:1200/817;" /><img loading="lazy" decoding="async" src="/assets/compare/v1_top.webp" alt="Hi-fi V1: three large click-to-open cards" style="{{ cmpTriA.clip }}" /><div aria-hidden="true" style="{{ cmpTriA.handle }}"><span style="position:absolute; top:0; bottom:0; left:-1px; width:2px; background:#12314A;"></span><span style="position:absolute; top:50%; left:-21px; width:42px; height:42px; margin-top:-21px; border-radius:50%; background:#12314A; color:#FFFFFF; font-size:15px; font-weight:800; line-height:42px; text-align:center; box-shadow:0 6px 16px -6px #12314A99;">&lsaquo;&rsaquo;</span></div><span class="pill" aria-hidden="true" style="left:10px; background:#12314A;">BEFORE</span><span class="pill" aria-hidden="true" style="right:10px; background:#2F6B4A;">AFTER</span><input type="range" min="0" max="100" step="1" value="{{ cmpTriA.pos }}" onChange="{{ cmpTriA.on }}" onInput="{{ cmpTriA.on }}" aria-label="Drag to compare before and after" /></div></div><p class="mono" style="text-align:center; font-size:13px; letter-spacing:0; color:#9AA4AE; margin:14px 0 0; font-weight:600;">Drag the handle to compare</p><div class="cmplists"><div class="cmpside" style="text-align:left;"><p style="color:#B5483E;">Before: Hi-fi V1</p><ul><li>Rules hid behind three click-to-open cards</li><li>A yellow gradient outside the design system</li></ul></div><div class="cmpside" style="text-align:left;"><p style="color:#2F6B4A;">After: Hi-fi V2</p><ul><li>Rules start right on the page, no clicks</li><li>Hero art, color, and type from the club’s system</li></ul></div></div></div></div><div><p style="font-size:15px; font-weight:700; color:#12314A; margin:0 0 14px;"><span class="mono" style="color:#2F6B4A; margin-right:8px;">02</span>Reading the rules</p><div class="cmpwide"><div style="max-width:640px; margin:0 auto;"><div class="cmpbox" style="border:1.5px solid #E4E6E2; border-radius:12px; box-shadow:0 22px 44px -30px #12314A55; "><img loading="lazy" decoding="async" src="/assets/compare/v2_rules.webp" alt="Hi-fi V2: Always and Never boxes with bold key phrases" style="display:block; width:100%; height:auto; aspect-ratio:1200/817;" /><img loading="lazy" decoding="async" src="/assets/compare/v1_popup.webp" alt="Hi-fi V1: glass pop-up with seven conduct rules" style="{{ cmpTriB.clip }}" /><div aria-hidden="true" style="{{ cmpTriB.handle }}"><span style="position:absolute; top:0; bottom:0; left:-1px; width:2px; background:#12314A;"></span><span style="position:absolute; top:50%; left:-21px; width:42px; height:42px; margin-top:-21px; border-radius:50%; background:#12314A; color:#FFFFFF; font-size:15px; font-weight:800; line-height:42px; text-align:center; box-shadow:0 6px 16px -6px #12314A99;">&lsaquo;&rsaquo;</span></div><span class="pill" aria-hidden="true" style="left:10px; background:#12314A;">BEFORE</span><span class="pill" aria-hidden="true" style="right:10px; background:#2F6B4A;">AFTER</span><input type="range" min="0" max="100" step="1" value="{{ cmpTriB.pos }}" onChange="{{ cmpTriB.on }}" onInput="{{ cmpTriB.on }}" aria-label="Drag to compare before and after" /></div></div><p class="mono" style="text-align:center; font-size:13px; letter-spacing:0; color:#9AA4AE; margin:14px 0 0; font-weight:600;">Drag the handle to compare</p><div class="cmplists"><div class="cmpside" style="text-align:left;"><p style="color:#B5483E;">Before: Hi-fi V1</p><ul><li>A glass pop-up blurred the page behind it</li><li>Seven rules in one list, all at the same weight</li></ul></div><div class="cmpside" style="text-align:left;"><p style="color:#2F6B4A;">After: Hi-fi V2</p><ul><li>Always and Never boxes, scannable in seconds</li><li>Bold key phrase first, then the detail</li></ul></div></div></div></div></div>
         </div>
 
-        <p style="font-family:'Playfair Display',serif; font-size:16.5px; font-weight:600; letter-spacing:-0.004em; margin:0 0 4px; color:#12314A;">Earlier: what mid-fi testing changed</p>
+        <p style="font-family:'Newsreader',serif; font-size:16.5px; font-weight:600; letter-spacing:-0.004em; margin:0 0 4px; color:#12314A;">Earlier: what mid-fi testing changed</p>
         <div style="display:flex; flex-direction:column;">
           <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:6px clamp(20px,3vw,34px); padding:12px 0 10px; border-bottom:1px solid #E9E9E6;">
             <p class="mono" style="font-size:13.5px; letter-spacing:0; color:#9AA4AE; margin:0; font-weight:600;">What testers hit</p>
@@ -284,18 +297,10 @@
         </div>
       </section>
 
-      <!-- FINAL DESIGN -->
-      <section id="solution" data-screen-label="06 Final Design" ref="{{ rRefSolution }}" style="{{ rSolution }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(44px,5vw,60px);">
-        <p style="font-size:13px; font-weight:700; letter-spacing:0.01em; color:#2F6B4A; margin:0 0 12px;">Final design:</p>
-        <h2 style="font-size:clamp(20px,2vw,23px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 14px; max-width:44ch;">One page, built to be scanned on any screen</h2>
-        <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 20px; max-width:68ch;">Conduct rules, hunt rules, flash sales, post-claim steps, then an FAQ that hands off to #rules-help, in the order a new hunter needs them.</p>
-        <div data-proto-mount="rules" style="min-height:360px;"></div>
-      </section>
-
       <!-- IMPACT -->
       <section id="impact" data-screen-label="07 Impact" ref="{{ rRefImpact }}" style="{{ rImpact }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(44px,5vw,60px);">
         <p style="font-size:13px; font-weight:700; letter-spacing:0.01em; color:#2F6B4A; margin:0 0 12px;">Impact:</p>
-        <h2 style="font-size:clamp(20px,2vw,23px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 14px; max-width:44ch;">The site launched at the UC Davis Involvement Fair.</h2>
+        <h2 style="font-size:clamp(20px,2vw,23px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 14px; max-width:44ch;">We launched at the UC Davis Involvement Fair.</h2>
         <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 22px; max-width:68ch;">The site went live on Oct 13, 2026. The fair drove most of that week&rsquo;s attention, so I split the numbers into what the site did and what the launch did around it.</p>
 
         <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin:0 0 clamp(28px,3.6vw,40px);">
@@ -323,7 +328,7 @@
         <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px;">
           <sc-for list="{{ quotes }}" as="q" hint-placeholder-count="2">
             <figure style="margin:0; background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:20px 22px;">
-              <blockquote style="margin:0 0 12px; padding:0;"><p style="font-family:'Playfair Display',serif; font-size:16.5px; font-weight:500; line-height:1.5; color:#12314A; margin:0;">&ldquo;{{ q.text }}&rdquo;</p></blockquote>
+              <blockquote style="margin:0 0 12px; padding:0;"><p style="font-family:'Newsreader',serif; font-size:16.5px; font-weight:500; line-height:1.5; color:#12314A; margin:0;">&ldquo;{{ q.text }}&rdquo;</p></blockquote>
               <figcaption style="font-size:13px; color:#6B7A88; margin:0;">{{ q.who }}</figcaption>
             </figure>
           </sc-for>
@@ -339,7 +344,7 @@
             <div style="display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 18px; padding:18px 0; border-bottom:1px solid #E9E9E6;">
               <span class="mono" style="font-size:12px; letter-spacing:0.1em; color:#2F6B4A; padding-top:5px;">{{ t.n }}</span>
               <div>
-                <p style="font-family:'Playfair Display',serif; font-size:16.5px; font-weight:600; letter-spacing:-0.004em; margin:0 0 6px;">{{ t.title }}</p>
+                <p style="font-family:'Newsreader',serif; font-size:16.5px; font-weight:600; letter-spacing:-0.004em; margin:0 0 6px;">{{ t.title }}</p>
                 <p style="font-size:14.5px; line-height:1.6; color:#3F5A70; margin:0; max-width:68ch;">{{ t.body }}</p>
               </div>
             </div>
@@ -355,7 +360,7 @@
 
       <div style="max-width:860px; padding-top:clamp(22px,3vw,32px); border-top:1px solid #E9E9E6; display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
         <a href="/" style="background:#12314A; color:#F4FAFD; padding:14px 22px; border:2px solid #12314A; border-radius:6px; text-decoration:none; font-weight:600; font-size:14.5px; line-height:1; white-space:nowrap; display:inline-flex; align-items:center;">← Back to portfolio</a>
-        <a href="/cyclefind" style="background:#2F6B4A; color:#F1F7F1; padding:14px 22px; border:2px solid #2F6B4A; border-radius:6px; text-decoration:none; font-weight:600; font-size:14.5px; line-height:1; white-space:nowrap; display:inline-flex; align-items:center;">Next case study →</a>
+        <a href="/expresso" style="background:#2F6B4A; color:#F1F7F1; padding:14px 22px; border:2px solid #2F6B4A; border-radius:6px; text-decoration:none; font-weight:600; font-size:14.5px; line-height:1; white-space:nowrap; display:inline-flex; align-items:center;">Next case study →</a>
         <a href="mailto:lsawang@ucdavis.edu" style="border:2px solid #12314A; color:#12314A; padding:14px 22px; border-radius:6px; text-decoration:none; font-weight:600; font-size:14.5px; line-height:1; white-space:nowrap; display:inline-flex; align-items:center;">Get in touch</a>
       </div>
 
@@ -395,9 +400,9 @@ class Component extends DCLogic {
 
   getRail() {
     return [
-      ['problem', 'Problem'], ['research', 'Research'],
-      ['decisions', 'Design Decisions'], ['designsystem', 'Design System'], ['testing', 'Testing'],
-      ['solution', 'Final Design'], ['impact', 'Impact'], ['reflection', 'Reflection'],
+      ['problem', 'Problem'], ['solution', 'Solution'], ['research', 'Research'],
+      ['decisions', 'Design Decisions'], ['testing', 'Testing'],
+      ['impact', 'Impact'], ['reflection', 'Reflection'],
     ];
   }
 
@@ -504,10 +509,22 @@ class Component extends DCLogic {
     if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 24, behavior: 'smooth' });
   }
 
+  cmpVals(k) {
+    const v = (this.state.cmp && this.state.cmp[k] != null) ? this.state.cmp[k] : 50;
+    return {
+      pos: v,
+      on: (e) => { const n = Number(e.target.value); this.setState((st) => ({ cmp: { ...(st.cmp || {}), [k]: n } })); },
+      clip: 'position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; clip-path:inset(0 ' + (100 - v) + '% 0 0);',
+      handle: 'position:absolute; top:0; bottom:0; left:' + v + '%; pointer-events:none;',
+    };
+  }
+
   renderVals() {
     const after = this.state.after;
     const divider = 'border-left:1px solid #E4E6E2; padding-left:clamp(18px,2.6vw,28px);';
     return {
+      cmpTriA: this.cmpVals('cmpTriA'),
+      cmpTriB: this.cmpVals('cmpTriB'),
       toggleFidelity: () => this.setState(s => ({ after: !s.after })),
       afterPressed: after ? 'true' : 'false',
       beforeOpacity: after ? 0 : 1,
@@ -523,7 +540,6 @@ class Component extends DCLogic {
       rProblem: this.revealStyle('problem'), rRefProblem: this.setRevealRef('problem'),
       rResearch: this.revealStyle('research'), rRefResearch: this.setRevealRef('research'),
       rDecisions: this.revealStyle('decisions'), rRefDecisions: this.setRevealRef('decisions'),
-      rDesignsystem: this.revealStyle('designsystem'), rRefDesignsystem: this.setRevealRef('designsystem'),
       rTesting: this.revealStyle('testing'), rRefTesting: this.setRevealRef('testing'),
       rSolution: this.revealStyle('solution'), rRefSolution: this.setRevealRef('solution'),
       rImpact: this.revealStyle('impact'), rRefImpact: this.setRevealRef('impact'),
@@ -552,6 +568,26 @@ class Component extends DCLogic {
         { value: '790', label: 'site visits in launch week' },
         { value: '47', label: 'Discord joins through the site’s Join button, more than any other invite link' },
         { value: '0', label: 'server errors across about 159K requests' },
+      ],
+      discordPins: [{ n: '1', x: '13%', y: '44.3%' }, { n: '2', x: '19%', y: '48%' }, { n: '3', x: '17%', y: '75%' }],
+      discordNotes: [
+        { n: '1', text: 'Information split across #general-info, #rules, and announcements.' },
+        { n: '2', text: 'A paragraph of policy before the first rule.' },
+        { n: '3', text: 'Rules run on in one long numbered list, section after section.' },
+      ],
+      features: [
+        { title: 'Conduct at a glance', src: '/assets/tri-feat/feat-conduct.webp', ratio: '1200/633', alt: 'General Rules split into Always and Never boxes',
+          pins: [{ n: '1', x: '27%', y: '36%' }, { n: '2', x: '73%', y: '36%' }],
+          notes: [{ n: '1', text: 'Always rules in green, each led by a bold key phrase.' }, { n: '2', text: 'Never rules in pink, so the do-nots stand apart.' }] },
+        { title: 'Limits, finally written down', src: '/assets/tri-feat/feat-limits.webp', ratio: '1200/483', alt: 'Dino claim limits as four chips, next to the flash sale rules',
+          pins: [{ n: '1', x: '48%', y: '34%' }, { n: '2', x: '93.5%', y: '72%' }],
+          notes: [{ n: '1', text: 'The claim limits members kept asking about, as four chips.' }, { n: '2', text: 'A worked example makes the yearly flash-sale reset clear.' }] },
+        { title: 'What to do after a find', src: '/assets/tri-feat/feat-claim.webp', ratio: '1200/683', alt: 'Claimed a dino? Three numbered next steps',
+          pins: [{ n: '1', x: '11.5%', y: '61%' }],
+          notes: [{ n: '1', text: 'Three steps in order, each naming the exact Discord channel to use.' }] },
+        { title: 'Help without searching for it', src: '/assets/tri-feat/feat-help.webp', ratio: '1200/633', alt: 'FAQ bubble and a call to ask in #rules-help',
+          pins: [{ n: '1', x: '37%', y: '20%' }, { n: '2', x: '61%', y: '84%' }],
+          notes: [{ n: '1', text: 'The FAQ covers the edge cases members asked about.' }, { n: '2', text: 'Anything else hands off to #rules-help on Discord.' }] },
       ],
       researchStats: [
         { value: '62', label: 'students surveyed (team)' },

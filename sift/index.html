@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/support.js"></script>
+<link rel="stylesheet" href="/assets/enhance.css">
+<script src="/assets/enhance.js" defer></script>
+<script src="/assets/perf.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Mulish:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet"/>
+<style>
+  body { margin: 0; background: #FCFCFB; }
+  * { box-sizing: border-box; }
+  a { color: #8A3D6C; }
+  a:hover { color: #12314A; }
+  img, video, iframe { max-width: 100%; }
+  .mono { font-family:'Mulish',sans-serif; font-weight:700; }
+  h1, h2, h3, h4 { text-wrap: pretty; }
+  h1, h2 { font-family:'Newsreader',serif; font-weight:700; }
+  p, li, figcaption, blockquote { text-wrap: pretty; }
+  @media (max-width: 860px) {
+    [data-r="casenav"] { position: static !important; flex: 1 1 100% !important; min-width: 0 !important; padding-bottom: 0 !important; padding-right: clamp(20px,4.5vw,80px) !important; }
+    [data-r="casenav"] nav { display: none !important; }
+    [data-r="casenav"] > a { margin-bottom: 0 !important; }
+    main { padding-left: clamp(20px,4.5vw,64px) !important; }
+  }
+  @media (max-width: 1100px) {
+    .cop { padding:0 !important; grid-template-columns:repeat(2,minmax(0,226px)) !important; column-gap:16px !important; }
+    .cop .co-ov { display:none !important; }
+    .cop .co-list { display:flex !important; }
+  }
+  @media (max-width: 720px) {
+    .co-ov { display:none !important; }
+    .co-list { display:flex !important; }
+    [data-r="cmp"] { grid-template-columns: 1fr !important; justify-items:center; }
+    [data-r="cmp"] > div:not([data-r="cmpside"]) { width:226px; order:-1; }
+    [data-r="cmpside"] { text-align:left !important; width:100%; max-width:320px; }
+  }
+  @media (max-width: 640px) {
+    [data-r="split"] { grid-template-columns: 1fr !important; }
+    [data-r="split"] > * + * { border-left: 0 !important; border-top: 1px solid #E4E6E2 !important; padding-left: 0 !important; padding-top: 16px !important; }
+    [data-r="pair"] { grid-template-columns: 1fr !important; }
+    [data-r="three"] { grid-template-columns: repeat(2,minmax(0,200px)) !important; gap:16px !important; }
+  }
+  /* scene-hero */
+  .shero { position:relative; width:100%; aspect-ratio:4/3; border-radius:16px; overflow:hidden; isolation:isolate; box-shadow:0 1px 2px #12314A14, 0 30px 60px -34px #12314A59; margin-bottom:clamp(30px,4vw,44px); }
+  .shero > * { position:absolute; }
+  .shero .sl { inset:0; background-size:cover; background-position:center; background-repeat:no-repeat; }
+  .shero .scur { width:32px; height:32px; z-index:20; pointer-events:none; }
+  .shero .scur i { position:absolute; left:-13px; top:-13px; width:38px; height:38px; border-radius:50%; border:2.5px solid #FFFFFF; opacity:0; }
+  @keyframes shIn { from { opacity:0; } to { opacity:1; } }
+  @media (prefers-reduced-motion: reduce) { .shero * { animation:none !important; } }
+  @keyframes shsif0in { from { transform:translate3d(0%,40%,0) scale(0.92); } to { transform:translate3d(-44%,5%,0) scale(0.93) rotate(-4deg); } }
+  @keyframes shsif0loop { 0%,30% { transform:translate3d(-44%,5%,0) scale(0.93) rotate(-4deg); } 46%,82% { transform:translate3d(-66%,3%,0) scale(0.96) rotate(-8deg); } 100% { transform:translate3d(-44%,5%,0) scale(0.93) rotate(-4deg); } }
+  .shsif0 { animation: shIn 0.7s cubic-bezier(0.22,1,0.36,1) 0.15s both, shsif0in 1.1s cubic-bezier(0.22,1,0.36,1) 0.15s both, shsif0loop 8s cubic-bezier(0.65,0,0.35,1) 2.2s infinite; }
+  @keyframes shsif1in { from { transform:translate3d(0%,40%,0) scale(0.92); } to { transform:translate3d(44%,5%,0) scale(0.93) rotate(4deg); } }
+  @keyframes shsif1loop { 0%,30% { transform:translate3d(44%,5%,0) scale(0.93) rotate(4deg); } 46%,82% { transform:translate3d(66%,3%,0) scale(0.96) rotate(8deg); } 100% { transform:translate3d(44%,5%,0) scale(0.93) rotate(4deg); } }
+  .shsif1 { animation: shIn 0.7s cubic-bezier(0.22,1,0.36,1) 0.27s both, shsif1in 1.1s cubic-bezier(0.22,1,0.36,1) 0.27s both, shsif1loop 8s cubic-bezier(0.65,0,0.35,1) 2.2s infinite; }
+  @keyframes shsif2in { from { transform:translate3d(0%,30%,0) scale(0.92); } to { transform:translate3d(0%,0%,0) scale(1) rotate(0deg); } }
+  @keyframes shsif2loop { 0%,30% { transform:translate3d(0%,0%,0) scale(1) rotate(0deg); } 46%,82% { transform:translate3d(0%,-3%,0) scale(1.02) rotate(0deg); } 100% { transform:translate3d(0%,0%,0) scale(1) rotate(0deg); } }
+  .shsif2 { animation: shIn 0.7s cubic-bezier(0.22,1,0.36,1) 0.39s both, shsif2in 1.1s cubic-bezier(0.22,1,0.36,1) 0.39s both, shsif2loop 8s cubic-bezier(0.65,0,0.35,1) 2.2s infinite; }
+  @keyframes shsifcur { 0%,26% { left:62%; top:86%; opacity:0; } 34% { opacity:1; } 46%,80% { left:58%; top:51%; opacity:1; } 92%,100% { left:62%; top:86%; opacity:0; } }
+      @keyframes shsifcurtap { 0%,47% { transform:scale(0.4); opacity:0; } 48% { opacity:0.95; } 60%,100% { transform:scale(1.5); opacity:0; } }
+      .shsifcur { animation: shsifcur 8s cubic-bezier(0.65,0,0.35,1) 2.2s infinite both; }
+      .shsifcur i { animation: shsifcurtap 8s linear 2.2s infinite; }
+  .shsifcurt { width:46px; height:46px; margin:-23px 0 0 -23px; border-radius:50%; background:rgba(255,255,255,0.55); box-shadow:0 0 0 2px rgba(255,255,255,0.9), 0 6px 16px rgba(0,0,0,0.25); z-index:20; pointer-events:none; animation: shsifcur 8s cubic-bezier(0.65,0,0.35,1) 2.2s infinite both; }
+      .shsifcurt i { display:block; width:100%; height:100%; border-radius:50%; animation: shsifcurpress 8s linear 2.2s infinite; background:rgba(255,255,255,0.35); }
+      @keyframes shsifcurpress { 0%,47% { transform:scale(1); } 50% { transform:scale(0.7); } 55%,100% { transform:scale(1); } }
+  /* /scene-hero */
+  /* line up Before/After rows: every row gets room for two lines */
+  .cmp-li { min-height:2.8em; }
+</style>
+</helmet>
+<div style="font-family:'Mulish',sans-serif; background:#FCFCFB; color:#12314A; min-height:100vh;">
+  <div style="display:flex; flex-wrap:wrap; max-width:1200px; margin:0 auto; padding:0 clamp(0px,2vw,24px); align-items:flex-start;">
+
+    <aside data-r="casenav" style="position:sticky; top:0; align-self:flex-start; flex:0 0 240px; min-width:150px; padding:clamp(28px,4vw,52px) 24px 40px clamp(20px,2.5vw,32px);">
+      <a href="/" style="display:block; font-size:14.5px; color:#9AA4AE; text-decoration:none; margin-bottom:34px;" style-hover="color:#12314A;">&larr; Home</a>
+      <div style="position:relative; padding-left:18px;">
+        <span style="position:absolute; left:0; top:4px; bottom:4px; width:2px; background:#E9E9E6;"></span>
+        <span data-progress="y" style="position:absolute; left:0; top:4px; bottom:4px; width:2px; background:#8A3D6C; transform-origin:50% 0; transform:scaleY(0); will-change:transform;"></span>
+        <nav style="display:flex; flex-direction:column; gap:11px;">
+        <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
+          <a href="{{ n.href }}" onClick="{{ n.onClick }}" style="{{ n.style }}" style-hover="color:#12314A;">{{ n.label }}</a>
+        </sc-for>
+      </nav>
+      </div>
+    </aside>
+
+    <main style="flex:1 1 min(100%, 520px); min-width:0; max-width:900px; padding:clamp(28px,4vw,52px) clamp(20px,2.4vw,24px) clamp(80px,10vw,130px) 0;">
+
+      <!-- HERO -->
+      <section id="hero" data-screen-label="00 Hero" style="scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(44px,5vw,60px);">
+        <p style="font-size:14px; font-weight:500; color:#6B7A88; margin:0 0 20px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px;">Case Study 01 <a href="#thanks" style="display:inline-flex; align-items:center; gap:7px; padding:5px 12px; border-radius:999px; background:#F6ECF2; color:#8A3D6C; font-size:12px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; text-decoration:none;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>Best Overall &middot; Design Interactive Fall 2026</a></p>
+        <h1 style="font-size:clamp(26px,3vw,36px); font-weight:600; letter-spacing:-0.012em; line-height:1.08; max-width:30ch; margin:0 0 18px;">Helping people with dietary restrictions save, review, and share restaurants they can trust</h1>
+        <p style="font-family:'Newsreader',serif; font-weight:600; font-size:clamp(16.5px,1.5vw,18.5px); line-height:1.4; letter-spacing:-0.004em; margin:0 0 22px; max-width:48ch;">Sift: a dietary-aware food app, designed in 8 weeks with the Design Interactive cohort, where our team won Best Overall.</p>
+        <div class="shero" role="img" aria-label="Sift: three My List screens, Saved, Guides, and a shared guide, fanning out" style="background:#4F7F5A url(/assets/sift/thumb-bg.webp) center/cover no-repeat;"><div class="shsif0" aria-hidden="true" style="left:30%; top:16%; width:24%; border:7px solid #1A1A1E; border-radius:32px; background:#FFF; overflow:hidden; z-index:1; box-shadow:0 26px 50px -24px rgba(18,20,60,0.5); will-change:transform;"><img src="/assets/sift/saved-hifi.webp" alt="" decoding="async" style="display:block; width:100%; height:auto; aspect-ratio:876/1920; border-radius:25px;" /></div><div class="shsif1" aria-hidden="true" style="left:46%; top:16%; width:24%; border:7px solid #1A1A1E; border-radius:32px; background:#FFF; overflow:hidden; z-index:2; box-shadow:0 26px 50px -24px rgba(18,20,60,0.5); will-change:transform;"><img src="/assets/sift/guide-detail.webp" alt="" decoding="async" style="display:block; width:100%; height:auto; aspect-ratio:393/852; border-radius:25px;" /></div><div class="shsif2" aria-hidden="true" style="left:37.5%; top:10%; width:25%; border:7px solid #1A1A1E; border-radius:32px; background:#FFF; overflow:hidden; z-index:3; box-shadow:0 26px 50px -24px rgba(18,20,60,0.5); will-change:transform;"><img src="/assets/sift/guides-hifi.webp" alt="" decoding="async" style="display:block; width:100%; height:auto; aspect-ratio:393/852; border-radius:25px;" /></div><div class="shsifcurt" aria-hidden="true"><i></i></div></div>
+        <p style="font-size:16px; line-height:1.6; color:#3F5A70; margin:0 0 clamp(28px,3.6vw,38px); max-width:68ch;">Conventional food apps treat dietary requirements as a filter, but Sift turns them into a discovery process. On a five-person design team, <strong style="font-weight:600; color:#12314A;">I was responsible for creating My List, where users can store their favorite places, rate their experiences, and create guides. I also created the color palette and synthesized our findings.</strong></p>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:22px clamp(24px,4vw,44px); padding:22px 0; border-top:1px solid #E9E9E6; border-bottom:1px solid #E9E9E6; margin-bottom:clamp(30px,4vw,44px);">
+          <sc-for list="{{ details }}" as="d" hint-placeholder-count="4">
+            <div>
+              <p class="mono" style="font-size:13.5px; letter-spacing:0; color:#9AA4AE; margin:0 0 8px; font-weight:600;">{{ d.label }}</p>
+              <p style="font-size:14.5px; line-height:1.5; margin:0; font-weight:600;">{{ d.value }}</p>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:clamp(20px,3vw,28px);">
+          <p class="mono" style="font-size:13px; letter-spacing:0.01em; color:#8A3D6C; margin:0 0 16px;">At a glance:</p>
+          <div data-r="split" style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px clamp(18px,2.6vw,28px);">
+            <sc-for list="{{ glance }}" as="g" hint-placeholder-count="3">
+              <div style="{{ g.style }}">
+                <p style="font-family:'Newsreader',serif; font-size:16.5px; font-weight:600; letter-spacing:-0.004em; margin:0 0 6px;">{{ g.title }}</p>
+                <p style="font-size:14.5px; line-height:1.6; color:#3F5A70; margin:0;">{{ g.body }}</p>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:16px clamp(18px,2.6vw,28px); border-top:1px solid #E9E9E6; margin-top:clamp(18px,2.6vw,24px); padding-top:clamp(18px,2.6vw,24px);">
+            <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+              <div>
+                <p style="font-size:24px; font-weight:800; letter-spacing:-0.01em; line-height:1; color:#8A3D6C; margin:0 0 8px;">{{ s.value }}</p>
+                <p style="font-size:14px; line-height:1.5; color:#3F5A70; margin:0;">{{ s.label }}</p>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROBLEM -->
+      <section id="problem" data-screen-label="01 Problem" ref="{{ rRefProblem }}" style="{{ rProblem }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(44px,5vw,60px);">
+        <p style="font-size:13px; font-weight:700; letter-spacing:0.01em; color:#8A3D6C; margin:0 0 12px;">Problem:</p>
+        <h2 style="font-size:clamp(20px,2vw,23px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 14px; max-width:44ch;">Finding food you can trust shouldn&rsquo;t take detective work</h2>
+        <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch; margin-bottom:clamp(20px,2.8vw,28px);">People with health, ethical, or personal restrictions have difficulty finding a place to eat out, especially when trying somewhere new. Yelp, Google, and Beli categorize results by cuisine, cost, or taste, while single-diet apps such as HappyCow only cover one requirement at a time.</p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin:0 0 clamp(24px,3.2vw,32px);">
+          <sc-for list="{{ problemStats }}" as="ps" hint-placeholder-count="3">
+            <div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:18px 20px;">
+              <p style="font-size:26px; font-weight:800; letter-spacing:-0.01em; line-height:1; color:#8A3D6C; margin:0 0 8px;">{{ ps.value }}</p>
+              <p style="font-size:14px; line-height:1.45; color:#3F5A70; margin:0;">{{ ps.label }}</p>
+            </div>
+          </sc-for>
+        </div>
+        <p class="mono" style="font-size:13px; letter-spacing:0; color:#9AA4AE; margin:-12px 0 clamp(26px,3.4vw,36px); font-weight:600;">From our survey of 57 people</p>
+        <blockquote style="margin:0; padding:0;">
+          <p style="font-family:'Newsreader',serif; font-size:clamp(17.5px,1.7vw,20px); font-weight:600; letter-spacing:-0.004em; line-height:1.28; margin:0; max-width:44ch;">How might we help people with specific dietary needs <span style="color:#8A3D6C;">discover food they can trust</span>, so eating out feels exciting rather than limiting?</p>
+        </blockquote>
+      </section>
+
+      <!-- SOLUTION -->
+      <section id="solution" data-screen-label="02 Solution" ref="{{ rRefSolution }}" style="{{ rSolution }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(44px,5vw,60px);">
+        <p style="font-size:13px; font-weight:700; letter-spacing:0.01em; color:#8A3D6C; margin:0 0 12px;">Solution:</p>
+        <h2 style="font-size:clamp(20px,2vw,23px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 14px; max-width:44ch;">My List: one home for places to try, places you&rsquo;ve been, and places you&rsquo;d recommend</h2>
+        <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch; margin-bottom:clamp(24px,3.2vw,34px);">Three tabs, each answering one question.</p>
+
+        <div style="display:flex; flex-direction:column; gap:clamp(40px,5vw,56px);">
+          <div>
+            <p style="font-size:15px; font-weight:700; color:#12314A; margin:0 0 6px;"><span class="mono" style="color:#8A3D6C; margin-right:8px;">01</span>Saved: places you want to try</p>
+          <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch; margin-bottom:10px;">One bookmark lets you save a place from anywhere in the app. Bookmarked places can be filtered by restriction, and a toast shows where your place was saved.</p>
+          <p style="display:inline-flex; gap:8px; align-items:baseline; font-size:13.5px; line-height:1.5; color:#6E2F55; background:#F6ECF2; border:1px solid #EAD5E1; border-radius:10px; padding:8px 12px; margin:0 0 16px; max-width:68ch;"><strong style="font-weight:800; white-space:nowrap;">From research:</strong><span>People with dietary needs often stick to familiar places. Bookmarks help them return to a new place that has already proven safe.</span></p>
+            <div class="cop" style="display:grid; grid-template-columns:repeat(2,226px); justify-content:center; column-gap:40px; row-gap:24px; padding:0 172px;">
+              <sc-for list="{{ savedFigs }}" as="sv" hint-placeholder-count="2">
+                <figure style="margin:0;">
+                  <div style="position:relative;">
+                    <div style="border:8px solid #1A1A1E; border-radius:34px; overflow:hidden; background:#FFFFFF; box-shadow:0 24px 44px -26px #12314A66;">
+                      <img loading="lazy" decoding="async" src="{{ sv.src }}" alt="{{ sv.alt }}" style="display:block; width:100%; height:auto; aspect-ratio:{{ sv.ratio }};" />
+                    </div>
+                    <div class="co-ov" aria-hidden="true" style="position:absolute; top:8px; left:8px; right:8px; bottom:8px; pointer-events:none;">
+                      <sc-for list="{{ sv.callouts }}" as="c" hint-placeholder-count="3">
+                        <div style="{{ c.style }}">
+                          <span style="{{ c.labelStyle }}">{{ c.text }}</span>
+                          <span style="flex:1 1 auto; min-width:16px; height:1.5px; background:#12314A;"></span>
+                          <span style="flex:none; width:10px; height:10px; border-radius:50%; background:{{ c.dot }}; box-shadow:0 0 0 3px #FFFFFF;"></span>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                  <figcaption class="mono" style="text-align:center; font-size:13px; letter-spacing:0; color:#9AA4AE; margin:14px 0 0; font-weight:600;">{{ sv.caption }}</figcaption>
+                  <ul class="co-list" style="display:none; list-style:none; margin:12px 0 0; padding:0; flex-direction:column; gap:7px;">
+                    <sc-for list="{{ sv.callouts }}" as="c" hint-placeholder-count="3"><li style="display:flex; gap:8px; align-items:baseline; font-size:13.5px; line-height:1.4; color:#12314A; font-weight:600;"><span style="flex:none; width:8px; height:8px; border-radius:50%; background:{{ c.dot }}; transform:translateY(-1px);"></span>{{ c.text }}</li></sc-for>
+                  </ul>
+                </figure>
+              </sc-for>
+            </div>
+          </div>
+
+          <div>
+            <p style="font-size:15px; font-weight:700; color:#12314A; margin:0 0 6px;"><span class="mono" style="color:#8A3D6C; margin-right:8px;">02</span>Been: a review that asks about safety</p>
+          <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch; margin-bottom:10px;">Adding a place you&rsquo;ve been takes only two quick steps: a gut check on how safe it felt for your needs, then a taste score and a ranking.</p>
+          <p style="display:inline-flex; gap:8px; align-items:baseline; font-size:13.5px; line-height:1.5; color:#6E2F55; background:#F6ECF2; border:1px solid #EAD5E1; border-radius:10px; padding:8px 12px; margin:0 0 16px; max-width:68ch;"><strong style="font-weight:800; white-space:nowrap;">From research:</strong><span>Diners trust people who share the same needs. A review that tells others how safe a place is for each restriction helps the next person like you.</span></p>
+            <div class="cop" style="display:grid; grid-template-columns:repeat(2,226px); justify-content:center; column-gap:40px; row-gap:24px; padding:0 172px;">
+              <sc-for list="{{ beenFigs }}" as="bf" hint-placeholder-count="2">
+                <figure style="margin:0;">
+                  <div style="position:relative;">
+                    <div style="border:8px solid #1A1A1E; border-radius:34px; overflow:hidden; background:#FFFFFF; box-shadow:0 24px 44px -26px #12314A66;">
+                      <img loading="lazy" decoding="async" src="{{ bf.src }}" alt="{{ bf.alt }}" style="display:block; width:100%; height:auto; aspect-ratio:{{ bf.ratio }};" />
+                    </div>
+                    <div class="co-ov" aria-hidden="true" style="position:absolute; top:8px; left:8px; right:8px; bottom:8px; pointer-events:none;">
+                      <sc-for list="{{ bf.callouts }}" as="c" hint-placeholder-count="3">
+                        <div style="{{ c.style }}">
+                          <span style="{{ c.labelStyle }}">{{ c.text }}</span>
+                          <span style="flex:1 1 auto; min-width:16px; height:1.5px; background:#12314A;"></span>
+                          <span style="flex:none; width:10px; height:10px; border-radius:50%; background:{{ c.dot }}; box-shadow:0 0 0 3px #FFFFFF;"></span>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                  <figcaption class="mono" style="text-align:center; font-size:13px; letter-spacing:0; color:#9AA4AE; margin:14px 0 0; font-weight:600;">{{ bf.caption }}</figcaption>
+                  <ul class="co-list" style="display:none; list-style:none; margin:12px 0 0; padding:0; flex-direction:column; gap:7px;">
+                    <sc-for list="{{ bf.callouts }}" as="c" hint-placeholder-count="3"><li style="display:flex; gap:8px; align-items:baseline; font-size:13.5px; line-height:1.4; color:#12314A; font-weight:600;"><span style="flex:none; width:8px; height:8px; border-radius:50%; background:{{ c.dot }}; transform:translateY(-1px);"></span>{{ c.text }}</li></sc-for>
+                  </ul>
+                </figure>
+              </sc-for>
+            </div>
+          </div>
+
+          <div>
+            <p style="font-size:15px; font-weight:700; color:#12314A; margin:0 0 6px;"><span class="mono" style="color:#8A3D6C; margin-right:8px;">03</span>Guides: lists you make and share</p>
+          <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch; margin-bottom:10px;">Sort spots into guides such as &ldquo;Gluten-free in Davis&rdquo; and share one with a friend in just one tap. Guides created by other Sift members are listed in a separate section.</p>
+          <p style="display:inline-flex; gap:8px; align-items:baseline; font-size:13.5px; line-height:1.5; color:#6E2F55; background:#F6ECF2; border:1px solid #EAD5E1; border-radius:10px; padding:8px 12px; margin:0 0 16px; max-width:68ch;"><strong style="font-weight:800; white-space:nowrap;">From research:</strong><span>According to our survey, 74% of people look for new places based on referrals from friends or family members.</span></p>
+            <div class="cop" style="display:grid; grid-template-columns:repeat(2,226px); justify-content:center; column-gap:40px; row-gap:24px; padding:0 172px;">
+              <sc-for list="{{ guideFigs }}" as="gf" hint-placeholder-count="2">
+                <figure style="margin:0;">
+                  <div style="position:relative;">
+                    <div style="border:8px solid #1A1A1E; border-radius:34px; overflow:hidden; background:#FFFFFF; box-shadow:0 24px 44px -26px #12314A66;">
+                      <img loading="lazy" decoding="async" src="{{ gf.src }}" alt="{{ gf.alt }}" style="display:block; width:100%; height:auto; aspect-ratio:{{ gf.ratio }};" />
+                    </div>
+                    <div class="co-ov" aria-hidden="true" style="position:absolute; top:8px; left:8px; right:8px; bottom:8px; pointer-events:none;">
+                      <sc-for list="{{ gf.callouts }}" as="c" hint-placeholder-count="3">
+                        <div style="{{ c.style }}">
+                          <span style="{{ c.labelStyle }}">{{ c.text }}</span>
+                          <span style="flex:1 1 auto; min-width:16px; height:1.5px; background:#12314A;"></span>
+                          <span style="flex:none; width:10px; height:10px; border-radius:50%; background:{{ c.dot }}; box-shadow:0 0 0 3px #FFFFFF;"></span>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                  <figcaption class="mono" style="text-align:center; font-size:13px; letter-spacing:0; color:#9AA4AE; margin:14px 0 0; font-weight:600;">{{ gf.caption }}</figcaption>
+                  <ul class="co-list" style="display:none; list-style:none; margin:12px 0 0; padding:0; flex-direction:column; gap:7px;">
+                    <sc-for list="{{ gf.callouts }}" as="c" hint-placeholder-count="3"><li style="display:flex; gap:8px; align-items:baseline; font-size:13.5px; line-height:1.4; color:#12314A; font-weight:600;"><span style="flex:none; width:8px; height:8px; border-radius:50%; background:{{ c.dot }}; transform:translateY(-1px);"></span>{{ c.text }}</li></sc-for>
+                  </ul>
+                </figure>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESEARCH -->
+      <section id="research" data-screen-label="03 Research" ref="{{ rRefResearch }}" style="{{ rResearch }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(44px,5vw,60px);">
+        <p style="font-size:13px; font-weight:700; letter-spacing:0.01em; color:#8A3D6C; margin:0 0 12px;">Research:</p>
+        <h2 style="font-size:clamp(20px,2vw,23px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 14px; max-width:44ch;">What diners with restrictions told us about eating out</h2>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin:0 0 16px;">
+          <sc-for list="{{ researchStats }}" as="r" hint-placeholder-count="3">
+            <div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:18px 20px;">
+              <p style="font-size:24px; font-weight:800; letter-spacing:-0.01em; line-height:1; color:#8A3D6C; margin:0 0 6px;">{{ r.value }}</p>
+              <p style="font-size:14px; line-height:1.45; color:#3F5A70; margin:0;">{{ r.label }}</p>
+            </div>
+          </sc-for>
+        </div>
+        <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch; margin-bottom:clamp(22px,3vw,30px);">As a group, we surveyed 57 people, ran two rounds of interviews, and analyzed the existing apps people use. I helped develop the research question and the interview questions. Three major findings guided everything after.</p>
+
+        <div style="display:flex; flex-direction:column; border-top:1px solid #E9E9E6; margin:0 0 clamp(26px,3.4vw,36px);">
+          <sc-for list="{{ insights }}" as="in" hint-placeholder-count="3">
+            <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px clamp(18px,2.6vw,28px); padding:18px 0; border-bottom:1px solid #E9E9E6;" data-r="pair">
+              <div>
+                <p style="font-family:'Newsreader',serif; font-size:16.5px; font-weight:600; letter-spacing:-0.004em; margin:0 0 6px;"><span class="mono" style="font-family:'Mulish',sans-serif; color:#8A3D6C; margin-right:8px; font-size:13px;">{{ in.n }}</span>{{ in.title }}</p>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                <sc-for list="{{ in.evidence }}" as="ev" hint-placeholder-count="2">
+                  <p style="font-size:14px; line-height:1.5; color:#3F5A70; margin:0;"><strong style="font-weight:800; color:#12314A;">{{ ev.v }}</strong> {{ ev.t }}</p>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin:0 0 clamp(26px,3.4vw,36px);">
+          <sc-for list="{{ quotes }}" as="q" hint-placeholder-count="2">
+            <figure style="margin:0; background:#F6ECF2; border:1px solid #EAD5E1; border-radius:12px; padding:18px 20px;">
+              <blockquote style="margin:0 0 10px; padding:0;"><p style="font-family:'Newsreader',serif; font-size:16.5px; font-weight:500; line-height:1.45; color:#12314A; margin:0;">&ldquo;{{ q.text }}&rdquo;</p></blockquote>
+              <figcaption style="font-size:13px; color:#7A5A6E; margin:0;">{{ q.who }}</figcaption>
+            </figure>
+          </sc-for>
+        </div>
+
+        <div style="border-left:3px solid #8A3D6C; padding:4px 0 4px 18px;">
+          <p class="mono" style="font-size:13.5px; letter-spacing:0; color:#9AA4AE; margin:0 0 6px; font-weight:600;">What this meant for My List</p>
+          <p style="font-size:15px; line-height:1.6; color:#12314A; margin:0; max-width:64ch; font-weight:600;">Saving, reviewing, and sharing all needed diet-related information attached, so a list from someone similar to you matters more than a star rating.</p>
+        </div>
+      </section>
+
+      <!-- TESTING -->
+      <section id="testing" data-screen-label="04 Testing" ref="{{ rRefTesting }}" style="{{ rTesting }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(44px,5vw,60px);">
+        <p style="font-size:13px; font-weight:700; letter-spacing:0.01em; color:#8A3D6C; margin:0 0 12px;">Testing:</p>
+        <h2 style="font-size:clamp(20px,2vw,23px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 14px; max-width:44ch;">People loved the filtering, but nobody could tell what a Guide was</h2>
+        <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch;">We tested our mid-fi prototype with six participants across five sessions, each with five tasks: onboarding, the home feed, search, My List, and the AI assistant. Each session ended with two 1&ndash;5 ratings. I compiled the findings and shared them with our mentor.</p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin:0 0 clamp(26px,3.4vw,36px);">
+          <sc-for list="{{ testStats }}" as="ts" hint-placeholder-count="3">
+            <div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:18px 20px;">
+              <p style="font-size:24px; font-weight:800; letter-spacing:-0.01em; line-height:1; color:#8A3D6C; margin:0 0 6px;">{{ ts.value }}</p>
+              <p style="font-size:14px; line-height:1.45; color:#3F5A70; margin:0;">{{ ts.label }}</p>
+            </div>
+          </sc-for>
+        </div>
+
+        <p style="font-family:'Newsreader',serif; font-size:17px; font-weight:600; letter-spacing:-0.004em; margin:0 0 8px; color:#12314A;">The biggest issue: Guides</p>
+        <div data-r="pair" style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(18px,2.6vw,28px); align-items:start; margin:0 0 clamp(30px,4vw,42px);">
+          <figure style="margin:0; background:#F6ECF2; border:1px solid #EAD5E1; border-radius:12px; padding:20px 22px;">
+            <blockquote style="margin:0 0 10px; padding:0;"><p style="font-family:'Newsreader',serif; font-size:18px; font-weight:600; line-height:1.35; color:#12314A; margin:0;">&ldquo;Am I clicking on an album to go into another album?&rdquo;</p></blockquote>
+            <figcaption style="font-size:13px; color:#7A5A6E; margin:0;">Participant, going from Saved to Guides to a saved guide to a restaurant</figcaption>
+          </figure>
+          <div>
+            <p class="mono" style="font-size:13.5px; letter-spacing:0; color:#9AA4AE; margin:0 0 10px; font-weight:600;">What participants thought a Guide was</p>
+            <ul style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6px;">
+              <sc-for list="{{ guideGuesses }}" as="gg" hint-placeholder-count="4"><li style="font-size:14.5px; line-height:1.5; color:#3F5A70;">{{ gg }}</li></sc-for>
+            </ul>
+          </div>
+        </div>
+
+        <p style="font-family:'Newsreader',serif; font-size:17px; font-weight:600; letter-spacing:-0.004em; margin:0 0 8px; color:#12314A;">What I changed in Guides</p>
+        <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch; margin-bottom:16px;">I defined Guides on the screen, placed a Share button on every guide, separated your guides from everyone else&rsquo;s, and got rid of the &ldquo;albums within albums.&rdquo;</p>
+        <div data-r="cmp" style="display:grid; grid-template-columns:minmax(0,1fr) 226px minmax(0,1fr); gap:clamp(16px,2.6vw,32px); align-items:center; margin:0 0 clamp(30px,4vw,42px);">
+          <div data-r="cmpside" style="text-align:right;">
+            <p class="mono" style="font-size:13px; letter-spacing:0.04em; text-transform:uppercase; color:#B5483E; margin:0 0 12px; font-weight:800;">Before: tested mid-fi</p>
+            <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px;">
+              <sc-for list="{{ beforeNotes }}" as="it" hint-placeholder-count="3"><li class="cmp-li" style="font-size:15px; line-height:1.4; color:#12314A; font-weight:600;">{{ it }}</li></sc-for>
+            </ul>
+          </div>
+          <div style="position:relative; border:8px solid #1A1A1E; border-radius:36px; overflow:hidden; background:#FFFFFF; box-shadow:0 24px 44px -26px #12314A66; touch-action:pan-y; user-select:none;">
+            <img loading="lazy" decoding="async" src="/assets/sift/guides-hifi.webp" alt="After: hi-fi Guides tab with a definition tip, Share buttons, and a separate section for other users" style="display:block; width:100%; height:auto; aspect-ratio:393/852;" />
+            <img loading="lazy" decoding="async" src="/assets/sift/guides-midfi.webp" alt="Before: mid-fi Guides tab with a suggested guide and a list of more guides, with no share option" style="{{ cmpClip }}" />
+            <div aria-hidden="true" style="{{ cmpHandle }}">
+              <span style="position:absolute; top:0; bottom:0; left:-1px; width:2px; background:#12314A;"></span>
+              <span style="position:absolute; top:50%; left:-21px; width:42px; height:42px; margin-top:-21px; border-radius:50%; background:#12314A; color:#FFFFFF; font-size:15px; font-weight:800; line-height:42px; text-align:center; box-shadow:0 6px 16px -6px #12314A99;">&lsaquo;&rsaquo;</span>
+            </div>
+            <span aria-hidden="true" style="position:absolute; left:10px; bottom:12px; padding:5px 10px; border-radius:999px; background:#12314A; color:#FFFFFF; font-size:11px; font-weight:800; letter-spacing:0.06em; pointer-events:none;">BEFORE</span>
+            <span aria-hidden="true" style="position:absolute; right:10px; bottom:12px; padding:5px 10px; border-radius:999px; background:#8A3D6C; color:#FFFFFF; font-size:11px; font-weight:800; letter-spacing:0.06em; pointer-events:none;">AFTER</span>
+            <input type="range" min="0" max="100" step="1" value="{{ cmpPos }}" onChange="{{ onCmp }}" onInput="{{ onCmp }}" aria-label="Drag to compare the Guides tab before and after testing" style="position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize;" />
+          </div>
+          <div data-r="cmpside" style="text-align:left;">
+            <p class="mono" style="font-size:13px; letter-spacing:0.04em; text-transform:uppercase; color:#8A3D6C; margin:0 0 12px; font-weight:800;">After: hi-fi</p>
+            <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px;">
+              <sc-for list="{{ afterNotes }}" as="it" hint-placeholder-count="3"><li class="cmp-li" style="font-size:15px; line-height:1.4; color:#12314A; font-weight:600;">{{ it }}</li></sc-for>
+            </ul>
+          </div>
+        </div>
+        <p class="mono" style="text-align:center; font-size:13px; letter-spacing:0; color:#9AA4AE; margin:-18px 0 clamp(30px,4vw,42px); font-weight:600;">Drag the handle to compare</p>
+
+        <p style="font-family:'Newsreader',serif; font-size:17px; font-weight:600; letter-spacing:-0.004em; margin:0 0 8px; color:#12314A;">Fix first: the three changes we prioritized</p>
+        <div style="display:flex; flex-direction:column; border-top:1px solid #E9E9E6;">
+          <sc-for list="{{ fixes }}" as="fx" hint-placeholder-count="3">
+            <div data-r="split" style="display:grid; grid-template-columns:minmax(0,0.7fr) minmax(0,1fr) minmax(0,1fr); gap:6px clamp(16px,2.4vw,24px); padding:14px 0; border-bottom:1px solid #E9E9E6;">
+              <p style="font-size:14.5px; font-weight:700; color:#12314A; margin:0;">{{ fx.area }}</p>
+              <p style="font-size:14px; line-height:1.5; color:#5C7285; margin:0;">{{ fx.problem }}</p>
+              <p style="font-size:14px; line-height:1.5; color:#12314A; margin:0; font-weight:600;">{{ fx.change }}</p>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <!-- DESIGN DECISIONS -->
+      <section id="decisions" data-screen-label="05 Design Decisions" ref="{{ rRefDecisions }}" style="{{ rDecisions }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(44px,5vw,60px);">
+        <p style="font-size:13px; font-weight:700; letter-spacing:0.01em; color:#8A3D6C; margin:0 0 12px;">Design decisions:</p>
+        <h2 style="font-size:clamp(20px,2vw,23px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 14px; max-width:44ch;">Small choices that make a list feel trustworthy</h2>
+        <div style="display:flex; flex-direction:column; gap:clamp(34px,4.4vw,48px);">
+          <div>
+            <p style="font-family:'Newsreader',serif; font-size:17px; font-weight:600; letter-spacing:-0.004em; margin:0 0 8px; color:#12314A;">Options I considered: what should a Guide be?</p>
+            <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch;">Something Sift recommends to you, or something you make and share? I tested one direction, then switched.</p>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; max-width:640px;">
+              <div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><span class="mono" style="font-size:12px; font-weight:700; color:#12314A;">A &middot; Browse-first guides</span><span style="font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; background:#F3E6E3; color:#A4473C; white-space:nowrap;">Tested, dropped</span></div>
+                <div style="background:#F4F3EF; border-radius:10px; padding:14px 14px 0; display:flex; justify-content:center; overflow:hidden;"><img loading="lazy" decoding="async" src="/assets/sift/guides-midfi.webp" alt="Option A: the tested mid-fi Guides tab, led by app suggestions" style="display:block; width:min(190px,100%); height:auto; aspect-ratio:393/600; object-fit:cover; object-position:top; border-radius:14px 14px 0 0; box-shadow:0 0 0 6px #1B1C20;" /></div>
+                <p style="font-size:15px; line-height:1.55; color:#3F5A70; margin:0;">The tab led with app suggestions and nearby guides, with no explanation and no Share button. Guides caused trouble in 4 of 5 sessions, and people read it in four different ways, from &ldquo;a user-made list&rdquo; to &ldquo;a search page.&rdquo;</p>
+              </div>
+              <div style="background:#FFFFFF; border:2px solid #8A3D6C; border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><span class="mono" style="font-size:12px; font-weight:700; color:#12314A;">B &middot; Make-and-share guides</span><span style="font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; background:#8A3D6C; color:#FFFFFF; white-space:nowrap;">Chosen</span></div>
+                <div style="background:#F4F3EF; border-radius:10px; padding:14px 14px 0; display:flex; justify-content:center; overflow:hidden;"><img loading="lazy" decoding="async" src="/assets/sift/guides-hifi.webp" alt="Option B: the hi-fi Guides tab with a What is a guide card and Share on every guide" style="display:block; width:min(190px,100%); height:auto; aspect-ratio:393/600; object-fit:cover; object-position:top; border-radius:14px 14px 0 0; box-shadow:0 0 0 6px #1B1C20;" /></div>
+                <p style="font-size:15px; line-height:1.55; color:#3F5A70; margin:0;">A &ldquo;What&rsquo;s a guide?&rdquo; card, your own guides first with Share on each, and other people&rsquo;s guides labeled &ldquo;From people like you.&rdquo;</p>
+              </div>
+            </div>
+            <p style="font-size:15px; line-height:1.6; color:#12314A; margin:16px 0 0; max-width:68ch;"><strong style="font-weight:700;">Why B:</strong> 74% of the 57 people we surveyed found places through friends and family, so a guide should be a trusted list you can hand to a friend.</p>
+            <div style="margin:16px 0 0; max-width:68ch; background:#FFFFFF; border:1.5px dashed #D9D6CF; border-radius:12px; padding:14px 18px;">
+              <p class="mono" style="font-size:12px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#9AA4AE; margin:0 0 6px;">Tradeoff</p>
+              <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0;">We planned to rename Guides after testing. With about two weeks left, I kept the name and explained it with a subtitle and a first-use card, putting structure and sharing first. The name could still confuse someone who skips the card.</p>
+            </div>
+            <figure style="margin:clamp(22px,3vw,30px) 0 0; max-width:68ch; border-left:3px solid #8A3D6C; padding:2px 0 2px 18px;">
+              <blockquote style="margin:0; font-family:'Newsreader',serif; font-size:24px; font-style:italic; line-height:1.35; color:#12314A;">&ldquo;It feels like a completed app.&rdquo;</blockquote>
+              <figcaption style="font-size:13px; color:#9AA4AE; margin-top:6px;">Industry judge</figcaption>
+            </figure>
+          </div>
+          <div>
+            <p style="font-family:'Newsreader',serif; font-size:17px; font-weight:600; letter-spacing:-0.004em; margin:0 0 8px; color:#12314A;">From sketch to hi-fi</p>
+            <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch;">My List began on paper and made its way into mid-fi. The structure worked well; the changes were all about clarity: one save icon, proof on every card, and color that signals &ldquo;safe&rdquo; instantly.</p>
+            <div data-r="three" style="display:grid; grid-template-columns:repeat(3,226px); justify-content:center; gap:20px 40px; align-items:start;">
+              <sc-for list="{{ evolution }}" as="ev" hint-placeholder-count="3">
+                <figure style="margin:0;">
+                  <div style="{{ ev.frame }}">
+                    <img loading="lazy" decoding="async" src="{{ ev.src }}" alt="{{ ev.alt }}" style="display:block; width:100%; height:auto; aspect-ratio:393/852; object-fit:{{ ev.fit }}; object-position:top;" />
+                  </div>
+                  <figcaption class="mono" style="text-align:center; font-size:13px; letter-spacing:0; color:#9AA4AE; margin:14px 0 0; font-weight:600;">{{ ev.caption }}</figcaption>
+                </figure>
+              </sc-for>
+            </div>
+          </div>
+          <div>
+            <p style="font-family:'Newsreader',serif; font-size:17px; font-weight:600; letter-spacing:-0.004em; margin:0 0 8px; color:#12314A;">Safety rated apart from taste</p>
+            <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch;">Apps such as Beli rank places by personal taste. Been rates safety separately from the 1&ndash;10 taste score, so a place can be both delicious and risky for people like you.</p>
+          </div>
+          <div>
+            <p style="font-family:'Newsreader',serif; font-size:17px; font-weight:600; letter-spacing:-0.004em; margin:0 0 8px; color:#12314A;">A palette people can trust at a glance</p>
+            <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch;">I was responsible for choosing Sift&rsquo;s color palette. Forest green stands for &ldquo;safe&rdquo; and active states, berry marks user actions like Save and Share, and soft creams add warmth to the design.</p>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:12px;">
+              <sc-for list="{{ palette }}" as="pc" hint-placeholder-count="5">
+                <div>
+                  <div style="height:64px; border-radius:10px; background:{{ pc.hex }}; border:1px solid #0000000F;"></div>
+                  <p style="font-size:13.5px; font-weight:700; color:#12314A; margin:8px 0 2px;">{{ pc.name }}</p>
+                  <p class="mono" style="font-size:12.5px; color:#9AA4AE; margin:0; font-weight:600;">{{ pc.hex }}</p>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REFLECTION -->
+      <section id="reflection" data-screen-label="06 Reflection" ref="{{ rRefReflection }}" style="{{ rReflection }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(44px,5vw,60px);">
+        <p style="font-size:13px; font-weight:700; letter-spacing:0.01em; color:#8A3D6C; margin:0 0 12px;">Reflection:</p>
+        <h2 style="font-size:clamp(20px,2vw,23px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 14px; max-width:44ch;">What I learned, and what&rsquo;s next</h2>
+        <div style="display:flex; flex-direction:column; border-top:1px solid #E9E9E6; margin-bottom:clamp(24px,3vw,32px);">
+          <sc-for list="{{ takeaways }}" as="t" hint-placeholder-count="3">
+            <div style="display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 18px; padding:18px 0; border-bottom:1px solid #E9E9E6;">
+              <span class="mono" style="font-size:12px; letter-spacing:0.1em; color:#8A3D6C; padding-top:5px;">{{ t.n }}</span>
+              <div>
+                <p style="font-family:'Newsreader',serif; font-size:16.5px; font-weight:600; letter-spacing:-0.004em; margin:0 0 6px;">{{ t.title }}</p>
+                <p style="font-size:14.5px; line-height:1.6; color:#3F5A70; margin:0; max-width:68ch;">{{ t.body }}</p>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <p class="mono" style="font-size:13.5px; letter-spacing:0; color:#9AA4AE; margin:0 0 10px; font-weight:600;">Next steps</p>
+        <ul style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6px;">
+          <sc-for list="{{ nextSteps }}" as="x" hint-placeholder-count="3"><li style="font-size:14.5px; line-height:1.55; color:#3F5A70;">{{ x }}</li></sc-for>
+        </ul>
+
+        <div id="thanks" style="scroll-margin-top:32px; margin-top:clamp(32px,4vw,48px); padding-top:clamp(24px,3vw,32px); border-top:1px solid #E9E9E6; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:clamp(20px,3vw,36px); align-items:center;">
+          <figure style="margin:0;">
+            <img src="/assets/sift/team-best-overall.webp" alt="The Sift team holding their Best Overall certificates at the Design Interactive Fall 2026 showcase" loading="lazy" decoding="async" style="display:block; width:100%; height:auto; aspect-ratio:3/4; object-fit:cover; border-radius:12px;" />
+            <figcaption style="font-size:12px; line-height:1.5; color:#9AA4AE; margin-top:10px;">Best Overall, Design Interactive Fall 2026 cohort</figcaption>
+          </figure>
+          <div>
+            <p class="mono" style="font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:#8A3D6C; margin:0 0 10px; font-weight:700;">Thank you</p>
+            <p style="font-family:'Newsreader',serif; font-size:24px; font-weight:600; letter-spacing:-0.008em; line-height:1.25; margin:0 0 16px;">To the people who made Sift</p>
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div><p style="font-size:16px; font-weight:700; color:#12314A; margin:0 0 4px;">My design lead, Tenzin Choezin</p><p style="font-size:16px; line-height:1.6; color:#3F5A70; margin:0;">Thank you for leading us and being a reliable listening ear with constructive criticism.</p></div>
+              <div><p style="font-size:16px; font-weight:700; color:#12314A; margin:0 0 4px;">My teammates, Ethan Nguyen, Cassandra Lee, and Naomi Petersen</p><p style="font-size:16px; line-height:1.6; color:#3F5A70; margin:0;">Thank you all for your contributions. This process wouldn&rsquo;t have been the same without you.</p></div>
+              <div><p style="font-size:16px; font-weight:700; color:#12314A; margin:0 0 4px;">Our industry mentor, Anna Marrero</p><p style="font-size:16px; line-height:1.6; color:#3F5A70; margin:0;">Thank you for always hearing out our dilemmas and worries and responding with guidance and care. I learned so much from our discussions, and you were a huge role model to us.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div style="max-width:860px; padding-top:clamp(22px,3vw,32px); border-top:1px solid #E9E9E6; display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+        <a href="/" style="background:#12314A; color:#F4FAFD; padding:14px 22px; border:2px solid #12314A; border-radius:6px; text-decoration:none; font-weight:600; font-size:14.5px; line-height:1; white-space:nowrap; display:inline-flex; align-items:center;">&larr; Back to portfolio</a>
+        <a href="/triceratops" style="background:#8A3D6C; color:#FFFFFF; padding:14px 22px; border:2px solid #8A3D6C; border-radius:6px; text-decoration:none; font-weight:600; font-size:14.5px; line-height:1; white-space:nowrap; display:inline-flex; align-items:center;">Next case study &rarr;</a>
+        <a href="mailto:lsawang@ucdavis.edu" style="border:2px solid #12314A; color:#12314A; padding:14px 22px; border-radius:6px; text-decoration:none; font-weight:600; font-size:14.5px; line-height:1; white-space:nowrap; display:inline-flex; align-items:center;">Get in touch</a>
+      </div>
+
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { active: 'problem', revealed: {}, tabs: {}, cmp: 50 };
+
+  _revealRefs = {};
+  _revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const key = entry.target.dataset.revealKey;
+        this.setState((s) => ({ revealed: { ...s.revealed, [key]: true } }));
+        this._revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  revealStyle(key) {
+    const on = this.state.revealed[key];
+    return 'opacity:' + (on ? 1 : 0) + '; transform:' + (on ? 'translateY(0)' : 'translateY(14px)') + '; transition:opacity 0.45s cubic-bezier(0.2,0.7,0.2,1), transform 0.5s cubic-bezier(0.2,0.7,0.2,1);';
+  }
+
+  setRevealRef(key) {
+    return (el) => {
+      if (el && this._revealObserver && !this._revealRefs[key]) {
+        this._revealRefs[key] = el;
+        el.dataset.revealKey = key;
+        this._revealObserver.observe(el);
+      }
+    };
+  }
+
+  setTab(key, i) { this.setState((st) => ({ tabs: { ...st.tabs, [key]: i } })); }
+
+  // One phone with leader-line callouts. Each callout: [side 'L'|'R', x%, y%, label]; the screen is 254px wide inside a 270px frame.
+  phoneFig(key, screens, dot) {
+    const lab = 'flex:0 0 150px; font-size:14px; line-height:1.3; font-weight:600; color:#12314A;';
+    return screens.map((sc, i) => ({ ...sc, callouts: sc.callouts.map(([side, x, y, text]) => (i === 0
+      ? { text, dot, style: 'position:absolute; top:' + y + '%; transform:translateY(-50%); left:-172px; right:' + (100 - x) + '%; display:flex; align-items:center; gap:8px;', labelStyle: lab + ' text-align:right;' }
+      : { text, dot, style: 'position:absolute; top:' + y + '%; transform:translateY(-50%); left:' + x + '%; right:-172px; display:flex; flex-direction:row-reverse; align-items:center; gap:8px;', labelStyle: lab + ' text-align:left;' })) }));
+  }
+
+  getRail() {
+    return [['problem', 'Problem'], ['solution', 'Solution'], ['research', 'Research'], ['testing', 'Testing'], ['decisions', 'Design Decisions'], ['reflection', 'Reflection']];
+  }
+
+  componentDidMount() {
+    this.ids = this.getRail().map(([id]) => id);
+    this._tick = () => {
+      this._raf = 0;
+      let cur = null;
+      for (const id of this.ids) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const r = el.getBoundingClientRect();
+        if (r.top <= 120 && r.bottom > 120) { cur = id; break; }
+        if (r.top <= 120 && r.bottom > 0) cur = id;
+      }
+      if (!cur) cur = this.ids[0];
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      if (!this._progEls) this._progEls = [...document.querySelectorAll('[data-progress]')];
+      if (p !== this._lastP) {
+        this._lastP = p;
+        this._progEls.forEach((el) => { el.style.transform = 'scaleY(' + p + ')'; });
+      }
+      if (cur !== this.state.active) this.setState({ active: cur });
+    };
+    this.onScroll = () => { if (!this._raf) this._raf = requestAnimationFrame(this._tick); };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onScroll);
+    window.addEventListener('load', this.onScroll);
+    this.settleTimers = [300, 800, 1500, 3000].map(ms => setTimeout(this.onScroll, ms));
+    if (window.ResizeObserver) { this.ro = new ResizeObserver(() => this.onScroll()); this.ro.observe(document.body); }
+    this.onScroll();
+  }
+
+  componentWillUnmount() {
+    if (this._revealObserver) this._revealObserver.disconnect();
+    if (this._raf) cancelAnimationFrame(this._raf);
+    (this.settleTimers || []).forEach(clearTimeout);
+    if (this.ro) this.ro.disconnect();
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('resize', this.onScroll);
+    window.removeEventListener('load', this.onScroll);
+  }
+
+  jumpToSection(e, id) {
+    if (e && e.preventDefault) e.preventDefault();
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 24, behavior: 'smooth' });
+  }
+
+  renderVals() {
+    const divider = 'border-left:1px solid #E4E6E2; padding-left:clamp(18px,2.6vw,28px);';
+    const BEFORE = { tagBg: '#F6E9E9', tagFg: '#8A3B3B', pinBg: '#B5483E' }, AFTER = { tagBg: '#F6ECF2', tagFg: '#6E2F55', pinBg: '#8A3D6C' };
+    const PH = '393/852';
+    const PHONE = 'border:8px solid #1A1A1E; border-radius:34px; overflow:hidden; background:#FFFFFF; box-shadow:0 24px 44px -26px #12314A66;', SKETCH = 'border:8px solid #FFFFFF; outline:1.5px solid #E4E6E2; border-radius:20px; overflow:hidden; background:#FFFFFF; box-shadow:0 24px 44px -30px #12314A40;';
+    return {
+      rProblem: this.revealStyle('problem'), rRefProblem: this.setRevealRef('problem'),
+      rSolution: this.revealStyle('solution'), rRefSolution: this.setRevealRef('solution'),
+      rResearch: this.revealStyle('research'), rRefResearch: this.setRevealRef('research'),
+      rTesting: this.revealStyle('testing'), rRefTesting: this.setRevealRef('testing'),
+      rDecisions: this.revealStyle('decisions'), rRefDecisions: this.setRevealRef('decisions'),
+      rReflection: this.revealStyle('reflection'), rRefReflection: this.setRevealRef('reflection'),
+      nav: this.getRail().map(([id, label]) => ({
+        href: '#' + id, label,
+        onClick: (e) => this.jumpToSection(e, id),
+        style: { fontSize: '14px', textDecoration: 'none', transition: 'color 0.2s ease', color: this.state.active === id ? '#12314A' : '#7C8894', fontWeight: this.state.active === id ? 600 : 400 },
+      })),
+      details: [
+        { label: 'My Role', value: 'Product Designer' },
+        { label: 'Timeline', value: '8 weeks, Oct \u2013 Dec 2026' },
+        { label: 'Team', value: '1 design lead, 4 product designers, 1 industry mentor' },
+        { label: 'Tools', value: 'Figma, FigJam' },
+      ],
+      glance: [
+        { title: 'The problem', body: 'Food apps use dietary requirements as a superficial filter, so people with restrictions spend hours researching or only go to the same few places.' },
+        { title: 'What I did', body: 'Designed My List (Saved, Been, and Guides), created the color scheme, and turned our usability testing into a checklist.' },
+        { title: 'Where it stands', body: 'A hi-fi prototype, presented at the end of the Design Interactive cohort, where it won Best Overall.' },
+      ].map((g, i) => ({ ...g, style: i ? divider : '' })),
+      stats: [
+        { value: '57', label: 'survey responses' },
+        { value: '9', label: 'interviews over 2 rounds' },
+        { value: '6', label: 'usability test participants' },
+        { value: '4.25', label: 'average trust in Sift\u2019s dietary info, out of 5' },
+      ],
+      problemStats: [
+        { value: '61%', label: 'have at least one dietary need' },
+        { value: '56%', label: 'say full ingredient lists are often missing' },
+        { value: '38% vs. 14%', label: 'stick to places they know, with vs. without a need' },
+      ],
+      savedFigs: this.phoneFig('saved', [
+        { src: '/assets/sift/save-toast.webp', ratio: PH, caption: 'Restaurant page, right after saving', alt: 'Restaurant page after saving: a toast reads Saved to My List, with an Add to guide button',
+          callouts: [['L', 5.5, 58.7, 'Saved state on the button'], ['L', 4.5, 92.5, 'A toast says where it went, with Add to guide']] },
+        { src: '/assets/sift/saved-hifi.webp', ratio: '876/1920', caption: 'My List › Saved', alt: 'My List, Saved tab: restriction filter chips and saved restaurants, each with a bookmark',
+          callouts: [['R', 93, 31.8, 'Filter by restriction'], ['R', 92, 40.2, 'One save icon, everywhere']] },
+      ], '#8A3D6C'),
+      beenFigs: this.phoneFig('been', [
+        { src: '/assets/sift/been-step1.webp', ratio: PH, caption: 'Add to Been, step 1 of 2 (mid-fi)', alt: 'Add to Been, step 1: How was it, did it feel safe for each restriction, and optional notes and photos',
+          callouts: [['L', 6.5, 34.5, 'Quick gut check'], ['L', 2.5, 52.8, 'Felt safe? Asked per restriction'], ['L', 5, 83, 'Optional notes and photos']] },
+        { src: '/assets/sift/been-step2.webp', ratio: PH, caption: 'Add to Been, step 2 of 2 (mid-fi)', alt: 'Add to Been, step 2: taste slider, safety summary, and where the place lands in your ranked list',
+          callouts: [['R', 88, 23.5, 'Taste, from 1 to 10'], ['R', 90.5, 37.8, 'Safety kept apart from taste'], ['R', 95, 66.2, 'Drag to rank it']] },
+      ], '#8A3D6C'),
+      guideFigs: this.phoneFig('guides', [
+        { src: '/assets/sift/guide-detail.webp', ratio: PH, caption: 'What a friend sees when you share', alt: 'Gluten-free in Davis guide: cover photo, description, Matches your profile tag, and a numbered list of spots',
+          callouts: [['L', 6, 19.4, 'List or map'], ['L', 6, 51, 'Fits your restrictions?'], ['L', 6, 61.2, 'Each spot keeps its proof']] },
+        { src: '/assets/sift/guides-hifi.webp', ratio: PH, caption: 'My List › Guides', alt: 'My List, Guides tab: a What is a guide tip, your guides with Share buttons, and guides from people like you',
+          callouts: [['R', 94, 31, 'Explains what a guide is'], ['R', 91.6, 58.2, 'Share on every guide'], ['R', 95, 88.5, 'Other people’s guides, kept separate']] },
+      ], '#8A3D6C'),
+      researchStats: [
+        { value: '57', label: 'survey responses' },
+        { value: '9', label: 'interviews, 6 with a restriction' },
+        { value: '8+', label: 'apps compared, from Yelp to HappyCow' },
+      ],
+      insights: [
+        { n: '01', title: 'Ingredient and allergen info is missing', evidence: [{ v: '56%', t: 'of survey respondents say full ingredient lists are missing.' }, { v: '4 of 9', t: 'interviewees say allergen info is missing or unclear.' }] },
+        { n: '02', title: 'People are the trusted source', evidence: [{ v: '74%', t: 'find places through friends or family.' }, { v: '5 of 6', t: 'interviewees with a restriction ask staff before ordering.' }] },
+        { n: '03', title: 'Dietary needs make eating out feel limited', evidence: [{ v: '38%', t: 'with a need stick to places they know, vs. 14% without.' }, { v: '6 of 6', t: 'interviewees with a restriction avoid at least one cuisine or place.' }] },
+      ],
+      quotes: [
+        { text: 'I\u2019d like to have more recommendations tailored to me, so I wouldn\u2019t need to search them on TikTok.', who: 'Interviewee with nut and fruit allergies' },
+        { text: 'If people have deadly allergies, it would be hard to trust an app based on just randoms.', who: 'Usability test participant' },
+      ],
+      testStats: [
+        { value: '4.1 / 5', label: 'average ease of finding things' },
+        { value: '4.25 / 5', label: 'average trust in dietary info' },
+        { value: '4 of 5', label: 'sessions struggled with Guides' },
+      ],
+      guideGuesses: [
+        'A user-created list, such as \u201cDavis Guide\u201d',
+        'Their own creation',
+        'Automatic suggestions based on preferences',
+        'A search results page',
+      ],
+      beforeNotes: ['App suggestions came first, so Guides read as auto-made lists', 'Albums inside albums', 'No visible Share'],
+      afterNotes: ['Defined right on the screen', 'Share on every guide', 'Your guides first, then other people’s'],
+      cmpPos: this.state.cmp,
+      onCmp: (e) => { const v = Number(e.target.value); if (v !== this.state.cmp) this.setState({ cmp: v }); },
+      cmpClip: 'position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; clip-path:inset(0 ' + (100 - this.state.cmp) + '% 0 0);',
+      cmpHandle: 'position:absolute; top:0; bottom:0; left:' + this.state.cmp + '%; pointer-events:none;',
+      fixes: [
+        { area: 'My List: Guides', problem: 'Not easy to discover, and people weren\u2019t sure what a guide was or how to share one.', change: 'Define it, give it a clear name and a visible Share option, and simplify the navigation.' },
+        { area: 'Saved and Been', problem: 'Heart vs. save vs. Been was confusing, and the Add button was hard to see.', change: 'One Save button, quick-save on cards, and an easier-to-find Add button.' },
+        { area: 'Restaurant page', problem: 'Users couldn\u2019t tell which dishes were safe.', change: 'Dish-level food information and photos.' },
+      ],
+      evolution: [
+        { src: '/assets/sift/sketch-crop.webp', frame: SKETCH, fit: 'contain', ratio: '414/648', alt: 'Pencil sketches of My List, Been and reviews, and Guides', caption: 'Sketch' },
+        { src: '/assets/sift/saved-midfi.webp', frame: PHONE, fit: 'cover', ratio: PH, alt: 'Mid-fi Saved tab in grayscale', caption: 'Mid-fi' },
+        { src: '/assets/sift/saved-hifi.webp', frame: PHONE, fit: 'cover', ratio: '876/1920', alt: 'Hi-fi Saved tab with green tabs and restaurant logos', caption: 'Hi-fi' },
+      ],
+      palette: [
+        { name: 'Berry', hex: '#8A3D6C' },
+        { name: 'Forest Green', hex: '#457F4F' },
+        { name: 'Muted Pink', hex: '#BA81A4' },
+        { name: 'Muted Green', hex: '#C0D8C4' },
+        { name: 'Pastel Cream', hex: '#FDE3D3' },
+      ],
+      takeaways: [
+        { n: '01', title: 'Test the names, not just the screens.', body: 'Guides worked as a layout, but the term meant four different things to four people. Labels should be tested just like flows.' },
+        { n: '02', title: 'Trust is designed in the details.', body: 'Tags, sources, and a clear saved state did more for credibility than any single element. Every card needed proof.' },
+        { n: '03', title: 'Five designers, one product.', body: 'Owning one area meant making sure my patterns matched my teammates\u2019, so My List felt like part of the same app.' },
+      ],
+      nextSteps: [
+        'Bring Been and the review flow to hi-fi.',
+        'Add dish-level safety labels to the restaurant page.',
+        'Test the hi-fi Guides: ask people with restrictions to make a guide and send it to a friend without hints, then compare against the 4 of 5 mid-fi sessions that struggled.',
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Lisa Wang — Portfolio
 
-Design reference bundle for the portfolio site. Everything here is self-contained: open `index.html` (or `Portfolio.dc.html`) in a browser over a local server and the whole site runs — home, About, Content, Pinboard, and both case studies.
+Design reference bundle for the portfolio site. Everything here is self-contained: open `index.html` in a browser over a local server and the whole site runs — home, About, Content, Pinboard, and all three case studies.
 
 ## What these files are
 
@@ -22,7 +22,7 @@ python3 -m http.server 8000
 
 1. Create a repo and push the contents of this `site/` folder to the repo root.
 2. Settings → Pages → Source: *Deploy from a branch*, branch `main`, folder `/ (root)`.
-3. `index.html` redirects to `Portfolio.dc.html`.
+3. `index.html` is the portfolio home page itself.
 
 `.nojekyll` is already included — keep it, or GitHub Pages will skip `.image-slots.state.json` and every slot-based image will disappear.
 
@@ -30,10 +30,10 @@ python3 -m http.server 8000
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Redirect into the portfolio |
-| `Portfolio.dc.html` | Home, Works, Content, About, Pinboard (single-page, view-switched) |
+| `index.html` | Home, Works, Content, About, Pinboard (single-page, view-switched) |
 | `Triceratops Case Study.dc.html` | Triceratops case study |
 | `CycleFind Case Study.dc.html` | CycleFind case study |
+| `Harmonize Case Study.dc.html` | Harmonize case study |
 | `support.js` | Runtime that renders the `.dc.html` templates |
 | `image-slot.js` | `<image-slot>` web component (drag-and-drop image placeholders) |
 | `.image-slots.state.json` | **Required.** Holds the images dropped into every `<image-slot>` as base64 data URLs — experience logos, travel photos, Terrain Park carousel, EKHO/TikTok reel stills, CycleFind showcase. Without it those slots render empty. |
@@ -51,7 +51,7 @@ Each `.dc.html` has three parts:
 
 All content lives in `renderVals()`: `projects`, `experience`, `travels`, `dances`, `bands` (Pinboard), `contentStats`, `ekhoTop`, `bpClips`, `fvPlan`, `tickets`, `carousel`. When porting, those arrays are your data model.
 
-## Views (Portfolio.dc.html)
+## Views (index.html)
 
 One page, five views toggled by state — `isHomeView`, `isAboutView`, `isContentView`, `isGraphicsView`, `isProjectView`.
 
@@ -87,6 +87,7 @@ One page, five views toggled by state — `isHomeView`, `isAboutView`, `isConten
 | Line | `#E6E9EC` | Card borders, dividers |
 | Triceratops | `#2F6B4A` | Case study accent |
 | CycleFind | `#7A1E3A` | Case study accent |
+| Harmonize | `#3B2352` | Case study accent |
 
 ### Type
 

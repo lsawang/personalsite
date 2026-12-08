@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/support.js"></script>
+<link rel="stylesheet" href="/assets/enhance.css">
+<script src="/assets/enhance.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Mulish:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet"/>
+<style>
+  body { margin: 0; background: #FCFCFB; }
+  * { box-sizing: border-box; }
+  a { color: #3B2352; }
+  a:hover { color: #12314A; }
+  img, video, iframe { max-width: 100%; }
+  .mono { font-family:'Mulish',sans-serif; font-weight:700; }
+  h1, h2, h3, h4 { text-wrap: pretty; }
+  h1, h2 { font-family:'Newsreader',serif; font-weight:700; }
+  p, li, figcaption, blockquote { text-wrap: pretty; }
+  @media (max-width: 860px) {
+    [data-r="casenav"] { position: static !important; flex: 1 1 100% !important; min-width: 0 !important; padding-bottom: 0 !important; padding-right: clamp(20px,4.5vw,80px) !important; }
+    [data-r="casenav"] nav { display: none !important; }
+    [data-r="casenav"] > a { margin-bottom: 0 !important; }
+    main { padding-left: clamp(20px,4.5vw,64px) !important; }
+  }
+  .raillink { background:none; border:none; padding:0; font:inherit; cursor:pointer; text-align:left; }
+</style>
+</helmet>
+<div style="font-family:'Mulish',sans-serif; background:#FCFCFB; color:#12314A; min-height:100vh;">
+  <div style="display:flex; flex-wrap:wrap; max-width:1200px; margin:0 auto; padding:0 clamp(0px,2vw,24px); align-items:flex-start;">
+
+    <aside data-r="casenav" style="position:sticky; top:0; align-self:flex-start; flex:0 0 240px; min-width:150px; padding:clamp(28px,4vw,52px) 24px 40px clamp(20px,2.5vw,32px);">
+      <a href="/" style="display:block; font-size:14.5px; color:#9AA4AE; text-decoration:none; margin-bottom:34px;" style-hover="color:#12314A;">&larr; Home</a>
+      <div style="position:relative; padding-left:18px;">
+        <span style="position:absolute; left:0; top:4px; bottom:4px; width:2px; background:#E9E9E6;"></span>
+        <span data-progress="y" style="position:absolute; left:0; top:4px; bottom:4px; width:2px; background:#3B2352; transform-origin:50% 0; transform:scaleY(0); will-change:transform;"></span>
+        <nav style="display:flex; flex-direction:column; gap:11px; align-items:flex-start;">
+        <sc-for list="{{ railItems }}" as="r" hint-placeholder-count="6">
+          <button class="raillink" onClick="{{ r.onClick }}" style="{{ r.style }}" style-hover="color:#12314A;">{{ r.label }}</button>
+        </sc-for>
+      </nav>
+      </div>
+    </aside>
+
+    <main style="flex:1 1 min(100%, 520px); min-width:0; max-width:900px; padding:clamp(28px,4vw,52px) clamp(20px,2.4vw,24px) clamp(80px,10vw,130px) 0;">
+
+      <section id="hero" data-screen-label="00 Hero" style="scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(44px,5.5vw,68px);">
+        <p style="font-size:14px; font-weight:500; color:#6B7A88; margin:0 0 18px;">Case Study 03</p>
+        <h1 style="font-size:clamp(28px,3.8vw,42px); font-weight:600; letter-spacing:-0.012em; line-height:1.08; margin:0 0 22px; max-width:22ch;">Building a place for musicians to connect and be heard</h1>
+        <p style="font-family:'Newsreader',serif; font-weight:600; font-size:clamp(18px,1.9vw,23px); line-height:1.35; letter-spacing:-0.004em; margin:0 0 22px; max-width:44ch;">Harmonize: helping student musicians find honest feedback and real collaborators, not just likes.</p>
+        <p style="font-size:16px; line-height:1.6; color:#3F5A70; margin:0 0 clamp(30px,4vw,42px); max-width:68ch;">A platform where musicians can share unfinished work, get feedback they can actually use, and find people to make music with.</p>
+
+        <div style="display:flex; flex-wrap:wrap; gap:22px clamp(40px,7vw,80px); padding:22px 0; border-top:1px solid #E9E9E6; border-bottom:1px solid #E9E9E6; margin-bottom:clamp(30px,4vw,44px);">
+          <sc-for list="{{ details }}" as="d" hint-placeholder-count="4">
+            <div>
+              <p class="mono" style="font-size:13.5px; letter-spacing:0; color:#9AA4AE; margin:0 0 8px; font-weight:600;">{{ d.label }}</p>
+              <p style="font-size:14.5px; line-height:1.5; margin:0; font-weight:600;">{{ d.value }}</p>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="width:100%; max-width:1000px; border:1.5px solid #E4E6E2; border-radius:10px; overflow:hidden; background:#F7F0E4; box-shadow:0 22px 44px -26px #12314A44;">
+          <img src="/assets/harmonize-cover.png" alt="Harmonize cover: profile, sign-in, and open calls screens" style="display:block; width:100%; height:auto; aspect-ratio:1713/1130; object-fit:cover; background:#F7F0E4;" />
+        </div>
+      </section>
+
+      <section id="problem" data-screen-label="01 Problem" ref="{{ rRefProblem }}" style="{{ rProblem }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(48px,5.5vw,68px);">
+        <p style="font-family:'Mulish',sans-serif; font-style:normal; font-size:13px; font-weight:700; letter-spacing:0.01em; color:#3B2352; margin:0 0 12px;">The problem:</p>
+        <h2 style="font-size:clamp(21px,2.4vw,26px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 14px; max-width:44ch;">College musicians make music, but have no good way to get honest feedback on it.</h2>
+        <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 12px; max-width:68ch;">I interviewed 5 student musicians. To get feedback, most send tracks to friends or post on Discord and wait.</p>
+        <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch;">Those channels weren&rsquo;t built for feedback:</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin:0 0 clamp(34px,4.4vw,50px);"><span style="font-size:13.5px; font-weight:600; color:#3B2352; background:#F3ECF5; border:1px solid #E4D8EA; border-radius:999px; padding:7px 14px;">File size limits</span><span style="font-size:13.5px; font-weight:600; color:#3B2352; background:#F3ECF5; border:1px solid #E4D8EA; border-radius:999px; padding:7px 14px;">Vague reactions (&ldquo;it&rsquo;s good&rdquo;)</span><span style="font-size:13.5px; font-weight:600; color:#3B2352; background:#F3ECF5; border:1px solid #E4D8EA; border-radius:999px; padding:7px 14px;">No way to judge a reviewer</span></div>
+        <blockquote style="margin:0; padding:0;">
+          <p style="font-family:'Newsreader',serif; font-size:clamp(19px,2.2vw,24px); font-weight:600; letter-spacing:-0.004em; line-height:1.28; margin:0; max-width:40ch;">How might I build a platform where musicians can share unfinished work, <span style="color:#3B2352;">get feedback they can actually use, and find people to make music with?</span></p>
+        </blockquote>
+      </section>
+
+      <section id="research" data-screen-label="02 Research" ref="{{ rRefResearch }}" style="{{ rResearch }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(48px,5.5vw,68px);">
+        <p style="font-family:'Mulish',sans-serif; font-style:normal; font-size:13px; font-weight:700; letter-spacing:0.01em; color:#3B2352; margin:0 0 12px;">Research:</p>
+        <h2 style="font-size:clamp(21px,2.4vw,26px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 14px; max-width:44ch;">Three patterns kept surfacing.</h2>
+        <div style="display:flex; flex-direction:column; margin-bottom:clamp(30px,4vw,44px);">
+          <sc-for list="{{ patterns }}" as="f" hint-placeholder-count="3">
+            <div style="display:grid; grid-template-columns:auto 1fr; gap:6px clamp(20px,3vw,34px); padding:20px 0; border-top:1px solid #E9E9E6;">
+              <span style="font-family:'Newsreader',serif; font-size:17px; color:#C96A43; font-weight:500; padding-top:2px;">{{ f.n }}</span>
+              <div>
+                <p style="font-family:'Newsreader',serif; font-size:17px; font-weight:600; letter-spacing:-0.004em; margin:0 0 6px;">{{ f.title }}</p>
+                <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0; max-width:76ch;">{{ f.body }}</p>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <blockquote style="margin:0 0 clamp(30px,4vw,44px); padding:0;">
+          <p style="font-family:'Newsreader',serif; font-size:clamp(17px,2vw,21px); font-weight:500; line-height:1.5; color:#12314A; margin:0; max-width:44ch;">&ldquo;Feedback will only be good if somebody tells you why.&rdquo;</p>
+        </blockquote>
+        <figure style="margin:0;">
+          <div style="border:1.5px solid #E4E6E2; border-radius:12px; max-width:560px; overflow:hidden; background:#F2FAFA;">
+            <img loading="lazy" decoding="async" src="/assets/hz-affinity.png" alt="Affinity map grouping interview notes into five themes" style="display:block; width:100%; height:auto;" />
+          </div>
+          <figcaption class="mono" style="font-size:13.5px; letter-spacing:0; color:#9AA4AE; margin:12px 0 0; font-weight:400;">Affinity map</figcaption>
+        </figure>
+      </section>
+
+      <section id="landscape" data-screen-label="03 Landscape" ref="{{ rRefLandscape }}" style="{{ rLandscape }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(48px,5.5vw,68px);">
+        <p style="font-family:'Mulish',sans-serif; font-style:normal; font-size:13px; font-weight:700; letter-spacing:0.01em; color:#3B2352; margin:0 0 12px;">Where the gap is:</p>
+        <h2 style="font-size:clamp(21px,2.4vw,26px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 14px; max-width:44ch;">Existing apps help musicians create or connect, but not improve.</h2>
+        <div style="max-width:640px; margin:0; border-bottom:1px solid #E9E9E6;">
+          <div style="display:grid; grid-template-columns:110px 1fr; gap:16px; padding:14px 0; border-top:1px solid #E9E9E6;"><span style="font-size:14.5px; font-weight:700; color:#12314A;">Vampr</span><span style="font-size:14.5px; line-height:1.6; color:#3F5A70;">Swipe-and-match networking for musicians.</span></div>
+          <div style="display:grid; grid-template-columns:110px 1fr; gap:16px; padding:14px 0; border-top:1px solid #E9E9E6;"><span style="font-size:14.5px; font-weight:700; color:#12314A;">BandLab</span><span style="font-size:14.5px; line-height:1.6; color:#3F5A70;">Free creation tools for people who know what they&rsquo;re making.</span></div>
+          <div style="display:grid; grid-template-columns:110px 1fr; gap:16px; padding:14px 0; border-top:1px solid #E9E9E6;"><span style="font-size:14.5px; font-weight:700; color:#12314A;"><span style="color:#3B2352;">Harmonize</span></span><span style="font-size:14.5px; line-height:1.6; color:#3F5A70;"><strong style="font-weight:600; color:#12314A;">A free place to get work critiqued and reviewed.</strong></span></div>
+        </div>
+      </section>
+
+      <section id="decisions" data-screen-label="04 Design Decisions" ref="{{ rRefDecisions }}" style="{{ rDecisions }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(48px,5.5vw,68px);">
+        <p style="font-family:'Mulish',sans-serif; font-style:normal; font-size:13px; font-weight:700; letter-spacing:0.01em; color:#3B2352; margin:0 0 12px;">Design decisions:</p>
+        <h2 style="font-size:clamp(21px,2.4vw,26px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 14px; max-width:44ch;">I built the app around four core features, each rooted in what I heard.</h2>
+        <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px clamp(24px,4vw,44px); border-top:1px solid #E9E9E6; padding-top:20px; margin-bottom:clamp(34px,4.4vw,50px); max-width:760px;">
+          <sc-for list="{{ flows }}" as="f" hint-placeholder-count="4">
+            <div style="padding-bottom:20px;">
+              <p class="mono" style="font-size:13.5px; letter-spacing:0; color:#C96A43; margin:0 0 9px; font-weight:700;">{{ f.eyebrow }}</p>
+              <p style="font-size:14.5px; line-height:1.65; color:#3F5A70; margin:0;">{{ f.body }}</p>
+            </div>
+          </sc-for>
+        </div>
+        <figure style="margin:0;">
+          <div style="border:1.5px solid #E4E6E2; border-radius:12px; max-width:520px; overflow:hidden; background:#3D3D3D;">
+            <img loading="lazy" decoding="async" src="/assets/hz-wires-core.png" alt="Greyscale mid-fi wireframes for profile setup, open calls, challenges, feed, and profile" style="display:block; width:100%; height:auto;" />
+          </div>
+          <figcaption style="font-size:13.5px; line-height:1.6; color:#5C7285; margin:12px 0 0; max-width:60ch;">Mid-fi first, so I could judge navigation before visuals influenced feedback.</figcaption>
+        </figure>
+      </section>
+
+      <section id="testing" data-screen-label="05 Testing" ref="{{ rRefTesting }}" style="{{ rTesting }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(48px,5.5vw,68px);">
+        <p style="font-family:'Mulish',sans-serif; font-style:normal; font-size:13px; font-weight:700; letter-spacing:0.01em; color:#3B2352; margin:0 0 12px;">What testing changed:</p>
+        <h2 style="font-size:clamp(21px,2.4vw,26px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 14px; max-width:44ch;">My testers didn&rsquo;t use the app the way I expected.</h2>
+        <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 clamp(26px,3.4vw,38px); max-width:68ch;">I tested with two people. The TikTok-style feed made the app easy to pick up, but <strong style="font-weight:600; color:#12314A;">it read as just another social app</strong>, and the features that make Harmonize different went unnoticed.</p>
+        <div style="display:flex; flex-direction:column;">
+          <sc-for list="{{ findings }}" as="f" hint-placeholder-count="3">
+            <div style="display:grid; grid-template-columns:auto 1fr; gap:6px clamp(20px,3vw,34px); padding:20px 0; border-top:1px solid #E9E9E6;">
+              <span style="font-family:'Mulish',sans-serif; font-size:12px; letter-spacing:0.14em; color:#3B2352; font-weight:700; padding-top:4px;">{{ f.n }}</span>
+              <div>
+                <p style="font-size:18px; font-weight:600; letter-spacing:-0.012em; margin:0 0 7px;">{{ f.title }}</p>
+                <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0; max-width:76ch;">{{ f.body }}</p>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <figure style="margin:clamp(26px,3.4vw,38px) 0 0;">
+          <div style="border:1.5px solid #E4E6E2; border-radius:12px; max-width:470px; overflow:hidden; background:#F2FAFA;">
+            <img loading="lazy" decoding="async" src="/assets/hz-usability-board.png" alt="Usability testing board grouped by first impression, navigation, weekly challenge, profile, visual hierarchy, and key takeaways" style="display:block; width:100%; height:auto;" />
+          </div>
+          <figcaption class="mono" style="font-size:13.5px; letter-spacing:0; color:#9AA4AE; margin:12px 0 0; font-weight:400;">Usability testing board</figcaption>
+        </figure>
+      </section>
+
+      <section id="visual" data-screen-label="06 Visual Identity" ref="{{ rRefVisual }}" style="{{ rVisual }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(48px,5.5vw,68px);">
+        <p style="font-family:'Mulish',sans-serif; font-style:normal; font-size:13px; font-weight:700; letter-spacing:0.01em; color:#3B2352; margin:0 0 12px;">Visual identity:</p>
+        <h2 style="font-size:clamp(21px,2.4vw,26px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 14px; max-width:44ch;">Not like every other music app.</h2>
+        <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 clamp(26px,3.4vw,38px); max-width:68ch;">Most networking apps lean on cool blues and grays. People would be sharing half-finished songs with strangers, so I went warm and friendly instead of LinkedIn-professional.</p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:clamp(24px,3.4vw,44px); border-top:1px solid #E9E9E6; padding-top:22px;">
+          <div>
+            <p class="mono" style="font-size:13.5px; letter-spacing:0; color:#9AA4AE; margin:0 0 18px; font-weight:600;">Color palette</p>
+            <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(78px,1fr)); gap:18px 14px; margin-bottom:18px;">
+              <sc-for list="{{ palette }}" as="c" hint-placeholder-count="5">
+                <div style="display:flex; flex-direction:column; align-items:flex-start; gap:8px;">
+                  <span style="width:44px; height:44px; border-radius:50%; background:{{ c.hex }}; box-shadow:inset 0 0 0 1px #12314A26; display:block;"></span>
+                  <span style="font-size:12.5px; font-weight:600; color:#12314A; line-height:1.25;">{{ c.name }}</span>
+                  <span class="mono" style="font-size:10px; letter-spacing:0.04em; color:#9AA4AE;">{{ c.hex }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <p style="font-size:14.5px; line-height:1.7; color:#3F5A70; margin:0; max-width:46ch;"><strong style="font-weight:600; color:#12314A;">Plum</strong> for dark elements. <strong style="font-weight:600; color:#12314A;">Terracotta</strong> and <strong style="font-weight:600; color:#12314A;">sand</strong> as muted warm tones. <strong style="font-weight:600; color:#12314A;">Eucalyptus</strong>, the one cool color, for toggles and success states.</p>
+          </div>
+          <div>
+            <p class="mono" style="font-size:13.5px; letter-spacing:0; color:#9AA4AE; margin:0 0 18px; font-weight:600;">Typography</p>
+            <p style="font-size:34px; margin:0 0 8px; color:#3B2352; font-weight:600; line-height:1;">Inter</p>
+            <p class="mono" style="font-size:13.5px; letter-spacing:0; color:#9AA4AE; margin:0 0 14px; font-weight:600;">Display / UI / body</p>
+            <p style="font-size:14.5px; line-height:1.7; color:#3F5A70; margin:0; max-width:46ch;">A clean typeface keeps everything easy to read.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="ongoing" data-screen-label="07 Ongoing" ref="{{ rRefOngoing }}" style="{{ rOngoing }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(48px,5.5vw,68px);">
+        <h2 style="font-size:clamp(21px,2.4vw,26px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 0; max-width:44ch;">This project is still ongoing</h2>
+      </section>
+
+      <div style="max-width:860px; padding-top:clamp(22px,3vw,32px); border-top:1px solid #E9E9E6; display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+        <a href="/" style="background:#12314A; color:#F4FAFD; padding:14px 22px; border:2px solid #12314A; border-radius:6px; text-decoration:none; font-weight:600; font-size:14.5px; line-height:1; white-space:nowrap; display:inline-flex; align-items:center;">&larr; Back to portfolio</a>
+        <a href="/cyclefind" style="background:#3B2352; color:#F7F0E4; padding:14px 22px; border:2px solid #3B2352; border-radius:6px; text-decoration:none; font-weight:600; font-size:14.5px; line-height:1; white-space:nowrap; display:inline-flex; align-items:center;">Previous case study &rarr;</a>
+        <a href="mailto:lsawang@ucdavis.edu" style="border:2px solid #12314A; color:#12314A; padding:14px 22px; border-radius:6px; text-decoration:none; font-weight:600; font-size:14.5px; line-height:1; white-space:nowrap; display:inline-flex; align-items:center;">Get in touch</a>
+      </div>
+
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { active: 'problem', progress: 0, revealed: {} };
+
+  _revealRefs = {};
+  _revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const key = entry.target.dataset.revealKey;
+        this.setState((s) => ({ revealed: { ...s.revealed, [key]: true } }));
+        this._revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  revealStyle(key) {
+    const on = this.state.revealed[key];
+    return 'opacity:' + (on ? 1 : 0) + '; transform:' + (on ? 'translateY(0)' : 'translateY(14px)') + '; transition:opacity 0.45s cubic-bezier(0.2,0.7,0.2,1), transform 0.5s cubic-bezier(0.2,0.7,0.2,1);';
+  }
+
+  setRevealRef(key) {
+    return (el) => {
+      if (el && this._revealObserver && !this._revealRefs[key]) {
+        this._revealRefs[key] = el;
+        el.dataset.revealKey = key;
+        this._revealObserver.observe(el);
+      }
+    };
+  }
+
+  componentDidMount() {
+    this._tick = () => {
+      this._raf = 0;
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const p = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+      if (!this._progEls) this._progEls = [...document.querySelectorAll('[data-progress]')];
+      if (p !== this._lastP) {
+        this._lastP = p;
+        this._progEls.forEach((el) => { el.style.transform = (el.dataset.progress === 'x' ? 'scaleX(' : 'scaleY(') + p + ')'; });
+      }
+      let active = null;
+      for (const [id] of this.getRail()) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const r = el.getBoundingClientRect();
+        if (r.top <= 120 && r.bottom > 120) { active = id; break; }
+        if (r.top <= 120 && r.bottom > 0) active = id;
+      }
+      if (!active) active = this.getRail()[0][0];
+      if (active !== this.state.active) this.setState({ active });
+    };
+    this._onScroll = () => { if (!this._raf) this._raf = requestAnimationFrame(this._tick); };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    window.addEventListener('resize', this._onScroll);
+    window.addEventListener('load', this._onScroll);
+    requestAnimationFrame(this._onScroll);
+    this._settles = [300, 800, 1500, 3000].map(ms => setTimeout(this._onScroll, ms));
+    if (window.ResizeObserver) {
+      this._ro = new ResizeObserver(() => this._onScroll());
+      this._ro.observe(document.body);
+    }
+    this._mediaCleanup = [];
+    document.querySelectorAll('img, video').forEach((el) => {
+      const ev = el.tagName === 'VIDEO' ? 'loadedmetadata' : 'load';
+      el.addEventListener(ev, this._onScroll);
+      this._mediaCleanup.push(() => el.removeEventListener(ev, this._onScroll));
+    });
+    this._onScroll();
+  }
+
+  componentWillUnmount() {
+    if (this._revealObserver) this._revealObserver.disconnect();
+    if (this._raf) cancelAnimationFrame(this._raf);
+    (this._settles || []).forEach(clearTimeout);
+    if (this._ro) this._ro.disconnect();
+    (this._mediaCleanup || []).forEach(fn => fn());
+    window.removeEventListener('scroll', this._onScroll);
+    window.removeEventListener('resize', this._onScroll);
+    window.removeEventListener('load', this._onScroll);
+  }
+
+  jump(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 24, behavior: 'smooth' });
+  }
+
+  getRail() {
+    return [
+      ['problem', 'Problem'],
+      ['research', 'Research'],
+      ['landscape', 'Where the Gap Is'],
+      ['decisions', 'Design Decisions'],
+      ['testing', 'Testing'],
+      ['visual', 'Visual Identity'],
+    ];
+  }
+
+  renderVals() {
+    const active = this.state.active;
+    return {
+      progressPct: (this.state.progress * 100).toFixed(2) + '%',
+      railItems: this.getRail().map(([id, label]) => ({
+        label,
+        style: {
+          fontSize: '14px', textAlign: 'left', textDecoration: 'none', transition: 'color 0.2s ease',
+          color: active === id ? '#12314A' : '#7C8894',
+          fontWeight: active === id ? 600 : 400,
+        },
+        onClick: () => this.jump(id),
+      })),
+      rProblem: this.revealStyle('problem'), rRefProblem: this.setRevealRef('problem'),
+      rResearch: this.revealStyle('research'), rRefResearch: this.setRevealRef('research'),
+      rLandscape: this.revealStyle('landscape'), rRefLandscape: this.setRevealRef('landscape'),
+      rDecisions: this.revealStyle('decisions'), rRefDecisions: this.setRevealRef('decisions'),
+      rTesting: this.revealStyle('testing'), rRefTesting: this.setRevealRef('testing'),
+      rVisual: this.revealStyle('visual'), rRefVisual: this.setRevealRef('visual'),
+      rOngoing: this.revealStyle('ongoing'), rRefOngoing: this.setRevealRef('ongoing'),
+      details: [
+        { label: 'Role', value: 'UX/UI Designer' },
+        { label: 'Team', value: 'Lisa Wang & Cheli Zhou' },
+        { label: 'Tools', value: 'Figma, FigJam' },
+        { label: 'Status', value: 'In progress' },
+      ],
+      patterns: [
+        { n: '01', title: 'Specificity matters more than positivity.', body: 'They want to know what to fix: levels, timing, mixing. Harsh is fine if it comes with a reason.' },
+        { n: '02', title: 'Credibility shapes trust.', body: 'A producer\u2019s note counts more than a casual listener\u2019s, but current platforms don\u2019t show who\u2019s reviewing.' },
+        { n: '03', title: 'Sharing opens doors.', body: 'Feedback often led to collaboration. Most wanted to join a band but only knew musicians through friends.' },
+      ],
+      flows: [
+        { eyebrow: 'Feed', body: 'A familiar scrolling feed for snippets and works-in-progress, with feedback on every post.' },
+        { eyebrow: 'Open Calls', body: 'Post a need (\u201cseeking bass player for performance\u201d) and others apply. A way to meet musicians beyond friends.' },
+        { eyebrow: 'Weekly Challenge', body: 'A weekly prompt like \u201cmake a song about sadness.\u201d Musicians submit and vote, a low-pressure reason to post.' },
+        { eyebrow: 'Profile', body: 'Instruments, genres, goals, and sample tracks, so you can see who\u2019s behind every comment.' },
+      ],
+      palette: [
+        { name: 'Plum', hex: '#3B2352' },
+        { name: 'Terracotta', hex: '#C96A43' },
+        { name: 'Warm Sand', hex: '#EEDBBA' },
+        { name: 'Eucalyptus', hex: '#3E8F6B' },
+        { name: 'Cream', hex: '#F7F0E4' },
+      ],
+      findings: [
+        { n: '01', title: 'The feed looked too familiar', body: 'Testers saw a general content app, not a place for musicians to collaborate.' },
+        { n: '02', title: 'Brand color was competing with key actions', body: 'Too much purple buried the Apply button in Open Calls. Testers couldn\u2019t tell applying from creating a call.' },
+        { n: '03', title: 'The challenge flow discouraged participation', body: 'Extra confirmations slowed people down, and a big leaderboard of past winners made them hesitant to enter.' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>
