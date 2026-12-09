@@ -180,3 +180,24 @@
   function init() { scan(); new MutationObserver(later).observe(document.body, { childList: true, subtree: true }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* Email links: still open the mail app, and also copy the address with a small confirmation
+   (many visitors have no mail app set up, so mailto alone can look like it did nothing). */
+(function () {
+  var toast, t;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (!a) return;
+    var addr = a.getAttribute('href').replace(/^mailto:/, '').split('?')[0];
+    try { if (navigator.clipboard) navigator.clipboard.writeText(addr).catch(function () {}); } catch (err) {}
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.setAttribute('role', 'status');
+      toast.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translate(-50%,10px);z-index:300;padding:11px 18px;border-radius:999px;background:#12314A;color:#F4FAFD;font:600 14px/1.3 Mulish,sans-serif;box-shadow:0 14px 30px -14px #000a;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;max-width:calc(100% - 32px);text-align:center;';
+      document.body.appendChild(toast);
+    }
+    toast.textContent = 'Email copied: ' + addr;
+    toast.style.opacity = '1'; toast.style.transform = 'translate(-50%,0)';
+    clearTimeout(t); t = setTimeout(function () { toast.style.opacity = '0'; toast.style.transform = 'translate(-50%,10px)'; }, 2600);
+  });
+})();

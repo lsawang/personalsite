@@ -1177,7 +1177,7 @@
         <div>
           <p class="mono" style="font-size:12px; letter-spacing:0; color:#EAF5FB66; margin: 0 0 16px; font-weight:600;">Apr&egrave;s Menu</p>
           <ul class="bar-menu">
-            <li><a href="mailto:lsawang@ucdavis.edu"><span>Email</span><i></i><b>Say hi</b></a></li>
+            <li><a href="mailto:lsawang@ucdavis.edu" onClick="{{ emailClick }}" title="lsawang@ucdavis.edu"><span>Email</span><i></i><b>Say hi</b></a></li>
             <li><a href="https://www.linkedin.com/in/lisa-wang100/" target="_blank" rel="noopener noreferrer" onClick="{{ openExternal }}"><span>LinkedIn</span><i></i><b>Connect</b></a></li>
             <li><a href="https://www.instagram.com/lxwxng/" target="_blank" rel="noopener noreferrer" onClick="{{ openExternal }}"><span>Instagram</span><i></i><b>Follow</b></a></li>
           </ul>
@@ -1822,14 +1822,13 @@ class Component extends DCLogic {
       navOpen: this.state.navOpen ? 'true' : 'false',
       navOpenFlag: this.state.navOpen ? '1' : '0',
       toggleNav: () => this.setState({ navOpen: !this.state.navOpen }),
-      openExternal: (e) => {
-        const url = e.currentTarget && e.currentTarget.getAttribute('href');
-        if (!url) return;
-        e.preventDefault();
-        const abs = /^https?:/.test(url) ? url : new URL(url, document.baseURI).href;
-        let w = null;
-        try { w = window.open(abs, '_blank', 'noopener,noreferrer'); } catch (err) { w = null; }
-        if (!w) { try { (window.top || window).location.href = abs; } catch (err) { window.location.href = abs; } }
+      // Let each link's own target="_blank" open the new tab. (window.open with 'noopener' always returns null,
+      // so the old fallback reloaded the portfolio itself as the external page.)
+      openExternal: () => {},
+      emailClick: (e) => {
+        const a = e.currentTarget, label = a && a.querySelector('b');
+        try { if (navigator.clipboard) navigator.clipboard.writeText('lsawang@ucdavis.edu').catch(() => {}); } catch (err) {}
+        if (label) { label.textContent = 'Copied lsawang@ucdavis.edu'; clearTimeout(a._t); a._t = setTimeout(() => { label.textContent = 'Say hi'; }, 2600); }
       },
       contentStats: [
         { label: 'Top TikTok video', n: '212.2K', u: 'Views' },
