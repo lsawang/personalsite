@@ -201,3 +201,31 @@
     clearTimeout(t); t = setTimeout(function () { toast.style.opacity = '0'; toast.style.transform = 'translate(-50%,10px)'; }, 2600);
   });
 })();
+
+/* Videos marked data-vid play only while they are on screen (and pause when scrolled away),
+   so the page never decodes video you can't see. A video the visitor pauses stays paused. */
+(function () {
+  var seen = new WeakSet(), pend = 0;
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) {
+        if (v._userPaused) return;
+        if (v.preload === 'none') v.preload = 'metadata';
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      } else { v._auto = true; v.pause(); }
+    });
+  }, { rootMargin: '120px 0px', threshold: 0.2 }) : null;
+  function scan() {
+    document.querySelectorAll('video[data-vid]').forEach(function (v) {
+      if (seen.has(v)) return; seen.add(v);
+      v.muted = true; v.defaultMuted = true;
+      v.addEventListener('pause', function () { if (v._auto) { v._auto = false; return; } v._userPaused = true; });
+      v.addEventListener('play', function () { v._userPaused = false; });
+      if (io) io.observe(v);
+    });
+  }
+  function later() { if (!pend) pend = setTimeout(function () { pend = 0; scan(); }, 120); }
+  function init() { scan(); new MutationObserver(later).observe(document.body, { childList: true, subtree: true }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();

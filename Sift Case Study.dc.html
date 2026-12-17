@@ -137,7 +137,7 @@
       <section id="problem" data-screen-label="01 Problem" ref="{{ rRefProblem }}" style="{{ rProblem }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(44px,5vw,60px);">
         <p style="font-size:13px; font-weight:700; letter-spacing:0.01em; color:#8A3D6C; margin:0 0 12px;">Problem:</p>
         <h2 style="font-size:clamp(20px,2vw,23px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 14px; max-width:44ch;">Finding food you can trust shouldn&rsquo;t take detective work</h2>
-        <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch; margin-bottom:clamp(20px,2.8vw,28px);">People with health, ethical, or personal restrictions have difficulty finding a place to eat out, especially when trying somewhere new. Yelp, Google, and Beli categorize results by cuisine, cost, or taste, while single-diet apps such as HappyCow only cover one requirement at a time.</p>
+        <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch; margin-bottom:clamp(20px,2.8vw,28px);">People with health, ethical, or personal restrictions have difficulty finding a place to eat out, especially when trying somewhere new. Yelp, Google, and Beli categorize results by cuisine, cost, or taste, while single-diet apps such as HappyCow only cover one requirement at a time. The stakes are real: 47% of respondents with a need said a slip-up would make them physically sick, yet a dietary label like &ldquo;gluten-free&rdquo; still doesn&rsquo;t say which dishes are safe or who checked.</p>
         <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin:0 0 clamp(24px,3.2vw,32px);">
           <sc-for list="{{ problemStats }}" as="ps" hint-placeholder-count="3">
             <div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:18px 20px;">
@@ -156,7 +156,8 @@
       <section id="solution" data-screen-label="02 Solution" ref="{{ rRefSolution }}" style="{{ rSolution }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(44px,5vw,60px);">
         <p style="font-size:13px; font-weight:700; letter-spacing:0.01em; color:#8A3D6C; margin:0 0 12px;">Solution:</p>
         <h2 style="font-size:clamp(20px,2vw,23px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 14px; max-width:44ch;">My List: one home for places to try, places you&rsquo;ve been, and places you&rsquo;d recommend</h2>
-        <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch; margin-bottom:clamp(24px,3.2vw,34px);">Three tabs, each answering one question.</p>
+        <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch; margin-bottom:clamp(18px,2.4vw,24px);">Three tabs, each answering one question. In our team&rsquo;s information architecture, My List was my area; teammates owned Home, Profile, Search, and the AI assistant.</p>
+        <figure style="margin:0 0 clamp(28px,3.6vw,40px);"><div style="border:1.5px solid #E4E6E2; border-radius:14px; overflow:hidden; background:#FBF8F2;"><video data-vid="1" src="/assets/sift/mylist-flows.mp4" poster="/assets/sift/mylist-flows-poster.jpg" muted loop playsinline preload="none" aria-label="My List in the final prototype: saving and reviewing places, then creating a guide" style="display:block; width:100%; height:auto; aspect-ratio:16/9; background:#FBF8F2;"></video></div><figcaption class="mono" style="font-size:13px; letter-spacing:0; color:#9AA4AE; margin:12px 0 0; font-weight:600;">My List in the final prototype: Saved &amp; Been, then building a guide</figcaption></figure>
 
         <div style="display:flex; flex-direction:column; gap:clamp(40px,5vw,56px);">
           <div>
@@ -293,13 +294,34 @@
           <p class="mono" style="font-size:13.5px; letter-spacing:0; color:#9AA4AE; margin:0 0 6px; font-weight:600;">What this meant for My List</p>
           <p style="font-size:15px; line-height:1.6; color:#12314A; margin:0; max-width:64ch; font-weight:600;">Saving, reviewing, and sharing all needed diet-related information attached, so a list from someone similar to you matters more than a star rating.</p>
         </div>
+
+        <div style="margin-top:clamp(28px,3.6vw,40px); display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px;">
+          <div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:16px; padding:clamp(16px,2.4vw,22px);">
+            <p class="mono" style="font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#8A3D6C; margin:0 0 8px; font-weight:700;">Who I designed My List for</p>
+            <p style="font-family:'Newsreader',serif; font-size:17px; font-weight:600; letter-spacing:-0.004em; margin:0 0 8px; color:#12314A;">Allen, our team&rsquo;s primary persona</p>
+            <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 10px;">25, severe peanut and tree-nut allergies, new to his city. Every outing starts with 20&ndash;30 minutes of research, and he keeps falling back on the same five restaurants.</p>
+            <ul style="margin:0; padding-left:18px; font-size:15px; line-height:1.55; color:#12314A;">
+              <li>Wants an easy way to share a trusted spot with friends &rarr; <strong>Guides</strong></li>
+              <li>Sticks to favorites he already trusts &rarr; <strong>Saved</strong></li>
+              <li>Needs proof, not a badge &rarr; <strong>Been</strong> asks &ldquo;Did it feel safe for you?&rdquo;</li>
+            </ul>
+          </div>
+          <div style="background:#FFFFFF; border:1.5px dashed #D9D6CF; border-radius:16px; padding:clamp(16px,2.4vw,22px);">
+            <p class="mono" style="font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#9AA4AE; margin:0 0 8px; font-weight:700;">Research limitations</p>
+            <ul style="margin:0; padding-left:18px; font-size:15px; line-height:1.55; color:#3F5A70;">
+              <li>A small sample close to home: 57 survey responses and 9 interviews from our own community.</li>
+              <li>Interviews skewed toward nut allergies (5 of the 6 with restrictions), though health goals were the survey&rsquo;s most common need.</li>
+              <li>Everything was self-reported; we never watched people order.</li>
+            </ul>
+          </div>
+        </div>
       </section>
 
       <!-- TESTING -->
       <section id="testing" data-screen-label="04 Testing" ref="{{ rRefTesting }}" style="{{ rTesting }} scroll-margin-top:32px; max-width:860px; margin-bottom:clamp(44px,5vw,60px);">
         <p style="font-size:13px; font-weight:700; letter-spacing:0.01em; color:#8A3D6C; margin:0 0 12px;">Testing:</p>
         <h2 style="font-size:clamp(20px,2vw,23px); font-weight:600; letter-spacing:-0.008em; line-height:1.28; margin:0 0 14px; max-width:44ch;">People loved the filtering, but nobody could tell what a Guide was</h2>
-        <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch;">We tested our mid-fi prototype with six participants across five sessions, each with five tasks: onboarding, the home feed, search, My List, and the AI assistant. Each session ended with two 1&ndash;5 ratings. I compiled the findings and shared them with our mentor.</p>
+        <p style="font-size:15px; line-height:1.6; color:#3F5A70; margin:0 0 14px; max-width:68ch;">We tested our mid-fi prototype with six participants across five sessions (one was a pair), each with five tasks: onboarding, the home feed, search, My List, and the AI assistant. Each session ended with two 1&ndash;5 ratings. I compiled the findings and shared them with our mentor.</p>
         <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin:0 0 clamp(26px,3.4vw,36px);">
           <sc-for list="{{ testStats }}" as="ts" hint-placeholder-count="3">
             <div style="background:#FFFFFF; border:1.5px solid #E4E6E2; border-radius:12px; padding:18px 20px;">
@@ -448,6 +470,11 @@
           <sc-for list="{{ nextSteps }}" as="x" hint-placeholder-count="3"><li style="font-size:14.5px; line-height:1.55; color:#3F5A70;">{{ x }}</li></sc-for>
         </ul>
 
+        <figure style="margin:clamp(32px,4vw,48px) 0 0;">
+          <p class="mono" style="font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#8A3D6C; margin:0 0 10px; font-weight:700;">The full prototype</p>
+          <div style="border:1.5px solid #E4E6E2; border-radius:14px; overflow:hidden; background:#FBF8F2;"><video data-vid="1" src="/assets/sift/sift-demo-reel.mp4" poster="/assets/sift/sift-demo-poster.jpg" controls muted loop playsinline preload="none" aria-label="Demo reel of the full Sift prototype" style="display:block; width:100%; height:auto; aspect-ratio:16/9; background:#FBF8F2;"></video></div>
+          <figcaption class="mono" style="font-size:13px; letter-spacing:0; color:#9AA4AE; margin:12px 0 0; font-weight:600;">Our team&rsquo;s demo reel of the whole app. My List starts at 0:40.</figcaption>
+        </figure>
         <div id="thanks" style="scroll-margin-top:32px; margin-top:clamp(32px,4vw,48px); padding-top:clamp(24px,3vw,32px); border-top:1px solid #E9E9E6; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:clamp(20px,3vw,36px); align-items:center;">
           <figure style="margin:0;">
             <img src="/assets/sift/team-best-overall.webp" alt="The Sift team holding their Best Overall certificates at the Design Interactive Fall 2026 showcase" loading="lazy" decoding="async" style="display:block; width:100%; height:auto; aspect-ratio:3/4; object-fit:cover; border-radius:12px;" />
@@ -585,8 +612,8 @@ class Component extends DCLogic {
       })),
       details: [
         { label: 'My Role', value: 'Product Designer' },
-        { label: 'Timeline', value: '8 weeks, Oct \u2013 Dec 2026' },
-        { label: 'Team', value: '1 design lead, 4 product designers, 1 industry mentor' },
+        { label: 'Timeline', value: '8 weeks, Oct 15 \u2013 Dec 3, 2026' },
+        { label: 'Team', value: '1 design lead, 4 designers, 1 industry mentor from Golden 1' },
         { label: 'Tools', value: 'Figma, FigJam' },
       ],
       glance: [
