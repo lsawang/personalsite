@@ -450,6 +450,8 @@
   @keyframes trackBreath { 0%,100% { transform:translate3d(0,0,0) scale(1); } 50% { transform:translate3d(-14px,10px,0) scale(1.015); } }
   .skitrackfield { animation: trackBreath 40s ease-in-out infinite; transform-origin:50% 40%; }
   @media (prefers-reduced-motion: reduce) { .skitrack, .skitrackfield { animation:none; stroke-dashoffset:0; opacity:0.6; } }
+  /* the tracks repaint a page-sized layer, so they hold still while you scroll and resume right after */
+  html.is-scrolling .skitrack, html.is-scrolling .skitrackfield { animation-play-state:paused; }
   @media (max-width: 900px) {
     [data-r="contentcta"] { left:50% !important; right:auto !important; transform:translateX(-50%) !important; width:max-content !important; max-width:calc(100% - 32px); text-align:center !important; font-size:10.5px !important; }
     [data-r="prevbadge"] { left:50% !important; top:calc(clamp(18px,2.4vw,28px) + 30px) !important; transform:translateX(-50%) !important; flex-direction:column !important; align-items:center !important; gap:4px !important; text-align:center !important; font-size:10.5px !important; }
@@ -1345,6 +1347,7 @@ class Component extends DCLogic {
     this._refs = {};
     this._observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
+        if (!entry.target.isConnected) { this._observer.unobserve(entry.target); return; }
         if (entry.isIntersecting) {
           const key = entry.target.dataset.revealKey;
           this.setState((s) => ({ revealed: { ...s.revealed, [key]: true } }));
@@ -1357,6 +1360,9 @@ class Component extends DCLogic {
     }, { threshold: 0.08 });
 
     this._onScroll = () => {
+      if (!this._scrollT) document.documentElement.classList.add('is-scrolling');
+      clearTimeout(this._scrollT);
+      this._scrollT = setTimeout(() => { this._scrollT = 0; document.documentElement.classList.remove('is-scrolling'); }, 160);
       const scrolled = window.scrollY > 40;
       if (scrolled !== this.state.scrolled) this.setState({ scrolled });
       const lift = this._lift;
@@ -1472,6 +1478,7 @@ class Component extends DCLogic {
       if (!el) return;
       this._refs = this._refs || {};
       if (this._refs[key] === el) return;
+      if (this._refs[key] && this._observer) this._observer.unobserve(this._refs[key]);
       this._refs[key] = el;
       el.dataset.revealKey = key;
       if (key.startsWith('card') && this.state.revealed[key]) setTimeout(() => this.setState((s) => ({ revealed: { ...s.revealed, [key]: false } })), 0);
@@ -1681,10 +1688,10 @@ class Component extends DCLogic {
       return h('div', { key: it.src, 'aria-hidden': true, style: {
         position: 'absolute', left: it.x + '%', top: it.y + '%', width: it.w + '%', ...frame, overflow: 'hidden', zIndex: j + 1,
         boxShadow: hv ? '0 24px 40px -18px rgba(18,20,60,0.55)' : '0 16px 30px -18px rgba(18,20,60,0.45)',
-        opacity: on ? 1 : 0,
-        transform: on ? `translate3d(${tx}%,${ty}%,0) scale(${s}) rotate(${r}deg)` : `translate3d(${hide[0]}%,${hide[1]}%,0) scale(0.92)`,
-        transition: `opacity 0.6s ${ease} ${on && !hv ? d + 0.05 + j * 0.08 : 0}s, transform ${hv ? 0.75 : 0.9}s ${ease} ${on && !hv ? d + 0.05 + j * 0.08 : 0}s, box-shadow 0.6s ${ease}`,
-        willChange: 'transform, opacity',
+        opacity: 1,
+        transform: on ? `translate3d(${tx}%,${ty}%,0) scale(${s}) rotate(${r}deg)` : `translate3d(${tx}%,${ty + hide[1] * 0.2}%,0) scale(${s * 0.97}) rotate(${r}deg)`,
+        transition: `transform ${hv ? 0.6 : 0.75}s ${ease} ${on && !hv ? d + 0.05 + j * 0.08 : 0}s`,
+        willChange: 'transform',
       } }, kids);
     });
     return els.concat(this.cursorEls(sc.cursor, hv));
@@ -1725,11 +1732,11 @@ class Component extends DCLogic {
         const hv = this.state.caseHover === i;
         return React.createElement('div', { key: src, 'aria-hidden': true, style: {
           ...imgStyle(src, p.fit), position: 'absolute', inset: 0,
-          opacity: on ? 1 : 0,
-          transform: !on ? 'translate3d(0,38px,0) scale(0.94)' : hv ? `translate3d(0,${-(j + 1) * 5}px,0) scale(${1.02 + j * 0.012})` : 'translate3d(0,0,0) scale(1)',
-          filter: on ? 'drop-shadow(0px 14px 22px rgba(0,0,0,0.22))' : 'drop-shadow(0px 4px 8px rgba(0,0,0,0))',
-          transition: this.state.caseHover === i || this.state.caseHoverPrev === i ? `opacity 0.5s ${ease}, transform 0.7s ${ease}, filter 0.6s ${ease}` : `opacity 0.5s ${ease} ${dl}s, transform 0.8s ${ease} ${dl}s, filter 0.6s ${ease} ${dl}s`,
-          willChange: 'transform, opacity, filter',
+          opacity: 1,
+          transform: !on ? 'translate3d(0,22px,0) scale(0.97)' : hv ? `translate3d(0,${-(j + 1) * 5}px,0) scale(${1.02 + j * 0.012})` : 'translate3d(0,0,0) scale(1)',
+          filter: 'drop-shadow(0px 14px 22px rgba(0,0,0,0.22))',
+          transition: this.state.caseHover === i || this.state.caseHoverPrev === i ? `transform 0.6s ${ease}` : `transform 0.7s ${ease} ${dl}s`,
+          willChange: 'transform',
         } });
       })()]),
       onClick: () => (p.href ? (window.location.href = p.href) : this.openProject(p)), onEnter: () => this.setState({ cursorCase: true, caseHover: i }), onLeave: () => this.setState({ cursorCase: false, caseHover: -1, caseHoverPrev: i }), hasImage: !!p.image, noImage: !p.image, imgStyle: imgStyle(p.image, p.fit), veilStyle: 'display:none;', overlayStyle: 'position:absolute; inset:0; z-index:4; pointer-events:none; display:flex; align-items:center; justify-content:center; text-align:center; padding:0 16px; font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:clamp(20px,2.4vw,32px); letter-spacing:-0.01em; color:#FFFFFF; text-shadow:0 2px 14px rgba(18,49,74,0.5); opacity:0; display:none;' }; });

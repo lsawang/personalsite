@@ -53,7 +53,7 @@
     var foot = document.getElementById('contact');
     var end = foot ? foot.getBoundingClientRect().top + window.scrollY - window.innerHeight : root.scrollHeight - window.innerHeight;
     var p = end > 0 ? Math.min(1, Math.max(0, window.scrollY / end)) : 0;
-    var c = 'rgb(' + sky(p).join(',') + ')'; if (c !== lastSky) { lastSky = c; root.style.setProperty('--day', c); }  /* only repaint when the color really changes */
+    var c = 'rgb(' + sky(p).map(function (v) { return Math.round(v / 4) * 4; }).join(',') + ')'; /* coarse steps: each change restyles the whole page */ if (c !== lastSky) { lastSky = c; root.style.setProperty('--day', c); }  /* only repaint when the color really changes */
     var wk = document.getElementById('work'), inHero = !wk || wk.getBoundingClientRect().top > window.innerHeight * 0.55;
     var ph = 0; if (!inHero) { ph = 1; PHASES.forEach(function (x, i) { if (i > 1 && p >= x[0]) ph = i; }); }
     if (wk && wk.offsetParent !== null && ph !== lastPhase) { var first = lastPhase === -1; lastPhase = ph; clockEl.textContent = PHASES[ph][1]; phaseEl.textContent = PHASES[ph][2]; if (!first) flash(); }  /* no pill on page load: only when the time changes */
